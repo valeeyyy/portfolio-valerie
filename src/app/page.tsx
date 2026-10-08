@@ -18,13 +18,13 @@ export default function Home() {
           <Reveal className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <SectionLabel>Services</SectionLabel>
-              <h2 className="mt-6 text-5xl font-bold leading-[0.95] tracking-[-0.04em] text-white md:text-7xl">
+              <h2 className="mt-6 text-5xl font-bold leading-[0.95] tracking-[0.005em] text-blush md:text-7xl">
                 How I can <span className="text-gradient">help.</span>
               </h2>
             </div>
             <Link
               href="/services"
-              className="group inline-flex items-center gap-2 self-start text-lg font-medium text-zinc-300 transition-colors hover:text-white md:self-auto"
+              className="group inline-flex items-center gap-2 self-start text-lg font-medium text-blush/80 transition-colors hover:text-blush md:self-auto"
             >
               All services &amp; process
               <ArrowUpRight className="size-5 transition-transform group-hover:rotate-45" />

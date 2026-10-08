@@ -108,7 +108,7 @@ function Tile({ item }: { item: TiltedGridItem }) {
       />
       <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-fuchsia-500/10" />
       {item.title && (
-        <span className="absolute bottom-3 left-3 right-3 text-sm font-semibold tracking-tight text-white md:text-base">
+        <span className="absolute bottom-3 left-3 right-3 text-sm font-semibold tracking-tight text-blush md:text-base">
           {item.title}
         </span>
       )}

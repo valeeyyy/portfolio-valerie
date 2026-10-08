@@ -17,7 +17,7 @@ export default function ProjectsHero() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const titleY = useTransform(scrollYProgress, [0, 1], [0, 220]);
   const titleOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
-  const letterSpacing = useTransform(scrollYProgress, [0, 1], ["-0.05em", "0.04em"]);
+  const letterSpacing = useTransform(scrollYProgress, [0, 1], ["0em", "0.06em"]);
 
   return (
     <section ref={ref} className="relative overflow-hidden pt-36">
@@ -32,7 +32,7 @@ export default function ProjectsHero() {
           initial={{ opacity: 0, scale: 0.92, filter: "blur(20px)" }}
           animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8 text-[17vw] font-black leading-[0.85] text-white md:text-[11rem]"
+          className="mt-8 text-[17vw] font-black leading-[0.85] text-blush md:text-[11rem]"
         >
           Selected <span className="text-gradient animate-gradient">work</span>
         </motion.h1>
@@ -40,7 +40,7 @@ export default function ProjectsHero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="mx-auto mt-8 max-w-2xl text-lg text-zinc-400 md:text-xl"
+          className="mx-auto mt-8 max-w-2xl text-lg text-mauve md:text-xl"
         >
           Products, platforms and brand experiences built between 2023 and today — from WebGL storefronts to AI-native editors.
         </motion.p>

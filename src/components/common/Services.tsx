@@ -48,24 +48,24 @@ export default function Services({ variant = "compact" }: { variant?: "compact" 
               aria-expanded={isOpen}
               className="relative flex w-full items-center gap-5 py-7 text-left md:gap-8 md:py-9"
             >
-              <span className="w-8 text-sm tabular-nums text-zinc-600 transition-colors group-hover:text-fuchsia-400">
+              <span className="w-8 text-sm tabular-nums text-mauve/50 transition-colors group-hover:text-petal">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-white/10 bg-white/[0.03] text-zinc-300 transition-all duration-500 group-hover:rotate-[-8deg] group-hover:border-fuchsia-500/50 group-hover:text-fuchsia-300">
+              <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-white/10 bg-white/[0.03] text-blush/80 transition-all duration-500 group-hover:rotate-[-8deg] group-hover:border-fuchsia-500/50 group-hover:text-petal">
                 <Icon className="size-5" />
               </span>
               <span className="flex-1">
-                <span className="block text-2xl font-semibold tracking-tight text-white transition-transform duration-500 group-hover:translate-x-2 md:text-4xl">
+                <span className="font-display block text-3xl uppercase tracking-[0.01em] text-blush transition-transform duration-500 group-hover:translate-x-2 md:text-4xl">
                   {service.title}
                 </span>
-                <span className="mt-1.5 block max-w-xl text-sm text-zinc-400 md:text-base">{service.summary}</span>
+                <span className="mt-1.5 block max-w-xl text-sm text-mauve md:text-base">{service.summary}</span>
               </span>
-              <span className="hidden text-right text-sm text-zinc-500 md:block">
-                from <span className="text-white">{service.startingAt}</span>
+              <span className="hidden text-right text-sm text-mauve/75 md:block">
+                from <span className="text-blush">{service.startingAt}</span>
               </span>
               <span
                 className={cn(
-                  "grid size-10 shrink-0 place-items-center rounded-full border border-white/15 text-white transition-all duration-500",
+                  "grid size-10 shrink-0 place-items-center rounded-full border border-white/15 text-blush transition-all duration-500",
                   isOpen ? "bg-accent-gradient rotate-45 border-transparent" : "group-hover:border-fuchsia-400"
                 )}
               >
@@ -83,11 +83,11 @@ export default function Services({ variant = "compact" }: { variant?: "compact" 
                   className="relative overflow-hidden"
                 >
                   <div className="grid gap-8 pb-10 pl-[3.25rem] md:grid-cols-[1.4fr_1fr] md:pl-[8.5rem]">
-                    <p className="max-w-xl text-base leading-relaxed text-zinc-300 md:text-lg">{service.description}</p>
+                    <p className="max-w-xl text-base leading-relaxed text-blush/80 md:text-lg">{service.description}</p>
                     <div className="space-y-5">
                       <ul className="space-y-2.5">
                         {service.deliverables.map((d) => (
-                          <li key={d} className="flex items-center gap-3 text-sm text-zinc-300">
+                          <li key={d} className="flex items-center gap-3 text-sm text-blush/80">
                             <span className="bg-accent-gradient size-1.5 rounded-full" />
                             {d}
                           </li>
@@ -95,12 +95,12 @@ export default function Services({ variant = "compact" }: { variant?: "compact" 
                       </ul>
                       <div className="flex gap-6 text-sm">
                         <div>
-                          <p className="text-zinc-500">Timeline</p>
-                          <p className="font-medium text-white">{service.timeline}</p>
+                          <p className="text-mauve/75">Timeline</p>
+                          <p className="font-medium text-blush">{service.timeline}</p>
                         </div>
                         <div>
-                          <p className="text-zinc-500">Starting at</p>
-                          <p className="font-medium text-white">{service.startingAt}</p>
+                          <p className="text-mauve/75">Starting at</p>
+                          <p className="font-medium text-blush">{service.startingAt}</p>
                         </div>
                       </div>
                     </div>

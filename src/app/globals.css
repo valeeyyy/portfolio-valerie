@@ -15,6 +15,10 @@
   --purple: #9333ea;
   --violet: #7c3aed;
   --glow: 0 0 60px -10px rgb(217 70 239 / 0.55);
+  /* Text palette — soft pink on dark */
+  --text-blush: #fbe7ef; /* headings & primary copy */
+  --text-petal: #f9a8d4; /* highlights, eyebrows, accents */
+  --text-mauve: #c8b0ba; /* secondary copy */
   color-scheme: dark;
 }
 
@@ -27,8 +31,14 @@
   --color-muted: var(--muted);
   --color-pink: var(--pink);
   --color-purple: var(--purple);
-  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --color-blush: var(--text-blush);
+  --color-petal: var(--text-petal);
+  --color-mauve: var(--text-mauve);
+
+  /* Body/UI: Futura 100 (Adobe Fonts kit) → system Futura → Jost (Google, Futura-inspired) */
+  --font-sans: "futura-100", "Futura PT", "Futura", var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  /* Headers, hero text, section titles */
+  --font-display: var(--font-anton), "Impact", "Arial Narrow", sans-serif;
 
   --animate-spin-slow: spin 18s linear infinite;
   --animate-gradient: gradient-pan 6s ease infinite;
@@ -61,6 +71,8 @@
 /* ------------------------------------------------------------------ */
 html {
   background: var(--background);
+  /* Anton ships a single weight — never fake-bold it */
+  font-synthesis-weight: none;
   overflow-x: clip;
 }
 
@@ -75,12 +87,27 @@ html.lenis body {
 
 body {
   background: var(--background);
-  color: var(--foreground);
+  color: var(--text-blush);
   font-family: var(--font-sans);
-  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.005em;
+  }
+
+  h1,
+  h2 {
+    text-transform: uppercase;
+  }
 }
 
 ::selection {
@@ -98,7 +125,8 @@ body {
 /*  Utilities                                                          */
 /* ------------------------------------------------------------------ */
 @utility text-gradient {
-  background-image: linear-gradient(100deg, #f0abfc 0%, #d946ef 35%, #a855f7 70%, #7c3aed 100%);
+  /* soft blush → pink text gradient */
+  background-image: linear-gradient(100deg, #fde4ee 0%, #f9b8d6 30%, #f48fbf 65%, #ec6aa8 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -109,9 +137,10 @@ body {
   background-image: linear-gradient(120deg, #d946ef 0%, #a855f7 50%, #7c3aed 100%);
 }
 
+/* Hollow display type — stroke colour can be overridden via --outline */
 @utility text-outline {
   color: transparent;
-  -webkit-text-stroke: 1px rgb(255 255 255 / 0.18);
+  -webkit-text-stroke: 1px var(--outline, rgb(249 168 212 / 0.3));
 }
 
 @utility glass {

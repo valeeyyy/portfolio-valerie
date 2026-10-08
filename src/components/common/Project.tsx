@@ -67,12 +67,12 @@ export default function Project({
               className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-transparent to-transparent" />
-            <span className="glass absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-medium text-zinc-200">
+            <span className="glass absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-medium text-blush">
               {project.category}
             </span>
             <span
               style={{ transform: "translateZ(40px)" }}
-              className="bg-accent-gradient absolute bottom-3 right-3 grid size-11 translate-y-3 place-items-center rounded-full text-white opacity-0 shadow-lg shadow-fuchsia-900/50 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"
+              className="bg-accent-gradient absolute bottom-3 right-3 grid size-11 translate-y-3 place-items-center rounded-full text-blush opacity-0 shadow-lg shadow-fuchsia-900/50 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"
             >
               <ArrowUpRight className="size-5" />
             </span>
@@ -80,13 +80,13 @@ export default function Project({
 
           <div className="flex flex-1 flex-col gap-3 px-2 pb-2 pt-5" style={{ transform: "translateZ(24px)" }}>
             <div className="flex items-baseline justify-between gap-4">
-              <h3 className="text-2xl font-semibold tracking-tight text-white md:text-[1.7rem]">{project.title}</h3>
-              <span className="text-sm tabular-nums text-zinc-500">{project.year}</span>
+              <h3 className="text-2xl font-semibold tracking-tight text-blush md:text-[1.7rem]">{project.title}</h3>
+              <span className="text-sm tabular-nums text-mauve/75">{project.year}</span>
             </div>
-            <p className="line-clamp-2 text-[15px] leading-relaxed text-zinc-400">{project.tagline}</p>
+            <p className="line-clamp-2 text-[15px] leading-relaxed text-mauve">{project.tagline}</p>
             <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
               {project.stack.slice(0, 3).map((s) => (
-                <span key={s} className="rounded-full border border-white/10 px-2.5 py-0.5 text-xs text-zinc-400">
+                <span key={s} className="rounded-full border border-white/10 px-2.5 py-0.5 text-xs text-mauve">
                   {s}
                 </span>
               ))}

@@ -71,18 +71,18 @@ function Card({
     <div className="grid h-full gap-6 md:grid-cols-[1fr_1.15fr] md:gap-10">
       <div className="flex flex-col justify-between gap-6 p-2 md:p-4">
         <div>
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-fuchsia-300">{item.eyebrow}</p>
-          <h3 className="mt-4 text-3xl font-semibold leading-[1.05] tracking-tight text-white md:text-5xl">{item.title}</h3>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-zinc-400 md:text-lg">{item.body}</p>
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-petal">{item.eyebrow}</p>
+          <h3 className="mt-4 text-3xl font-semibold leading-[1.05] tracking-tight text-blush md:text-5xl">{item.title}</h3>
+          <p className="mt-5 max-w-md text-base leading-relaxed text-mauve md:text-lg">{item.body}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {item.tags?.map((tag) => (
-            <span key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-zinc-300">
+            <span key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-blush/80">
               {tag}
             </span>
           ))}
           {item.href && (
-            <span className="ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-white">
+            <span className="ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-blush">
               View case study
               <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </span>
@@ -118,7 +118,7 @@ function Card({
           content
         )}
         <motion.div aria-hidden style={{ opacity: dim }} className="pointer-events-none absolute inset-0 bg-black" />
-        <span className="pointer-events-none absolute bottom-5 right-6 font-semibold tabular-nums text-white/10 text-7xl md:text-8xl">
+        <span className="pointer-events-none absolute bottom-5 right-6 font-display tabular-nums text-blush/10 text-7xl md:text-8xl">
           {String(index + 1).padStart(2, "0")}
         </span>
       </motion.div>

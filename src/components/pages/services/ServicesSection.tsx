@@ -18,13 +18,13 @@ function Step({ step, index, total, progress }: { step: ProcessStep; index: numb
     <div className="relative grid grid-cols-[3rem_1fr] gap-6 py-10 md:grid-cols-[6rem_1fr]">
       <motion.span
         style={{ scale: dotScale }}
-        className="bg-accent-gradient relative z-10 mx-auto grid size-12 place-items-center rounded-full text-sm font-bold text-white shadow-[0_0_30px_-4px_rgb(217_70_239/0.8)]"
+        className="bg-accent-gradient relative z-10 mx-auto grid size-12 place-items-center rounded-full text-sm font-bold text-blush shadow-[0_0_30px_-4px_rgb(217_70_239/0.8)]"
       >
         {step.step}
       </motion.span>
       <motion.div style={{ opacity, x }}>
-        <h3 className="text-3xl font-semibold tracking-tight text-white md:text-5xl">{step.title}</h3>
-        <p className="mt-3 max-w-xl text-lg text-zinc-400">{step.body}</p>
+        <h3 className="text-3xl font-semibold tracking-tight text-blush md:text-5xl">{step.title}</h3>
+        <p className="mt-3 max-w-xl text-lg text-mauve">{step.body}</p>
       </motion.div>
     </div>
   );
@@ -42,11 +42,11 @@ export default function ServicesSection() {
           <Reveal className="mb-14 grid gap-6 md:grid-cols-[1fr_1fr] md:items-end">
             <div>
               <SectionLabel>What I offer</SectionLabel>
-              <h2 className="mt-6 text-5xl font-bold leading-[0.95] tracking-[-0.04em] text-white md:text-7xl">
+              <h2 className="mt-6 text-5xl font-bold leading-[0.95] tracking-[0.005em] text-blush md:text-7xl">
                 Services, <span className="text-gradient">tailored.</span>
               </h2>
             </div>
-            <p className="text-lg text-zinc-400 md:text-right">
+            <p className="text-lg text-mauve md:text-right">
               Every engagement is scoped around outcomes. Open a service to see deliverables, timelines and starting budgets.
             </p>
           </Reveal>
@@ -59,7 +59,7 @@ export default function ServicesSection() {
         <div className="mx-auto max-w-5xl">
           <Reveal className="mb-10">
             <SectionLabel>How we&apos;ll work</SectionLabel>
-            <h2 className="mt-6 text-5xl font-bold tracking-[-0.04em] text-white md:text-7xl">A calm, clear process.</h2>
+            <h2 className="mt-6 text-5xl font-bold tracking-[0.005em] text-blush md:text-7xl">A calm, clear process.</h2>
           </Reveal>
 
           <div ref={processRef} className="relative">

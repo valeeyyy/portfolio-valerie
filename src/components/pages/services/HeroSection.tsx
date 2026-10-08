@@ -10,7 +10,7 @@ import { SectionLabel } from "@/components/ui/reveal";
 const serviceLogos: LogoItem[] = services.map((s) => ({
   title: s.title,
   node: (
-    <span className="text-outline text-5xl font-black tracking-tight transition-colors duration-300 hover:text-fuchsia-400 md:text-7xl [-webkit-text-stroke-color:rgb(255_255_255/0.25)]">
+    <span className="font-display text-outline text-5xl uppercase transition-colors duration-300 hover:text-petal md:text-7xl">
       {s.title}
     </span>
   ),
@@ -48,7 +48,7 @@ export default function ServicesHero() {
 
       <motion.div style={{ y: contentY, opacity: contentOpacity }} className="relative z-10 mx-auto flex max-w-5xl flex-1 flex-col items-center justify-center px-6 text-center">
         <SectionLabel>Services · {services.length} ways to collaborate</SectionLabel>
-        <h1 className="mt-8 text-[13vw] font-black leading-[0.9] tracking-[-0.05em] md:text-[8.5rem]">
+        <h1 className="mt-8 text-[13vw] font-black leading-[0.9] tracking-[0.005em] md:text-[8.5rem]">
           {words.map((w, i) => (
             <motion.span
               key={w}
@@ -56,7 +56,7 @@ export default function ServicesHero() {
               animate={{ opacity: 1, y: 0, rotateX: 0 }}
               transition={{ duration: 0.9, delay: 0.15 * i, ease: [0.22, 1, 0.36, 1] }}
               style={{ transformPerspective: 600 }}
-              className={`mr-[0.18em] inline-block ${i === 2 ? "text-gradient animate-gradient" : "text-white"}`}
+              className={`mr-[0.18em] inline-block ${i === 1 ? "text-outline [--outline:#f9a8d4] [-webkit-text-stroke-width:1.5px]" : i === 2 ? "text-gradient animate-gradient" : "text-blush"}`}
             >
               {w}
             </motion.span>
@@ -66,7 +66,7 @@ export default function ServicesHero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.7, duration: 0.8 }}
-          className="mt-8 max-w-2xl text-lg text-zinc-400 md:text-xl"
+          className="mt-8 max-w-2xl text-lg text-mauve md:text-xl"
         >
           End-to-end partnership from first sketch to production launch — or a focused sprint exactly where you need it.
         </motion.p>

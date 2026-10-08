@@ -1,0 +1,51 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+@AGENTS.md
+
+## Commands
+
+- `npm run dev` — dev server (Turbopack)
+- `npm run build` — production build; also generates the global `PageProps` / `LayoutProps` route types, so `npx tsc --noEmit` reports them missing until a build or `next dev` has run
+- `npm run lint` — ESLint (flat config in `eslint.config.mjs`)
+
+There is no test suite.
+
+## Stack notes
+
+- Next.js 16 App Router, React 19, TypeScript. `cacheComponents` is intentionally **off** in `next.config.ts`; the site is fully static (`○`/`●` routes).
+- Tailwind CSS v4 via `@tailwindcss/postcss`. There is no `tailwind.config`: theme tokens, custom utilities (`text-gradient`, `bg-accent-gradient`, `glass`, `text-outline`, `bg-grid`) and keyframes live in `src/app/globals.css` (`@theme inline` / `@utility`).
+- Animation: `motion` (import from `motion/react`, not `framer-motion`), `three` for WebGL, `lenis` for smooth scroll.
+- `lucide-react` v1 has **no brand icons** (GitHub, LinkedIn, etc.), so social links are text.
+- Fonts: **Anton** (`next/font/google`, `--font-anton`) is the display face. `globals.css` applies it in its base layer to `h1`–`h3` and `.font-display`, uppercasing `h1`/`h2`. **Futura 100** (body/UI, Tailwind `font-sans`) is loaded from Adobe Fonts only when `NEXT_PUBLIC_ADOBE_FONTS_KIT_ID` is set (see `.env.example`). Otherwise the stack falls back to system Futura, then Jost. Anton has one weight and `font-synthesis-weight: none` is set, so `font-bold` etc. have no effect on headings.
+- Palette: the **dark theme and all backgrounds, fills, borders and glows are deliberate and fixed**. That means a zinc-950 base, fuchsia/purple accents, and `bg-accent-gradient` for buttons. Only text uses the soft-pink tokens:
+  - `text-blush`: headings and primary copy
+  - `text-petal`: highlights and eyebrows
+  - `text-mauve`: secondary copy
+  - the pink `text-gradient` and `text-outline` utilities (set the stroke colour with the `--outline` CSS var)
+- Remote images (picsum.photos / Unsplash) must be allowed in `images.remotePatterns` in `next.config.ts`.
+
+## Architecture
+
+**Content is data, not CMS.** All portfolio content lives in `src/types/projects.md.ts` (projects, awards, helpers `getProject`/`getNextProject`) and `src/types/service.md.ts` (services, process steps, reviews). Import them as `@/types/projects.md` / `@/types/service.md`. Project detail pages (`src/app/projects/[slug]/page.tsx`) are prebuilt from this data via `generateStaticParams` with `dynamicParams = false`, so adding a project means adding an entry there. Service icons are stored as string keys (`ServiceIcon`) and mapped to lucide components in `components/common/Services.tsx`, because component references can't cross the server→client boundary.
+
+**Root layout owns the persistent chrome.** `src/app/layout.tsx` mounts `SplashCursor`, `NavigationBar`, `LetsTalk` (the "Let's Connect" CTA, shown on every page) and `Footer` once. `NavigationBar` also owns the single site-wide Lenis instance. `src/app/template.tsx` re-mounts on each navigation to provide the page transition.
+
+**Route pages are thin server components** composing client section components from `src/components/pages/<route>/`. Reusable pieces live in `components/common/` (project card, services list, stacking cards, React Bits components) and `components/ui/` (scroll primitives).
+
+**Animation conventions (a project requirement):** animations must be scroll-linked and replay on every pass and after a refresh — never run-once.
+- Use `useScroll({ target, offset })` + `useTransform` for scrubbed effects, or `whileInView` with `viewport={{ once: false }}`.
+- Shared helpers in `components/ui/reveal.tsx`: `Reveal`, `SectionLabel`, `ScrollRevealText`.
+- `Magnetic` and `ConnectButton` are exported from `components/layout/LetsTalk.tsx`; `CONTACT_EMAIL` is defined there too.
+
+**Vendored React Bits components:** `common/LiquidEther.tsx`, `common/LogoLoop.tsx`, `ui/SplashCursor.tsx` and `ui/BlurText.tsx` come from the React Bits shadcn registry (`@react-bits` in `components.json`). They are kept close to upstream, with relaxed lint rules scoped to just these files in `eslint.config.mjs`. Gotchas:
+- Their effects re-initialise when array/object props change identity, so pass **module-level constants** for `colors`, `PALETTE` and `BACK_COLOR`.
+- Local patches to preserve when updating from upstream:
+  - `SplashCursor`: a `PALETTE` prop and proper listener/RAF cleanup.
+  - `BlurText`: replays on every viewport entry.
+- The hero's "Hello, I’m" line uses `BlurText`. The hero portrait is the `HERO_PHOTO` constant in `components/pages/home/HeroSection.tsx`.
+- `LogoLoop` sets each `node` item's font-size from `logoHeight`, so set explicit text sizes on custom nodes (see `ReviewsSection`).
+
+**Layout pitfalls:**
+- Horizontal overflow from off-screen entrance offsets is clipped by `overflow-x: clip` on `html` and on specific containers. Use `clip`, not `hidden`, so `position: sticky` sections (stacking cards, awards track) keep working.

@@ -1,24 +1,40 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
+import { Anton, Jost } from "next/font/google";
 import SplashCursor from "@/components/ui/SplashCursor";
 import NavigationBar from "@/components/layout/NavigationBar";
 import LetsTalk from "@/components/layout/LetsTalk";
 import Footer from "@/components/layout/Footer";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+// Headers, hero text, section titles
+const anton = Anton({
+  variable: "--font-anton",
+  weight: "400",
   subsets: ["latin"],
   display: "swap",
 });
 
+// Fallback for Futura 100 (Adobe Fonts) — geometric, Futura-inspired
+const jost = Jost({
+  variable: "--font-jost",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+/**
+ * Futura 100 is served by Adobe Fonts. Create a Web Project containing it at
+ * fonts.adobe.com and set NEXT_PUBLIC_ADOBE_FONTS_KIT_ID to the project ID.
+ * Without it, the font stack falls back to system Futura, then Jost.
+ */
+const ADOBE_FONTS_KIT_ID = process.env.NEXT_PUBLIC_ADOBE_FONTS_KIT_ID;
+
 export const metadata: Metadata = {
   title: {
-    default: "Valerie — Creative Front-end Engineer",
-    template: "%s · Valerie",
+    default: "Marsha Valerie — Creative Front-end Engineer",
+    template: "%s · Marsha Valerie",
   },
   description:
-    "Portfolio of Valerie, a creative front-end engineer crafting motion-rich, high-performance web experiences with Next.js, TypeScript and WebGL.",
+    "Portfolio of Marsha Valerie, a creative front-end engineer crafting motion-rich, high-performance web experiences with Next.js, TypeScript and WebGL.",
 };
 
 export const viewport: Viewport = {
@@ -32,7 +48,15 @@ const SPLASH_BACK = { r: 0.035, g: 0.035, b: 0.043 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${bricolage.variable} dark h-full antialiased`}>
+    <html lang="en" className={`${anton.variable} ${jost.variable} dark h-full antialiased`}>
+      <head>
+        {ADOBE_FONTS_KIT_ID && (
+          <>
+            <link rel="preconnect" href="https://use.typekit.net" crossOrigin="anonymous" />
+            <link rel="stylesheet" href={`https://use.typekit.net/${ADOBE_FONTS_KIT_ID}.css`} />
+          </>
+        )}
+      </head>
       <body className="grain flex min-h-full flex-col bg-background font-sans text-foreground">
         <SplashCursor
           PALETTE={SPLASH_PALETTE}

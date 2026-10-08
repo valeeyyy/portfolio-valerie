@@ -58,7 +58,7 @@ export function ContainerScroll({
               <span className="size-2.5 rounded-full bg-purple-500/70" />
               <span className="size-2.5 rounded-full bg-zinc-600" />
             </div>
-            <div className="mx-auto flex h-6 w-full max-w-xs items-center justify-center rounded-md bg-white/5 text-[11px] text-zinc-400">
+            <div className="mx-auto flex h-6 w-full max-w-xs items-center justify-center rounded-md bg-white/5 text-[11px] text-mauve">
               {url}
             </div>
             <div className="w-12" />

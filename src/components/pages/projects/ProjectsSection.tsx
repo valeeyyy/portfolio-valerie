@@ -31,7 +31,7 @@ export default function ProjectsSection() {
 
       <div className="mx-auto max-w-7xl">
         <Reveal className="mb-12 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <h2 className="text-4xl font-bold tracking-[-0.03em] text-white md:text-6xl">
+          <h2 className="text-4xl font-bold tracking-[0.005em] text-blush md:text-6xl">
             Every project, <span className="text-gradient">in detail.</span>
           </h2>
 
@@ -44,7 +44,7 @@ export default function ProjectsSection() {
                   onClick={() => setFilter(f)}
                   className={cn(
                     "relative rounded-full px-4 py-2 text-sm font-medium transition-colors",
-                    filter === f ? "text-white" : "text-zinc-400 hover:text-white"
+                    filter === f ? "text-blush" : "text-mauve hover:text-blush"
                   )}
                 >
                   {filter === f && (

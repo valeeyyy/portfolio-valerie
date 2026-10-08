@@ -1,12 +1,12 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { AnimatePresence, motion, useMotionTemplate, useScroll, useSpring, useTransform } from "motion/react";
 import Lenis from "lenis";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
-import { ConnectButton } from "@/components/layout/LetsTalk";
+import { ArrowUpRight } from "lucide-react";
+import { CONTACT_EMAIL, ConnectButton, Magnetic } from "@/components/layout/LetsTalk";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -17,15 +17,13 @@ const links = [
 ];
 
 /**
- * Floating pill navigation. Hides while scrolling down, returns on scroll-up,
- * and owns the site-wide Lenis smooth-scroll instance (it is mounted once in
- * the root layout, so it lives for the whole session).
+ * Minimal navigation. At the top of the page it is a quiet, full-width bar;
+ * as you scroll it is scrubbed into a compact frosted pill (and back again on
+ * scroll-up). Also owns the site-wide Lenis smooth-scroll instance — it is
+ * mounted once in the root layout, so it lives for the whole session.
  */
 export default function NavigationBar() {
   const pathname = usePathname();
-  const { scrollY } = useScroll();
-  const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -41,88 +39,123 @@ export default function NavigationBar() {
     };
   }, []);
 
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setHidden(y > prev && y > 240 && !menuOpen);
-    setScrolled(y > 24);
-  });
+  // 0 at the top → 1 after ~160px of scroll, smoothed with a spring
+  const { scrollY } = useScroll();
+  const progress = useSpring(useTransform(scrollY, [0, 160], [0, 1]), { stiffness: 260, damping: 34, mass: 0.4 });
+
+  const maxWidth = useTransform(progress, [0, 1], ["1280px", "780px"]);
+  const top = useTransform(progress, [0, 1], [0, 14]);
+  const paddingY = useTransform(progress, [0, 1], [22, 10]);
+  const paddingX = useTransform(progress, [0, 1], [24, 18]);
+  const radius = useTransform(progress, [0, 1], [0, 999]);
+  const bgAlpha = useTransform(progress, [0, 1], [0, 0.55]);
+  const borderAlpha = useTransform(progress, [0, 1], [0, 0.08]);
+  const shadowAlpha = useTransform(progress, [0, 1], [0, 0.4]);
+  const blur = useTransform(progress, [0, 1], [0, 16]);
+  const background = useMotionTemplate`rgb(24 24 27 / ${bgAlpha})`;
+  const borderColor = useMotionTemplate`rgb(255 255 255 / ${borderAlpha})`;
+  const boxShadow = useMotionTemplate`0 12px 40px -12px rgb(0 0 0 / ${shadowAlpha})`;
+  const backdropFilter = useMotionTemplate`blur(${blur}px) saturate(140%)`;
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : !href.includes("#") && pathname.startsWith(href));
 
   return (
-    <motion.header
-      animate={{ y: hidden ? -110 : 0 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-x-0 top-0 z-[60] flex justify-center px-4 pt-4"
-    >
-      <nav
-        className={cn(
-          "flex w-full max-w-5xl items-center justify-between rounded-full px-3 py-2 transition-all duration-500 md:px-4",
-          scrolled ? "glass shadow-lg shadow-black/40" : "border border-transparent"
-        )}
+    <motion.header style={{ paddingTop: top }} className="fixed inset-x-0 top-0 z-[60] flex justify-center px-3">
+      <motion.nav
+        style={{
+          maxWidth,
+          paddingTop: paddingY,
+          paddingBottom: paddingY,
+          paddingLeft: paddingX,
+          paddingRight: paddingX,
+          borderRadius: radius,
+          background,
+          borderColor,
+          boxShadow,
+          backdropFilter,
+          WebkitBackdropFilter: backdropFilter,
+        }}
+        className="flex w-full items-center justify-between border"
       >
-        <Link href="/" className="group flex items-center gap-2 pl-2 text-lg font-bold tracking-tight text-white">
-          <span className="bg-accent-gradient grid size-8 place-items-center rounded-xl text-sm font-black shadow-[0_0_20px_-4px_rgb(217_70_239/0.8)] transition-transform duration-500 group-hover:rotate-[20deg]">
-            V
-          </span>
-          valerie<span className="text-fuchsia-400">.</span>
+        <Link
+          href="/"
+          onClick={() => setMenuOpen(false)}
+          className="group flex items-baseline gap-1 font-display text-xl uppercase tracking-[0.02em] text-blush"
+        >
+          Marsha Valerie
+          <span className="size-1.5 rounded-full bg-fuchsia-400 transition-transform duration-500 group-hover:scale-150" />
         </Link>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-7 md:flex">
           {links.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
                 className={cn(
-                  "relative block rounded-full px-4 py-2 text-sm font-medium transition-colors",
-                  isActive(link.href) ? "text-white" : "text-zinc-400 hover:text-white"
+                  "group relative py-1 text-xs font-medium uppercase tracking-[0.18em] transition-colors",
+                  isActive(link.href) ? "text-petal" : "text-mauve hover:text-blush"
                 )}
               >
-                {isActive(link.href) && (
-                  <motion.span
-                    layoutId="nav-pill"
-                    className="absolute inset-0 -z-10 rounded-full border border-white/10 bg-white/[0.07]"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  />
-                )}
                 {link.label}
+                <span
+                  className={cn(
+                    "absolute -bottom-0.5 left-0 h-px w-full origin-left bg-current transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    isActive(link.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                  )}
+                />
               </Link>
             </li>
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
-          <ConnectButton size="sm" className="hidden sm:inline-flex" />
+        <div className="flex items-center gap-3">
+          <Magnetic strength={0.25} className="hidden sm:inline-block">
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-white/15 px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] text-blush transition-colors duration-500 hover:border-transparent hover:text-white"
+            >
+              <span className="bg-accent-gradient absolute inset-0 translate-y-full rounded-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0" />
+              <span className="relative">Let&apos;s Connect</span>
+              <ArrowUpRight className="relative size-3.5 transition-transform duration-300 group-hover:rotate-45" />
+            </a>
+          </Magnetic>
+
           <button
             type="button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
-            className="grid size-10 place-items-center rounded-full border border-white/10 text-white md:hidden"
+            className="relative grid size-10 place-items-center md:hidden"
           >
-            {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+            <motion.span
+              animate={menuOpen ? { rotate: 45, y: 0 } : { rotate: 0, y: -4 }}
+              transition={{ duration: 0.3 }}
+              className="absolute h-[1.5px] w-6 bg-blush"
+            />
+            <motion.span
+              animate={menuOpen ? { rotate: -45, y: 0 } : { rotate: 0, y: 4 }}
+              transition={{ duration: 0.3 }}
+              className="absolute h-[1.5px] w-6 bg-blush"
+            />
           </button>
         </div>
-      </nav>
+      </motion.nav>
 
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -16, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -16, scale: 0.97 }}
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="glass absolute inset-x-4 top-[4.75rem] rounded-3xl p-3 md:hidden"
+            className="glass absolute inset-x-3 top-[5.25rem] rounded-3xl p-3 md:hidden"
           >
             {links.map((link, i) => (
               <motion.div key={link.href} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * i }}>
                 <Link
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className={cn(
-                    "block rounded-2xl px-4 py-3 text-2xl font-semibold tracking-tight",
-                    isActive(link.href) ? "text-gradient" : "text-white"
-                  )}
+                  className={cn("block rounded-2xl px-4 py-3 font-display text-3xl uppercase", isActive(link.href) ? "text-gradient" : "text-blush")}
                 >
                   {link.label}
                 </Link>

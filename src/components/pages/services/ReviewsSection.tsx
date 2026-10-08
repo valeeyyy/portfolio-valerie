@@ -10,19 +10,19 @@ function ReviewCard({ review }: { review: Review }) {
   return (
     <figure className="group relative flex min-h-[17rem] text-base w-[22rem] flex-col justify-between gap-6 rounded-3xl border border-white/10 bg-zinc-900/70 p-6 transition-colors hover:border-fuchsia-500/40 md:w-[26rem]">
       <div className="flex items-center justify-between">
-        <div className="flex gap-0.5 text-fuchsia-400">
+        <div className="flex gap-0.5 text-petal">
           {Array.from({ length: review.rating }).map((_, i) => (
             <Star key={i} className="size-4 fill-current" />
           ))}
         </div>
-        <Quote className="size-6 text-white/10 transition-colors group-hover:text-fuchsia-400/40" />
+        <Quote className="size-6 text-blush/10 transition-colors group-hover:text-petal/40" />
       </div>
-      <blockquote className="text-[15px] leading-relaxed text-zinc-300 whitespace-normal">&ldquo;{review.quote}&rdquo;</blockquote>
+      <blockquote className="text-[15px] leading-relaxed text-blush/80 whitespace-normal">&ldquo;{review.quote}&rdquo;</blockquote>
       <figcaption className="flex items-center gap-3">
         <Image src={review.avatar} alt={review.name} width={44} height={44} className="size-11 rounded-full object-cover ring-2 ring-fuchsia-500/30" />
         <div>
-          <p className="font-semibold text-white">{review.name}</p>
-          <p className="text-sm text-zinc-500">
+          <p className="font-semibold text-blush">{review.name}</p>
+          <p className="text-sm text-mauve/75">
             {review.role}, {review.company}
           </p>
         </div>
@@ -46,15 +46,15 @@ export default function ReviewsSection() {
           <SectionLabel>Kind words</SectionLabel>
         </Reveal>
         <ScrollRevealText
-          className="mt-8 text-3xl font-semibold leading-[1.15] tracking-tight text-white md:text-5xl"
+          className="mt-8 text-3xl font-semibold leading-[1.15] tracking-tight text-blush md:text-5xl"
           highlight={["awards", "sells"]}
           text={`“${featured.quote}”`}
         />
         <Reveal className="mt-8 flex items-center gap-3" y={20}>
           <Image src={featured.avatar} alt={featured.name} width={48} height={48} className="size-12 rounded-full object-cover ring-2 ring-fuchsia-500/40" />
           <div>
-            <p className="font-semibold text-white">{featured.name}</p>
-            <p className="text-sm text-zinc-500">
+            <p className="font-semibold text-blush">{featured.name}</p>
+            <p className="text-sm text-mauve/75">
               {featured.role}, {featured.company}
             </p>
           </div>

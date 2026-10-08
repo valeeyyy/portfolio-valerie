@@ -40,7 +40,7 @@ export function ConnectButton({ className, size = "md" }: { className?: string; 
       <a
         href={`mailto:${CONTACT_EMAIL}`}
         className={cn(
-          "group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(110deg,#d946ef,#a855f7,#7c3aed,#d946ef)] bg-[length:250%_auto] font-semibold text-white shadow-[0_0_40px_-8px_rgb(217_70_239/0.7)] transition-[background-position,box-shadow] duration-700 hover:bg-right hover:shadow-[0_0_60px_-6px_rgb(217_70_239/0.9)]",
+          "group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(110deg,#d946ef,#a855f7,#7c3aed,#d946ef)] bg-[length:250%_auto] font-semibold text-blush shadow-[0_0_40px_-8px_rgb(217_70_239/0.7)] transition-[background-position,box-shadow] duration-700 hover:bg-right hover:shadow-[0_0_60px_-6px_rgb(217_70_239/0.9)]",
           size === "sm" ? "px-4 py-2 text-sm" : "px-6 py-3.5 text-base",
           className
         )}
@@ -75,8 +75,8 @@ export default function LetsTalk() {
       <div className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
 
       <motion.div style={{ scale, y }} className="relative mx-auto flex max-w-6xl flex-col items-center text-center">
-        <p className="mb-6 text-sm uppercase tracking-[0.3em] text-zinc-400">Have an idea?</p>
-        <h2 className="text-[13vw] font-bold leading-[0.9] tracking-[-0.04em] text-white md:text-[9rem]">
+        <p className="mb-6 text-sm uppercase tracking-[0.3em] text-mauve">Have an idea?</p>
+        <h2 className="text-[13vw] font-bold leading-[0.9] tracking-[0.005em] text-blush md:text-[9rem]">
           Let&apos;s make it
           <br />
           <span className="text-gradient animate-gradient">unforgettable.</span>
@@ -101,18 +101,18 @@ export default function LetsTalk() {
                   <textPath href="#lt-circle" textLength="488" lengthAdjust="spacing">Let&apos;s Connect • Let&apos;s Connect • </textPath>
                 </text>
               </svg>
-              <ArrowUpRight className="relative size-10 text-white transition-transform duration-500 group-hover:rotate-45" />
+              <ArrowUpRight className="relative size-10 text-blush transition-transform duration-500 group-hover:rotate-45" />
             </motion.a>
           </Magnetic>
 
           <div className="flex flex-col items-center gap-3 md:items-start">
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="text-2xl font-medium text-white underline decoration-fuchsia-500/50 decoration-2 underline-offset-8 transition-colors hover:decoration-fuchsia-400 md:text-3xl"
+              className="text-2xl font-medium text-blush underline decoration-petal/50 decoration-2 underline-offset-8 transition-colors hover:decoration-petal md:text-3xl"
             >
               {CONTACT_EMAIL}
             </a>
-            <p className="text-zinc-400">Usually replies within 24 hours · Open for Q1 2027</p>
+            <p className="text-mauve">Usually replies within 24 hours · Open for Q1 2027</p>
           </div>
         </div>
       </motion.div>

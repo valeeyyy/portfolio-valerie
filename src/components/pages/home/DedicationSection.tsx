@@ -84,7 +84,7 @@ export function AboutSection() {
             <motion.div style={{ y: imgY }} className="absolute -inset-[12%]">
               <Image
                 src="https://picsum.photos/seed/valerie-portrait/900/1100"
-                alt="Portrait of Valerie"
+                alt="Portrait of Marsha Valerie"
                 fill
                 sizes="(min-width: 1024px) 40vw, 90vw"
                 className="object-cover grayscale-[30%]"
@@ -93,8 +93,8 @@ export function AboutSection() {
             <div className="absolute inset-0 bg-gradient-to-t from-fuchsia-950/70 via-transparent to-purple-500/10" />
             <div className="glass absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl px-4 py-3">
               <div>
-                <p className="font-semibold text-white">Valerie</p>
-                <p className="text-sm text-zinc-400">Creative Front-end Engineer</p>
+                <p className="font-semibold text-blush">Marsha Valerie</p>
+                <p className="text-sm text-mauve">Creative Front-end Engineer</p>
               </div>
               <span className="relative flex size-2.5">
                 <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/70" />
@@ -116,7 +116,7 @@ export function AboutSection() {
                 <textPath href="#about-badge" textLength="274" lengthAdjust="spacing">8 years • of craft • since 2018 •</textPath>
               </text>
             </svg>
-            <Sparkles className="size-7 text-white" />
+            <Sparkles className="size-7 text-blush" />
           </motion.div>
         </div>
 
@@ -126,7 +126,7 @@ export function AboutSection() {
             <SectionLabel>About me</SectionLabel>
           </Reveal>
           <ScrollRevealText
-            className="mt-8 text-3xl font-medium leading-[1.2] tracking-tight text-white md:text-[2.75rem]"
+            className="mt-8 text-3xl font-medium leading-[1.2] tracking-tight text-blush md:text-[2.75rem]"
             highlight={["motion", "performance", "people"]}
             text="I'm a front-end engineer and motion designer who believes the best interfaces are felt before they are understood. For eight years I've partnered with startups and studios to turn ambitious ideas into products where motion, performance and accessibility work together — built for real people, not just portfolios."
           />
@@ -134,10 +134,10 @@ export function AboutSection() {
           <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-y border-white/10 py-10 md:grid-cols-4">
             {stats.map((s, i) => (
               <Reveal key={s.label} delay={i * 0.08} y={24}>
-                <p className="text-gradient text-5xl font-bold tracking-tight md:text-6xl">
+                <p className="font-display text-gradient text-5xl md:text-6xl">
                   <Counter value={s.value} suffix={s.suffix} />
                 </p>
-                <p className="mt-2 text-sm text-zinc-400">{s.label}</p>
+                <p className="mt-2 text-sm text-mauve">{s.label}</p>
               </Reveal>
             ))}
           </div>
@@ -154,9 +154,9 @@ export function AboutSection() {
                 className="group relative overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/60 p-6 transition-colors hover:border-fuchsia-500/40"
               >
                 <div className="pointer-events-none absolute -right-10 -top-10 size-32 rounded-full bg-fuchsia-600/0 blur-2xl transition-colors duration-500 group-hover:bg-fuchsia-600/25" />
-                <skill.icon className="size-6 text-fuchsia-300" />
-                <h3 className="mt-4 text-xl font-semibold text-white">{skill.title}</h3>
-                <ul className="mt-3 space-y-1.5 text-sm text-zinc-400">
+                <skill.icon className="size-6 text-petal" />
+                <h3 className="mt-4 text-xl font-semibold text-blush">{skill.title}</h3>
+                <ul className="mt-3 space-y-1.5 text-sm text-mauve">
                   {skill.items.map((it) => (
                     <li key={it}>{it}</li>
                   ))}
@@ -190,16 +190,16 @@ function AwardCard({ award, index, progress }: { award: Award; index: number; pr
       <div className="pointer-events-none absolute -bottom-20 -right-20 size-56 rounded-full bg-fuchsia-600/10 blur-3xl transition-colors duration-700 group-hover:bg-fuchsia-500/30" />
 
       <div className="flex items-center justify-between">
-        <span className="grid size-12 place-items-center rounded-2xl border border-white/10 bg-white/5 text-fuchsia-300">
+        <span className="grid size-12 place-items-center rounded-2xl border border-white/10 bg-white/5 text-petal">
           <Icon className="size-5" />
         </span>
-        <span className="rounded-full border border-white/10 px-3 py-1 text-xs uppercase tracking-[0.15em] text-zinc-400">{award.kind}</span>
+        <span className="rounded-full border border-white/10 px-3 py-1 text-xs uppercase tracking-[0.15em] text-mauve">{award.kind}</span>
       </div>
       <div>
-        <p className="text-6xl font-bold tracking-tight text-white/10 transition-colors duration-500 group-hover:text-fuchsia-400/30">{award.year}</p>
-        <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-white">{award.title}</h3>
-        <p className="mt-1 text-sm font-medium text-fuchsia-300">{award.issuer}</p>
-        <p className="mt-3 text-sm leading-relaxed text-zinc-400">{award.detail}</p>
+        <p className="font-display text-6xl text-blush/10 transition-colors duration-500 group-hover:text-petal/30">{award.year}</p>
+        <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-blush">{award.title}</h3>
+        <p className="mt-1 text-sm font-medium text-petal">{award.issuer}</p>
+        <p className="mt-3 text-sm leading-relaxed text-mauve">{award.detail}</p>
       </div>
     </motion.article>
   );
@@ -229,13 +229,13 @@ export function AwardsSection() {
         <div className="mx-auto mb-12 flex w-full max-w-7xl items-end justify-between gap-6 px-6">
           <div>
             <SectionLabel>Awards &amp; certifications</SectionLabel>
-            <h2 className="mt-5 text-5xl font-bold leading-[0.95] tracking-[-0.04em] text-white md:text-7xl">
+            <h2 className="mt-5 text-5xl font-bold leading-[0.95] tracking-[0.005em] text-blush md:text-7xl">
               Recognition <span className="text-gradient">earned</span>,
               <br className="hidden md:block" /> not claimed.
             </h2>
           </div>
-          <div className="hidden items-center gap-3 text-sm text-zinc-500 md:flex">
-            <AwardIcon className="size-4 text-fuchsia-400" />
+          <div className="hidden items-center gap-3 text-sm text-mauve/75 md:flex">
+            <AwardIcon className="size-4 text-petal" />
             {awards.length} highlights
           </div>
         </div>
