@@ -4,7 +4,6 @@ import { motion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { ArrowDown } from "lucide-react";
 import LiquidEther from "@/components/common/LiquidEther";
 import LogoLoop, { type LogoItem } from "@/components/common/LogoLoop";
 import { ConnectButton, Magnetic } from "@/components/layout/LetsTalk";
@@ -64,7 +63,7 @@ export default function HeroSection() {
   const bgOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.2]);
 
   return (
-    <section ref={ref} className="relative flex min-h-[100svh] flex-col overflow-hidden pt-28">
+    <section ref={ref} className="relative flex flex-col overflow-hidden">
       {/* React Bits LiquidEther background */}
       <motion.div style={{ y: bgY, opacity: bgOpacity }} className="absolute inset-0">
         <LiquidEther
@@ -83,7 +82,7 @@ export default function HeroSection() {
 
       <motion.div
         style={{ opacity: contentOpacity, scale: contentScale }}
-        className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-14 px-6 pb-10 lg:grid-cols-[1.3fr_0.7fr] lg:gap-10"
+        className="relative z-10 mx-auto grid min-h-[100svh] w-full max-w-6xl content-center items-center gap-14 px-6 py-28 lg:grid-cols-[1.3fr_0.7fr] lg:gap-10"
       >
         <div className="flex flex-col">
           {/* small supporting intro */}
@@ -106,7 +105,7 @@ export default function HeroSection() {
             />
           </div>
 
-          <h1 aria-label="Marsha Valerie" className="mt-3 text-[24vw] leading-[0.86] sm:text-[18vw] lg:text-[10.5rem] xl:text-[12rem]">
+          <h1 aria-label="Marsha Valerie" className="mt-3 text-[22vw] leading-[0.86] sm:text-[16vw] lg:text-[9rem] xl:text-[10.25rem]">
             {nameLines.map((line, i) => (
               <motion.span key={line.text} style={{ x: lineX[i] }} className="block overflow-hidden pb-[0.04em]">
                 <motion.span
@@ -157,24 +156,10 @@ export default function HeroSection() {
             </motion.div>
           </div>
 
-          <motion.a
-            href="#about"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.4 }}
-            className="mt-14 hidden items-center gap-3 self-start text-sm text-mauve/75 transition-colors hover:text-blush md:inline-flex"
-          >
-            <span className="grid size-9 place-items-center rounded-full border border-white/10">
-              <motion.span animate={{ y: [0, 4, 0] }} transition={{ repeat: Infinity, duration: 1.6 }}>
-                <ArrowDown className="size-4" />
-              </motion.span>
-            </span>
-            Scroll to explore
-          </motion.a>
         </div>
 
         {/* ---- Photo area ---- */}
-        <motion.figure style={{ y: photoY }} className="relative mx-auto -mt-6 w-full max-w-[22rem] lg:-mt-24 lg:max-w-none">
+        <motion.figure style={{ y: photoY }} className="relative mx-auto -mt-6 w-full max-w-[20rem] lg:-mt-16 lg:max-w-[23rem]">
           <div aria-hidden className="pointer-events-none absolute inset-6 -z-10 rounded-t-full bg-pink-500 opacity-40 blur-3xl" />
           {/* offset outline arch */}
           <motion.div
@@ -196,7 +181,7 @@ export default function HeroSection() {
         </motion.figure>
       </motion.div>
 
-      {/* React Bits LogoLoop — tech stack marquee */}
+      {/* React Bits LogoLoop — tech stack marquee; sits just below the first screen, so it only shows once you scroll */}
       <div data-nav-fade className="relative z-10 border-y border-white/5 bg-zinc-950/60 py-6">
         <LogoLoop logos={stackLogos} speed={60} gap={56} logoHeight={32} pauseOnHover scaleOnHover fadeOut fadeOutColor="#09090b" ariaLabel="Technologies I work with" />
       </div>

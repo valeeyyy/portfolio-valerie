@@ -13,7 +13,7 @@ export default function Home() {
       <AboutSection />
       <ProjectsSection />
 
-      <section className="relative px-6 py-24 md:py-32">
+      <section className="relative px-6 pb-12 pt-16 md:pb-16 md:pt-20">
         <div className="mx-auto max-w-6xl">
           <Reveal className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>

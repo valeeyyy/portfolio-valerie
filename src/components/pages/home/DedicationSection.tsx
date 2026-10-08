@@ -59,7 +59,7 @@ const ABOUT_HEADING_STYLE = { letterSpacing: "0.005em", lineHeight: 0.9 };
 
 export function AboutSection() {
   return (
-    <section id="about" className="relative scroll-mt-24 overflow-x-clip px-6 py-28 md:py-40">
+    <section id="about" className="relative scroll-mt-24 overflow-x-clip px-6 pb-14 pt-28 md:pb-20 md:pt-40">
       <div className="pointer-events-none absolute left-1/2 top-24 size-[520px] -translate-x-1/2 rounded-full bg-pink-700/20 blur-[120px]" />
 
       {/* scattered sparkles — the side ones sit in the margins beside the centred copy, so they only show on wide screens */}
@@ -139,7 +139,7 @@ function AwardCard({ award, index, progress }: { award: Award; index: number; pr
           toggle();
         }
       }}
-      className="group relative h-[27rem] w-[84vw] shrink-0 cursor-pointer rounded-[2rem] outline-none [perspective:1200px] focus-visible:ring-2 focus-visible:ring-pink-300/60 sm:w-[30rem]"
+      className="group relative h-[27rem] w-[88vw] shrink-0 cursor-pointer rounded-[2rem] outline-none [perspective:1200px] focus-visible:ring-2 focus-visible:ring-pink-300/60 sm:w-[36rem]"
     >
       <motion.div
         animate={{ rotateY: flipped ? 180 : 0 }}
@@ -167,7 +167,7 @@ function AwardCard({ award, index, progress }: { award: Award; index: number; pr
 
         {/* back — image */}
         <div className={cn(face, "bg-zinc-900 [transform:rotateY(180deg)]")}>
-          <Image src={award.image} alt={award.title} fill sizes="(min-width: 640px) 30rem, 84vw" className="object-cover" />
+          <Image src={award.image} alt={award.title} fill sizes="(min-width: 640px) 36rem, 88vw" className="object-cover" />
         </div>
       </motion.div>
     </motion.article>
@@ -193,7 +193,7 @@ export function AwardsSection() {
   const barScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <section ref={ref} id="awards" className="relative h-[320vh]">
+    <section ref={ref} id="awards" className="relative h-[170vh]">
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
         <div className="mx-auto mb-12 flex w-full max-w-7xl items-end justify-between gap-6 px-6">
           <div>

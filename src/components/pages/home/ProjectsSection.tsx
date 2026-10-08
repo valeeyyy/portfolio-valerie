@@ -16,7 +16,7 @@ export default function ProjectsSection() {
   const featured = projects.filter((p) => p.featured);
 
   return (
-    <section id="work" className="relative bg-black px-4 pb-24 pt-28 [--peek:5rem] [--stack-top:1.5rem] md:pb-32 md:pt-40 md:[--peek:6rem]">
+    <section id="work" className="relative bg-black px-4 pb-12 pt-16 [--peek:5rem] [--stack-top:1.5rem] md:pb-16 md:pt-24 md:[--peek:6rem]">
       <Reveal className="mx-auto max-w-7xl text-center">
         <h2 className="text-[15vw] leading-[0.88] tracking-[0.005em] text-blush md:text-[9.5rem]">
           Work that <span className="text-outline [--outline:#f9a8d4] [-webkit-text-stroke-width:1.5px]">moves</span>{" "}
