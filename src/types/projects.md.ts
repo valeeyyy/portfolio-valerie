@@ -299,6 +299,11 @@ export const getNextProject = (slug: string) => {
   return projects[(i + 1) % projects.length];
 };
 
+export const getPreviousProject = (slug: string) => {
+  const i = projects.findIndex((p) => p.slug === slug);
+  return projects[(i - 1 + projects.length) % projects.length];
+};
+
 export const awards: Award[] = [
   {
     title: "Site of the Day — Maison Noir",

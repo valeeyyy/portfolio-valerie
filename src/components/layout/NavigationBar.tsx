@@ -11,9 +11,8 @@ import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/projects", label: "Work" },
+  { href: "/projects", label: "Projects" },
   { href: "/services", label: "Services" },
-  { href: "/#about", label: "About" },
 ];
 
 /** Past this many px of scroll the bar turns into the floating pill. */

@@ -2,7 +2,7 @@
 
 import { animate, motion, useInView, useMotionValue, useScroll, useTransform, type MotionProps, type MotionValue, type Variants } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { Award as AwardIcon, BadgeCheck, Code, Mic, Palette, Sparkles, Trophy, WandSparkles } from "lucide-react";
+import { Award as AwardIcon, BadgeCheck, Mic, Trophy } from "lucide-react";
 import { awards, type Award } from "@/types/projects.md";
 import FoldText from "@/components/ui/FoldText";
 import { Reveal, ScrollRevealText, SectionLabel } from "@/components/ui/reveal";
@@ -11,29 +11,6 @@ import { cn } from "@/lib/utils";
 /* ------------------------------------------------------------------ */
 /*  About Me                                                           */
 /* ------------------------------------------------------------------ */
-
-const skills = [
-  {
-    icon: Code,
-    title: "Engineering",
-    items: ["Next.js & React", "TypeScript", "Node & Edge runtimes", "Testing & CI"],
-  },
-  {
-    icon: WandSparkles,
-    title: "Motion",
-    items: ["Scroll choreography", "Motion / GSAP", "WebGL & GLSL", "Three.js / R3F"],
-  },
-  {
-    icon: Palette,
-    title: "Design",
-    items: ["Product & UI design", "Design systems", "Figma prototyping", "Accessibility (WCAG)"],
-  },
-  {
-    icon: Sparkles,
-    title: "AI Products",
-    items: ["Streaming UIs", "Agent workflows", "RAG interfaces", "Evaluation tooling"],
-  },
-];
 
 const stats = [
   { value: 8, suffix: "+", label: "Years building for the web" },
@@ -164,29 +141,6 @@ export function AboutSection() {
               </p>
               <p className="mt-2 text-sm text-mauve">{s.label}</p>
             </Reveal>
-          ))}
-        </div>
-
-        <div className="mt-12 grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {skills.map((skill, i) => (
-            <motion.div
-              key={skill.title}
-              initial={{ opacity: 0, y: 40, rotateX: -25 }}
-              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-              viewport={{ once: false, amount: 0.4 }}
-              transition={{ duration: 0.8, delay: (i % 4) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              style={{ transformPerspective: 800 }}
-              className="group relative flex flex-col items-center overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/60 p-6 transition-colors hover:border-pink-400/50"
-            >
-              <div className="pointer-events-none absolute -top-10 left-1/2 size-32 -translate-x-1/2 rounded-full bg-pink-500/0 blur-2xl transition-colors duration-500 group-hover:bg-pink-500/25" />
-              <skill.icon className="size-6 text-petal" />
-              <h3 className="mt-4 text-xl font-semibold text-blush transition-colors group-hover:text-petal">{skill.title}</h3>
-              <ul className="mt-3 space-y-1.5 text-sm text-mauve">
-                {skill.items.map((it) => (
-                  <li key={it}>{it}</li>
-                ))}
-              </ul>
-            </motion.div>
           ))}
         </div>
       </div>

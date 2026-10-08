@@ -6,9 +6,8 @@ import { ConnectButton } from "@/components/layout/LetsTalk";
 
 const sitemap = [
   { href: "/", label: "Home" },
-  { href: "/projects", label: "Work" },
+  { href: "/projects", label: "Projects" },
   { href: "/services", label: "Services" },
-  { href: "/#about", label: "About" },
 ];
 
 // lucide-react v1 has no brand icons, so each channel is labelled by name

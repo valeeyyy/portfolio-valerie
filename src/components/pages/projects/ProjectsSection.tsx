@@ -1,28 +1,24 @@
 "use client";
 
-import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { useState } from "react";
-import { projectCategories, projects, type ProjectCategory } from "@/types/projects.md";
+import { motion } from "motion/react";
+import { projects } from "@/types/projects.md";
 import LiquidEther from "@/components/common/LiquidEther";
 import Project from "@/components/common/Project";
-import { Reveal } from "@/components/ui/reveal";
-import { cn } from "@/lib/utils";
 
 const ETHER_COLORS = ["#ec4899", "#d946ef", "#be185d"];
 
-type Filter = "All" | ProjectCategory;
-const filters: Filter[] = ["All", ...projectCategories];
+// Same word treatment as the Services hero: blush → pink outline → gradient
+const titleWords = [
+  { text: "From", className: "text-blush" },
+  { text: "concept", className: "text-blush" },
+  { text: "to", className: "text-outline [--outline:#f9a8d4] [-webkit-text-stroke-width:1.5px]" },
+  { text: "creation", className: "text-gradient animate-gradient" },
+];
 
-/**
- * Filterable project grid floating over a React Bits LiquidEther field.
- * Cards re-flow with shared-layout animation when the filter changes.
- */
+/** Projects page: title + intro, then a 3-up grid of project cards over a React Bits LiquidEther field. */
 export default function ProjectsSection() {
-  const [filter, setFilter] = useState<Filter>("All");
-  const visible = filter === "All" ? projects : projects.filter((p) => p.category === filter);
-
   return (
-    <section className="relative isolate overflow-hidden px-6 py-24 md:py-32">
+    <section className="relative isolate overflow-hidden px-6 pb-24 pt-36 md:pb-32 md:pt-44">
       {/* liquid ether backdrop */}
       <div className="absolute inset-0 -z-10 opacity-70">
         <LiquidEther colors={ETHER_COLORS} mouseForce={16} cursorSize={90} resolution={0.35} autoDemo autoSpeed={0.35} autoIntensity={1.8} />
@@ -30,54 +26,36 @@ export default function ProjectsSection() {
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgb(9_9_11/0.35),#09090b_85%)]" />
 
       <div className="mx-auto max-w-7xl">
-        <Reveal className="mb-12 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <h2 className="text-4xl font-bold tracking-[0.005em] text-blush md:text-6xl">
-            Every project, <span className="text-gradient">in detail.</span>
-          </h2>
-
-          <LayoutGroup id="project-filters">
-            <div className="glass flex flex-wrap gap-1 rounded-full p-1.5">
-              {filters.map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  onClick={() => setFilter(f)}
-                  className={cn(
-                    "relative rounded-full px-4 py-2 text-sm font-medium transition-colors",
-                    filter === f ? "text-blush" : "text-mauve hover:text-blush"
-                  )}
-                >
-                  {filter === f && (
-                    <motion.span
-                      layoutId="filter-pill"
-                      className="bg-accent-gradient absolute inset-0 -z-10 rounded-full"
-                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                    />
-                  )}
-                  {f}
-                </button>
-              ))}
-            </div>
-          </LayoutGroup>
-        </Reveal>
-
-        <motion.div layout className="grid gap-6 md:grid-cols-2">
-          <AnimatePresence mode="popLayout">
-            {visible.map((p, i) => (
-              <motion.div
-                key={p.slug}
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className={cn(i % 3 === 0 && visible.length > 2 && "md:col-span-2")}
+        <header className="mx-auto max-w-5xl text-center">
+          <h1 className="text-[14vw] leading-[0.9] tracking-[0.005em] md:text-[7.5rem]">
+            {titleWords.map((w, i) => (
+              <motion.span
+                key={w.text}
+                initial={{ opacity: 0, y: 60, rotateX: -80 }}
+                animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                transition={{ duration: 0.9, delay: 0.15 * i, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformPerspective: 600 }}
+                className={`mr-[0.18em] inline-block ${w.className}`}
               >
-                <Project project={p} index={i} size={i % 3 === 0 && visible.length > 2 ? "large" : "default"} className="h-full" />
-              </motion.div>
+                {w.text}
+              </motion.span>
             ))}
-          </AnimatePresence>
-        </motion.div>
+          </h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7, duration: 0.8 }}
+            className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-mauve md:text-xl"
+          >
+            Explore a selection of projects where ideas take shape through thoughtful design, technology, and a touch of creative experimentation.
+          </motion.p>
+        </header>
+
+        <div className="mt-20 grid gap-6 md:mt-28 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+          {projects.slice(0, 6).map((p, i) => (
+            <Project key={p.slug} project={p} index={i} className="h-full" />
+          ))}
+        </div>
       </div>
     </section>
   );
