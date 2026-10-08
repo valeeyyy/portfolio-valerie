@@ -38,11 +38,11 @@ const linkClass = "text-blush/80 decoration-petal decoration-1 underline-offset-
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-white/10 bg-zinc-950">
+    <footer className="relative border-t border-white/10 bg-surface-2">
       <div className="mx-auto grid max-w-7xl gap-14 px-6 pb-14 pt-20 md:grid-cols-2 lg:grid-cols-[1.7fr_0.6fr_1fr] lg:gap-12 lg:pt-24">
         {/* Heading + CTA */}
         <div className="md:col-span-2 lg:col-span-1">
-          <h2 className="text-[13vw] leading-[0.9] tracking-[0.005em] md:text-7xl xl:text-[5.5rem]">
+          <h2 className="text-[13vw] leading-[1.05] tracking-[0.005em] md:text-7xl xl:text-[5.5rem]">
             {headingLines.map((line, li) => (
               <span key={li} className="block">
                 {line.map((word, wi) => {
@@ -71,11 +71,11 @@ export default function Footer() {
 
         {/* Discover */}
         <nav aria-label="Footer">
-          <p className="mb-5 text-xs font-medium uppercase tracking-[0.3em] text-mauve">Discover</p>
+          <p className="mb-5 font-display text-2xl uppercase tracking-tight text-blush">Discover</p>
           <ul className="space-y-3">
             {sitemap.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className={`font-display text-2xl uppercase ${linkClass}`}>
+                <Link href={l.href} className={`text-base md:text-lg ${linkClass}`}>
                   {l.label}
                 </Link>
               </li>
@@ -85,7 +85,7 @@ export default function Footer() {
 
         {/* Get in touch */}
         <div>
-          <p className="mb-5 text-xs font-medium uppercase tracking-[0.3em] text-mauve">Get in touch</p>
+          <p className="mb-5 font-display text-2xl uppercase tracking-tight text-blush">Get in touch</p>
           <ul className="space-y-4">
             {contacts.map((c) => (
               <li key={c.label}>
