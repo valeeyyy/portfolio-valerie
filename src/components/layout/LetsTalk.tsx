@@ -40,7 +40,7 @@ export function ConnectButton({ className, size = "md" }: { className?: string; 
       <a
         href={`mailto:${CONTACT_EMAIL}`}
         className={cn(
-          "group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(110deg,#d946ef,#a855f7,#7c3aed,#d946ef)] bg-[length:250%_auto] font-semibold text-blush shadow-[0_0_40px_-8px_rgb(217_70_239/0.7)] transition-[background-position,box-shadow] duration-700 hover:bg-right hover:shadow-[0_0_60px_-6px_rgb(217_70_239/0.9)]",
+          "group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(110deg,#d946ef,#ec4899,#be185d,#d946ef)] bg-[length:250%_auto] font-semibold text-blush shadow-[0_0_40px_-8px_rgb(217_70_239/0.7)] transition-[background-position,box-shadow] duration-700 hover:bg-right hover:shadow-[0_0_60px_-6px_rgb(217_70_239/0.9)]",
           size === "sm" ? "px-4 py-2 text-sm" : "px-6 py-3.5 text-base",
           className
         )}

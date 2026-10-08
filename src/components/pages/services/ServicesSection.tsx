@@ -55,7 +55,7 @@ export default function ServicesSection() {
       </section>
 
       <section className="relative px-6 py-24 md:py-32">
-        <div className="pointer-events-none absolute right-0 top-1/3 size-[480px] rounded-full bg-purple-700/20 blur-[140px]" />
+        <div className="pointer-events-none absolute right-0 top-1/3 size-[480px] rounded-full bg-pink-700/20 blur-[140px]" />
         <div className="mx-auto max-w-5xl">
           <Reveal className="mb-10">
             <SectionLabel>How we&apos;ll work</SectionLabel>
@@ -67,7 +67,7 @@ export default function ServicesSection() {
             <div className="absolute bottom-10 left-6 top-10 w-px bg-white/10 md:left-12" />
             <motion.div
               style={{ scaleY: lineScale }}
-              className="absolute bottom-10 left-6 top-10 w-px origin-top bg-gradient-to-b from-fuchsia-400 via-purple-500 to-violet-600 md:left-12"
+              className="absolute bottom-10 left-6 top-10 w-px origin-top bg-gradient-to-b from-fuchsia-400 via-pink-500 to-pink-600 md:left-12"
             />
             {processSteps.map((s, i) => (
               <Step key={s.step} step={s} index={i} total={processSteps.length} progress={scrollYProgress} />

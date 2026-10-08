@@ -72,7 +72,7 @@ export function AboutSection() {
 
   return (
     <section ref={ref} id="about" className="relative scroll-mt-24 px-6 py-28 md:py-40">
-      <div className="pointer-events-none absolute -left-40 top-40 size-[420px] rounded-full bg-purple-700/20 blur-[120px]" />
+      <div className="pointer-events-none absolute -left-40 top-40 size-[420px] rounded-full bg-pink-700/20 blur-[120px]" />
 
       <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
         {/* Portrait */}
@@ -90,7 +90,7 @@ export function AboutSection() {
                 className="object-cover grayscale-[30%]"
               />
             </motion.div>
-            <div className="absolute inset-0 bg-gradient-to-t from-fuchsia-950/70 via-transparent to-purple-500/10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-fuchsia-950/70 via-transparent to-pink-500/10" />
             <div className="glass absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl px-4 py-3">
               <div>
                 <p className="font-semibold text-blush">Marsha Valerie</p>

@@ -1,15 +1,15 @@
 "use client";
 
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import LiquidEther from "@/components/common/LiquidEther";
 import LogoLoop, { type LogoItem } from "@/components/common/LogoLoop";
 import { ConnectButton, Magnetic } from "@/components/layout/LetsTalk";
 import BlurText from "@/components/ui/BlurText";
-import { SectionLabel } from "@/components/ui/reveal";
+import Typewriter from "@/components/ui/Typewriter";
 
 /**
  * Hero portrait. Drop your own photo into /public (e.g. /public/marsha.jpg)
@@ -25,7 +25,7 @@ const HELLO_TO = [
 ];
 
 // Stable references — LiquidEther re-initialises when `colors` changes identity.
-const ETHER_COLORS = ["#f0abfc", "#d946ef", "#9333ea", "#4c1d95"];
+const ETHER_COLORS = ["#f0abfc", "#d946ef", "#db2777", "#831843"];
 
 const roles = ["Front-end Engineer", "Motion Designer", "Creative Developer", "Design Engineer"];
 
@@ -58,17 +58,10 @@ export default function HeroSection() {
   const photoY = useTransform(scrollYProgress, [0, 1], ["0%", "-14%"]);
   const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
   const archRotate = useTransform(scrollYProgress, [0, 1], [-4, 8]);
-  const badgeRotate = useTransform(scrollYProgress, [0, 1], [0, 200]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
   const contentScale = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
   const bgOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.2]);
-
-  const [roleIndex, setRoleIndex] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => setRoleIndex((i) => (i + 1) % roles.length), 2400);
-    return () => clearInterval(id);
-  }, []);
 
   return (
     <section ref={ref} className="relative flex min-h-[100svh] flex-col overflow-hidden pt-28">
@@ -93,12 +86,8 @@ export default function HeroSection() {
         className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-14 px-6 pb-10 lg:grid-cols-[1.3fr_0.7fr] lg:gap-10"
       >
         <div className="flex flex-col">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }}>
-            <SectionLabel>Available for new projects — Q1 2027</SectionLabel>
-          </motion.div>
-
           {/* small supporting intro */}
-          <div className="mt-10 flex items-center gap-3">
+          <div className="flex items-center gap-3">
             <motion.span
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
@@ -141,19 +130,8 @@ export default function HeroSection() {
             >
               <p className="flex flex-wrap items-center gap-x-2 text-lg text-blush/80 md:text-xl">
                 — a
-                <span className="relative inline-flex h-[1.4em] min-w-[19ch] overflow-hidden align-bottom">
-                  <AnimatePresence mode="wait">
-                    <motion.span
-                      key={roles[roleIndex]}
-                      initial={{ y: "100%", opacity: 0 }}
-                      animate={{ y: "0%", opacity: 1 }}
-                      exit={{ y: "-100%", opacity: 0 }}
-                      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                      className="font-semibold text-petal"
-                    >
-                      {roles[roleIndex]}
-                    </motion.span>
-                  </AnimatePresence>
+                <span className="inline-flex h-[1.4em] min-w-[19ch] items-center font-semibold text-petal">
+                  <Typewriter aiWords={roles} />
                 </span>
               </p>
               <p className="mt-3 text-base leading-relaxed text-mauve md:text-lg">
@@ -197,7 +175,7 @@ export default function HeroSection() {
         </div>
 
         {/* ---- Photo area ---- */}
-        <motion.figure style={{ y: photoY }} className="relative mx-auto w-full max-w-[22rem] lg:max-w-none">
+        <motion.figure style={{ y: photoY }} className="relative mx-auto -mt-6 w-full max-w-[22rem] lg:-mt-24 lg:max-w-none">
           <div aria-hidden className="bg-accent-gradient pointer-events-none absolute inset-6 -z-10 rounded-t-full opacity-40 blur-3xl" />
           {/* offset outline arch */}
           <motion.div
@@ -215,27 +193,6 @@ export default function HeroSection() {
               <Image src={HERO_PHOTO} alt="Portrait of Marsha Valerie" fill priority sizes="(min-width: 1024px) 30vw, 80vw" className="object-cover" />
             </motion.div>
             <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-fuchsia-500/10" />
-          </motion.div>
-
-          {/* rotating badge */}
-          <motion.div
-            style={{ rotate: badgeRotate }}
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 0.8, delay: 1.2, ease }}
-            className="bg-accent-gradient absolute -left-6 bottom-16 grid size-24 place-items-center rounded-full shadow-[0_0_40px_-8px_rgb(217_70_239/0.8)] md:size-28"
-          >
-            <svg viewBox="0 0 120 120" className="absolute inset-0">
-              <defs>
-                <path id="hero-badge" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
-              </defs>
-              <text className="fill-white text-[10px] font-medium uppercase tracking-[0.3em]">
-                <textPath href="#hero-badge" textLength="274" lengthAdjust="spacing">
-                  Creative developer • Jakarta •
-                </textPath>
-              </text>
-            </svg>
-            <span className="font-display text-2xl text-white">MV</span>
           </motion.div>
 
           <motion.figcaption

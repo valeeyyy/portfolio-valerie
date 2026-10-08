@@ -94,7 +94,7 @@ function Card({
         <motion.div style={{ scale: imageScale }} className="absolute inset-0">
           <Image src={item.image} alt={item.title} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
         </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-tr from-fuchsia-600/25 via-transparent to-purple-600/20 mix-blend-overlay" />
+        <div className="absolute inset-0 bg-gradient-to-tr from-fuchsia-600/25 via-transparent to-pink-600/20 mix-blend-overlay" />
       </div>
     </div>
   );

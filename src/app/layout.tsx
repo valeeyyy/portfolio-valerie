@@ -42,8 +42,8 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-// Fuchsia → purple splat palette for the cursor fluid
-const SPLASH_PALETTE = ["#d946ef", "#c026d3", "#a855f7", "#9333ea", "#ec4899"];
+// Fuchsia → pink splat palette for the cursor fluid
+const SPLASH_PALETTE = ["#d946ef", "#c026d3", "#ec4899", "#db2777", "#f472b6"];
 const SPLASH_BACK = { r: 0.035, g: 0.035, b: 0.043 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

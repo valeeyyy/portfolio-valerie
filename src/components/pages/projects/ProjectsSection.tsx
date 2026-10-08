@@ -8,7 +8,7 @@ import Project from "@/components/common/Project";
 import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
 
-const ETHER_COLORS = ["#a855f7", "#d946ef", "#6d28d9"];
+const ETHER_COLORS = ["#ec4899", "#d946ef", "#be185d"];
 
 type Filter = "All" | ProjectCategory;
 const filters: Filter[] = ["All", ...projectCategories];

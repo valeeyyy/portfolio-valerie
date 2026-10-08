@@ -19,7 +19,7 @@ There is no test suite.
 - Animation: `motion` (import from `motion/react`, not `framer-motion`), `three` for WebGL, `lenis` for smooth scroll.
 - `lucide-react` v1 has **no brand icons** (GitHub, LinkedIn, etc.), so social links are text.
 - Fonts: **Anton** (`next/font/google`, `--font-anton`) is the display face. `globals.css` applies it in its base layer to `h1`–`h3` and `.font-display`, uppercasing `h1`/`h2`. **Futura 100** (body/UI, Tailwind `font-sans`) is loaded from Adobe Fonts only when `NEXT_PUBLIC_ADOBE_FONTS_KIT_ID` is set (see `.env.example`). Otherwise the stack falls back to system Futura, then Jost. Anton has one weight and `font-synthesis-weight: none` is set, so `font-bold` etc. have no effect on headings.
-- Palette: the **dark theme and all backgrounds, fills, borders and glows are deliberate and fixed**. That means a zinc-950 base, fuchsia/purple accents, and `bg-accent-gradient` for buttons. Only text uses the soft-pink tokens:
+- Palette: the **dark theme and all backgrounds, fills, borders and glows are deliberate and fixed**. That means a zinc-950 base, fuchsia/pink accents (no purple), and `bg-accent-gradient` for buttons. Only text uses the soft-pink tokens:
   - `text-blush`: headings and primary copy
   - `text-petal`: highlights and eyebrows
   - `text-mauve`: secondary copy

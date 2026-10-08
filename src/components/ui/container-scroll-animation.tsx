@@ -55,7 +55,7 @@ export function ContainerScroll({
           <div className="flex items-center gap-3 px-3 pb-2.5 pt-1 md:pb-3">
             <div className="flex gap-1.5">
               <span className="size-2.5 rounded-full bg-fuchsia-500/80" />
-              <span className="size-2.5 rounded-full bg-purple-500/70" />
+              <span className="size-2.5 rounded-full bg-pink-500/70" />
               <span className="size-2.5 rounded-full bg-zinc-600" />
             </div>
             <div className="mx-auto flex h-6 w-full max-w-xs items-center justify-center rounded-md bg-white/5 text-[11px] text-mauve">
