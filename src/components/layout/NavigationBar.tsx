@@ -19,7 +19,8 @@ const links = [
 const PILL_THRESHOLD = 50;
 /**
  * The bar fades out, scrubbed by scroll, while the `[data-nav-fade]` element (the home hero's
- * scrolling marquee) travels from FADE_START to FADE_END px below the top of the viewport.
+ * scrolling marquee, or the Projects page's card grid) travels from FADE_START to FADE_END px below
+ * the top of the viewport.
  */
 const FADE_START = 360;
 const FADE_END = 100;
