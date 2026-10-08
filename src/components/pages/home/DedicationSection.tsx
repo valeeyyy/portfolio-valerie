@@ -1,6 +1,7 @@
 "use client";
 
 import { animate, motion, useInView, useMotionValue, useScroll, useTransform, type MotionValue } from "motion/react";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Award as AwardIcon, BadgeCheck, Mic, Trophy } from "lucide-react";
 import { awards, type Award } from "@/types/projects.md";
@@ -113,31 +114,62 @@ export function AboutSection() {
 
 const awardIcon = { Award: Trophy, Certification: BadgeCheck, Speaking: Mic } as const;
 
+/**
+ * Click-to-flip card (after React Bits' Flip Card): the details on the front, the award image on the
+ * back. The outer article keeps the scroll bob; only the inner face pair rotates.
+ */
 function AwardCard({ award, index, progress }: { award: Award; index: number; progress: MotionValue<number> }) {
   const Icon = awardIcon[award.kind];
+  const [flipped, setFlipped] = useState(false);
+  const toggle = () => setFlipped((f) => !f);
   // each card bobs on its own phase as the track slides
   const y = useTransform(progress, [0, 1], index % 2 === 0 ? [30, -30] : [-30, 30]);
+  const face = "absolute inset-0 overflow-hidden rounded-[2rem] border border-white/10 transition-colors duration-500 [backface-visibility:hidden] group-hover:border-pink-300/60";
   return (
     <motion.article
       style={{ y }}
-      className="group relative flex h-[22rem] w-[78vw] shrink-0 flex-col justify-between overflow-hidden rounded-[2rem] border border-white/10 bg-zinc-900/70 p-7 backdrop-blur sm:w-[24rem]"
+      role="button"
+      tabIndex={0}
+      aria-pressed={flipped}
+      aria-label={`${award.title} — ${flipped ? "show details" : "show image"}`}
+      onClick={toggle}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggle();
+        }
+      }}
+      className="group relative h-[27rem] w-[84vw] shrink-0 cursor-pointer rounded-[2rem] outline-none [perspective:1200px] focus-visible:ring-2 focus-visible:ring-pink-300/60 sm:w-[30rem]"
     >
-      {/* gradient border on hover */}
-      <div className="bg-accent-gradient pointer-events-none absolute inset-0 rounded-[2rem] opacity-0 transition-opacity duration-500 [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)] group-hover:opacity-100 p-px" />
-      <div className="pointer-events-none absolute -bottom-20 -right-20 size-56 rounded-full bg-fuchsia-600/10 blur-3xl transition-colors duration-700 group-hover:bg-fuchsia-500/30" />
+      <motion.div
+        animate={{ rotateY: flipped ? 180 : 0 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        style={{ transformStyle: "preserve-3d" }}
+        className="relative size-full"
+      >
+        {/* front — details */}
+        <div className={cn(face, "flex flex-col justify-between bg-zinc-900/70 p-7 backdrop-blur")}>
+          <div className="pointer-events-none absolute -bottom-20 -right-20 size-56 rounded-full bg-fuchsia-600/10 blur-3xl transition-colors duration-700 group-hover:bg-fuchsia-500/30" />
 
-      <div className="flex items-center justify-between">
-        <span className="grid size-12 place-items-center rounded-2xl border border-white/10 bg-white/5 text-petal">
-          <Icon className="size-5" />
-        </span>
-        <span className="rounded-full border border-white/10 px-3 py-1 text-xs uppercase tracking-[0.15em] text-mauve">{award.kind}</span>
-      </div>
-      <div>
-        <p className="font-display text-6xl text-blush/10 transition-colors duration-500 group-hover:text-petal/30">{award.year}</p>
-        <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-blush">{award.title}</h3>
-        <p className="mt-1 text-sm font-medium text-petal">{award.issuer}</p>
-        <p className="mt-3 text-sm leading-relaxed text-mauve">{award.detail}</p>
-      </div>
+          <div className="flex items-center justify-between">
+            <span className="grid size-12 place-items-center rounded-2xl border border-white/10 bg-white/5 text-petal">
+              <Icon className="size-5" />
+            </span>
+            <span className="rounded-full border border-white/10 px-3 py-1 text-xs uppercase tracking-[0.15em] text-mauve">{award.kind}</span>
+          </div>
+          <div>
+            <p className="font-display text-6xl text-blush/10 transition-colors duration-500 group-hover:text-petal/30">{award.year}</p>
+            <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-blush">{award.title}</h3>
+            <p className="mt-1 text-sm font-medium text-petal">{award.issuer}</p>
+            <p className="mt-3 text-sm leading-relaxed text-mauve">{award.detail}</p>
+          </div>
+        </div>
+
+        {/* back — image */}
+        <div className={cn(face, "bg-zinc-900 [transform:rotateY(180deg)]")}>
+          <Image src={award.image} alt={award.title} fill sizes="(min-width: 640px) 30rem, 84vw" className="object-cover" />
+        </div>
+      </motion.div>
     </motion.article>
   );
 }
@@ -167,8 +199,8 @@ export function AwardsSection() {
           <div>
             <SectionLabel>Awards &amp; certifications</SectionLabel>
             <h2 className="mt-5 text-5xl font-bold leading-[0.95] tracking-[0.005em] text-blush md:text-7xl">
-              Recognition <span className="text-gradient">earned</span>,
-              <br className="hidden md:block" /> not claimed.
+              Milestones that
+              <br className="hidden md:block" /> <span className="text-gradient">matter</span>.
             </h2>
           </div>
           <div className="hidden items-center gap-3 text-sm text-mauve/75 md:flex">

@@ -37,6 +37,8 @@ export interface Award {
   year: string;
   detail: string;
   kind: "Award" | "Certification" | "Speaking";
+  /** Shown on the back of the flip card */
+  image: string;
 }
 
 const img = (seed: string, w = 1600, h = 1000) => `https://picsum.photos/seed/${seed}/${w}/${h}`;
@@ -311,6 +313,7 @@ export const awards: Award[] = [
     year: "2026",
     detail: "Recognised for editorial storytelling and performance in luxury commerce.",
     kind: "Award",
+    image: img("award-1", 800, 1000),
   },
   {
     title: "FWA of the Day — Orbit Studio",
@@ -318,33 +321,6 @@ export const awards: Award[] = [
     year: "2024",
     detail: "Awarded for the real-time WebGL solar-system navigation.",
     kind: "Award",
-  },
-  {
-    title: "Speaker — Motion on the Web",
-    issuer: "JSWorld Conference",
-    year: "2025",
-    detail: "Talk on building scroll-driven interfaces that respect reduced-motion users.",
-    kind: "Speaking",
-  },
-  {
-    title: "Professional Cloud Developer",
-    issuer: "Google Cloud",
-    year: "2025",
-    detail: "Certified in designing, building and deploying cloud-native applications.",
-    kind: "Certification",
-  },
-  {
-    title: "Web Accessibility Specialist (WAS)",
-    issuer: "IAAP",
-    year: "2024",
-    detail: "Certified expertise in WCAG, ARIA and inclusive interface engineering.",
-    kind: "Certification",
-  },
-  {
-    title: "CSS Design Awards — UI & Innovation",
-    issuer: "CSSDA",
-    year: "2023",
-    detail: "Special kudos for UI design and innovation on a personal WebGL experiment.",
-    kind: "Award",
+    image: img("award-2", 800, 1000),
   },
 ];
