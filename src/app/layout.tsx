@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Anton, Jost } from "next/font/google";
 import SplashCursor from "@/components/ui/SplashCursor";
 import NavigationBar from "@/components/layout/NavigationBar";
-import LetsTalk from "@/components/layout/LetsTalk";
 import Footer from "@/components/layout/Footer";
 import "./globals.css";
 
@@ -70,7 +69,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <NavigationBar />
         <main className="relative flex-1">{children}</main>
-        <LetsTalk />
         <Footer />
       </body>
     </html>
