@@ -82,7 +82,7 @@ export default function HeroSection() {
 
       <motion.div
         style={{ opacity: contentOpacity, scale: contentScale }}
-        className="relative z-10 mx-auto grid min-h-[100svh] w-full max-w-6xl content-center items-center gap-14 px-6 py-28 lg:grid-cols-[1.3fr_0.7fr] lg:gap-10"
+        className="relative z-10 mx-auto grid min-h-[100svh] w-full max-w-6xl content-center items-center gap-14 px-6 pb-20 pt-36 lg:grid-cols-[1.3fr_0.7fr] lg:gap-10"
       >
         <div className="flex flex-col">
           {/* small supporting intro */}

@@ -36,10 +36,15 @@ export default function ProjectsSection() {
         <Magnetic>
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 py-2 pl-6 pr-2 text-lg font-semibold text-blush transition-colors hover:border-fuchsia-400/60"
+            className="group relative inline-flex items-center gap-4 overflow-hidden rounded-full border border-pink-300/30 bg-surface-2 py-2 pl-7 pr-2 text-lg font-semibold text-blush shadow-[0_0_40px_-14px_rgb(236_72_153/0.7)] transition-[border-color,box-shadow] duration-500 hover:border-pink-300/70 hover:shadow-[0_0_56px_-10px_rgb(236_72_153/0.85)]"
           >
-            View all projects
-            <span className="bg-accent-gradient grid size-10 place-items-center rounded-full transition-transform duration-500 group-hover:rotate-45">
+            {/* pink fill sweeps in behind the label on hover */}
+            <span aria-hidden className="bg-accent-gradient absolute inset-0 origin-left scale-x-0 rounded-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
+            <span className="relative">View all projects</span>
+            <span className="relative rounded-full border border-white/10 bg-zinc-950/40 px-2.5 py-1 text-xs font-medium tabular-nums text-petal transition-colors duration-500 group-hover:text-blush">
+              {String(projects.length).padStart(2, "0")}
+            </span>
+            <span className="bg-accent-gradient relative grid size-11 place-items-center rounded-full transition-[transform,background] duration-500 group-hover:rotate-45 group-hover:bg-none group-hover:bg-zinc-950">
               <ArrowUpRight className="size-5" />
             </span>
           </Link>
@@ -60,33 +65,31 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       // and shove earlier cards up out of their offsets once the deck nears its end
       className={`sticky overflow-hidden rounded-3xl border border-white/25 bg-zinc-950 ${index > 0 ? "mt-[22vh]" : ""}`}
     >
-      {/* header row — exactly --peek tall, so it's what stays visible once the next card covers this one */}
+      {/* header row — exactly --peek tall, so it's what stays visible once the next card covers this one.
+          Same information style as the Projects page cards: client · year eyebrow, title, details link. */}
       <header className="flex h-[var(--peek)] items-center justify-between gap-4 px-5 md:px-8">
-        <div className="flex items-center gap-4 md:gap-6">
-          <span className="font-display text-5xl leading-none text-blush md:text-7xl">{String(index + 1).padStart(2, "0")}</span>
-          <div>
-            <p className="text-[0.65rem] font-medium uppercase tracking-[0.3em] text-mauve md:text-xs">Client</p>
-            <p className="mt-1 text-base font-semibold leading-tight text-blush md:text-xl">{project.client}</p>
+        <div className="flex min-w-0 items-center gap-4 md:gap-6">
+          <span className="font-display text-gradient text-5xl leading-none md:text-7xl">{String(index + 1).padStart(2, "0")}</span>
+          <div className="min-w-0">
+            <p className="truncate text-[0.65rem] font-medium uppercase tracking-[0.2em] text-petal/90 md:text-xs">
+              {project.client} · {project.year}
+            </p>
+            <h3 className="mt-1 truncate text-xl font-semibold leading-tight tracking-tight text-blush md:text-[1.65rem]">{project.title}</h3>
           </div>
         </div>
-        {project.liveUrl ? (
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="shrink-0 rounded-full border border-white/80 bg-transparent px-4 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-blush transition-colors hover:border-petal hover:text-petal md:px-6 md:text-xs"
-          >
-            Live project
-          </a>
-        ) : (
-          <Link
-            href={caseStudy}
-            className="shrink-0 rounded-full border border-white/80 bg-transparent px-4 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-blush transition-colors hover:border-petal hover:text-petal md:px-6 md:text-xs"
-          >
-            Case study
-          </Link>
-        )}
+        <Link
+          href={caseStudy}
+          className="group/link inline-flex shrink-0 items-center gap-3 text-sm font-medium text-blush/90 transition-colors hover:text-petal"
+        >
+          <span className="hidden underline-offset-4 group-hover/link:underline sm:inline">View Project Details</span>
+          <span className="underline-offset-4 group-hover/link:underline sm:hidden">Details</span>
+          <span aria-hidden className="relative flex h-3 w-8 items-center transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:w-14">
+            <span className="h-px w-full bg-current" />
+            <span className="absolute right-0 size-2 rotate-45 border-r border-t border-current" />
+          </span>
+        </Link>
       </header>
+      <p className="line-clamp-2 px-5 pb-4 text-[15px] leading-relaxed text-blush/75 md:px-8">{project.tagline}</p>
 
       {/* 60 / 40 image grid: one large landscape shot, two stacked on the right */}
       <Link
