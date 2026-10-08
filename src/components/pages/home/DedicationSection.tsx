@@ -1,6 +1,6 @@
 "use client";
 
-import { animate, motion, useInView, useMotionValue, useScroll, useTransform, type MotionValue, type Variants } from "motion/react";
+import { animate, motion, useInView, useMotionValue, useScroll, useTransform, type MotionProps, type MotionValue, type Variants } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Award as AwardIcon, BadgeCheck, Code, Mic, Palette, Sparkles, Trophy, WandSparkles } from "lucide-react";
 import { awards, type Award } from "@/types/projects.md";
@@ -99,6 +99,12 @@ const sparklePop: Variants = {
   }),
 };
 
+/** Once a sparkle has popped in and settled, it floats on a loop. */
+const floatLoop: MotionProps = {
+  animate: { y: [0, -12, 0], rotate: [0, 14, 0], scale: [1, 1.08, 1] },
+  transition: { duration: 3.2, delay: 0.9, ease: "easeInOut", repeat: Infinity },
+};
+
 // "About Me" in the "Design. Engineer. Animate. Ship." treatment: Anton, solid blush, then pink outline
 const ABOUT_HEADING_STYLE = { letterSpacing: "0.005em", lineHeight: 0.9 };
 
@@ -115,7 +121,9 @@ export function AboutSection() {
             custom={sp.delay}
             className="block text-pink-300 drop-shadow-[0_0_10px_rgb(244_114_182/0.85)]"
           >
-            <Sparkle className={sp.size} />
+            <motion.span {...floatLoop} className="block">
+              <Sparkle className={sp.size} />
+            </motion.span>
           </motion.span>
         </motion.span>
       ))}
