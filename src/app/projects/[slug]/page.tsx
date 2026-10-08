@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getNextProject, getPreviousProject, getProject, projects } from "@/types/projects.md";
 import { Reveal } from "@/components/ui/reveal";
+import { DetailTitle, RevealImage, ScrollTopOnArrival } from "@/components/pages/projects/ProjectDetail";
 
 export const dynamicParams = false;
 
@@ -33,10 +33,20 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
   // Placeholder copy for "About This Project", assembled from the project's data
   const about = [project.summary, project.chapters.map((c) => c.body).join(" ")];
 
+  // Detail shots after the hero image: a compact bento of two equal-height rows (wide + narrow, then
+  // flipped), sharing one gap with the hero image. Single column on phones.
+  const details = [
+    { src: project.gallery[0], className: "md:col-span-7" },
+    { src: project.gallery[1], className: "md:col-span-5" },
+    { src: project.gallery[2], className: "md:col-span-5" },
+    { src: project.chapters[0].image, className: "md:col-span-7" },
+  ];
+
   return (
     <article className="relative overflow-hidden px-6 pb-24 pt-36 md:pb-32 md:pt-40">
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] max-w-[150vw] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(192_38_211/0.3),transparent)] blur-2xl" />
 
+      <ScrollTopOnArrival />
       <div className="relative mx-auto max-w-6xl">
         {/* Back link + title */}
         <Reveal>
@@ -50,15 +60,34 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
           <p className="mt-10 text-xs font-medium uppercase tracking-[0.25em] text-petal">
             {project.category} · {project.year}
           </p>
-          <h1 className="mt-4 text-[15vw] leading-[0.88] tracking-[0.005em] text-blush md:text-[8rem]">{project.title}</h1>
         </Reveal>
+        <DetailTitle title={project.title} className="mt-4 text-[15vw] leading-[0.88] tracking-[0.005em] text-blush md:text-[8rem]" />
 
         {/* Project image */}
-        <Reveal delay={0.1} y={60} amount={0.15} className="mt-12 md:mt-16">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-[2rem] border border-white/10 bg-zinc-900 md:aspect-[16/9]">
-            <Image src={project.cover} alt={project.title} fill priority sizes="(min-width: 1152px) 72rem, 100vw" className="object-cover" />
-          </div>
-        </Reveal>
+        <div className="mt-12 md:mt-16">
+          <RevealImage
+            src={project.cover}
+            alt={project.title}
+            priority
+            delay={0.3}
+            sizes="(min-width: 1152px) 72rem, 100vw"
+            className="aspect-[16/10] md:aspect-[16/9]"
+          />
+        </div>
+
+        {/* Detail shots */}
+        <div className="mt-4 grid gap-4 md:mt-6 md:grid-cols-12 md:gap-6">
+          {details.map((d, i) => (
+            <RevealImage
+              key={d.src}
+              src={d.src}
+              alt={`${project.title} — detail ${i + 1}`}
+              delay={(i % 2) * 0.12}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className={`aspect-[4/3] md:aspect-auto md:h-[clamp(16rem,30vw,24rem)] ${d.className}`}
+            />
+          ))}
+        </div>
 
         {/* About this project */}
         <section className="mt-20 grid gap-8 border-t border-white/10 pt-14 md:mt-28 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:pt-20">
@@ -78,23 +107,23 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
         <nav aria-label="More projects" className="mt-20 grid gap-4 border-t border-white/10 pt-10 md:mt-28 md:grid-cols-2">
           <Link
             href={`/projects/${previous.slug}`}
-            className="group flex flex-col items-start rounded-3xl border border-white/10 bg-zinc-900 p-6 transition-colors duration-500 hover:border-pink-400/40 md:p-8"
+            className="group flex flex-col items-start"
           >
             <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-petal">
               <ArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-1" />
               Previous project
             </span>
-            <span className="mt-3 font-display text-3xl uppercase text-blush md:text-4xl">{previous.title}</span>
+            <span className="mt-3 font-display text-3xl uppercase text-blush underline-offset-[6px] transition-colors group-hover:text-petal group-hover:underline md:text-4xl">{previous.title}</span>
           </Link>
           <Link
             href={`/projects/${next.slug}`}
-            className="group flex flex-col items-end rounded-3xl border border-white/10 bg-zinc-900 p-6 text-right transition-colors duration-500 hover:border-pink-400/40 md:p-8"
+            className="group flex flex-col items-end text-right"
           >
             <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-petal">
               Next project
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
             </span>
-            <span className="mt-3 font-display text-3xl uppercase text-blush md:text-4xl">{next.title}</span>
+            <span className="mt-3 font-display text-3xl uppercase text-blush underline-offset-[6px] transition-colors group-hover:text-petal group-hover:underline md:text-4xl">{next.title}</span>
           </Link>
         </nav>
       </div>

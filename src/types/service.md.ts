@@ -17,15 +17,6 @@ export interface ProcessStep {
   body: string;
 }
 
-export interface Review {
-  name: string;
-  role: string;
-  company: string;
-  quote: string;
-  avatar: string;
-  rating: number;
-}
-
 export const services: Service[] = [
   {
     slug: "web-engineering",
@@ -100,57 +91,4 @@ export const processSteps: ProcessStep[] = [
   { step: "02", title: "Prototype", body: "Interactive prototypes in code within the first two weeks, so we test ideas, not assumptions." },
   { step: "03", title: "Build", body: "Weekly demos, a shared board, and production-ready increments you can ship at any point." },
   { step: "04", title: "Launch & Evolve", body: "Performance budgets, analytics and a hand-over that leaves your team confident and in control." },
-];
-
-const avatar = (seed: string) => `https://picsum.photos/seed/${seed}/160/160`;
-
-export const reviews: Review[] = [
-  {
-    name: "Amelia Hart",
-    role: "VP Product",
-    company: "Aurora Labs",
-    quote: "Valerie rebuilt our analytics front-end and it's the first time our customers have called a dashboard 'beautiful'. Rare blend of taste and rigour.",
-    avatar: avatar("amelia"),
-    rating: 5,
-  },
-  {
-    name: "Julien Moreau",
-    role: "Creative Director",
-    company: "Maison Noir",
-    quote: "She understood our brand better than agencies we'd worked with for years. The site won awards and, more importantly, it sells.",
-    avatar: avatar("julien"),
-    rating: 5,
-  },
-  {
-    name: "Priya Raman",
-    role: "Co-founder & CEO",
-    company: "Lumen Inc.",
-    quote: "Our investors' first comment after the demo was about how the editor felt. That feeling was Valerie's work.",
-    avatar: avatar("priya"),
-    rating: 5,
-  },
-  {
-    name: "Marcus Webb",
-    role: "Head of Engineering",
-    company: "Verde Financial",
-    quote: "The design system she delivered is still the backbone of our product two years later. Documentation our engineers actually read.",
-    avatar: avatar("marcus"),
-    rating: 5,
-  },
-  {
-    name: "Sofia Lindqvist",
-    role: "Product Lead",
-    company: "Pulse Health",
-    quote: "Every animation in our app has a purpose. Our App Store reviews regularly mention how smooth it feels.",
-    avatar: avatar("sofia"),
-    rating: 5,
-  },
-  {
-    name: "Kenji Watanabe",
-    role: "Founder",
-    company: "Orbit Aerospace",
-    quote: "We asked for a website and got a universe. Partnership requests tripled — I still get emails about the planets.",
-    avatar: avatar("kenji"),
-    rating: 5,
-  },
 ];

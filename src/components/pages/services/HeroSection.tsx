@@ -75,7 +75,7 @@ export default function ServicesHero() {
         </motion.div>
       </motion.div>
 
-      <div className="relative z-10 py-10">
+      <div data-nav-fade className="relative z-10 py-10">
         <LogoLoop logos={serviceLogos} speed={45} direction="right" gap={64} logoHeight={80} fadeOut fadeOutColor="#09090b" ariaLabel="Services offered" />
       </div>
     </section>

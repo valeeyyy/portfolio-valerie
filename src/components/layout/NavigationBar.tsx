@@ -7,6 +7,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CONTACT_EMAIL, ConnectButton } from "@/components/layout/LetsTalk";
+import { clearHistoryNavigation, markHistoryNavigation, setLenis } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -18,12 +19,14 @@ const links = [
 /** Past this many px of scroll the bar turns into the floating pill. */
 const PILL_THRESHOLD = 50;
 /**
- * The bar fades out, scrubbed by scroll, while the `[data-nav-fade]` element (the home hero's
- * scrolling marquee, or the Projects page's card grid) travels from FADE_START to FADE_END px below
- * the top of the viewport.
+ * The bar fades out, scrubbed by scroll, while the `[data-nav-fade]` element (the home and Services
+ * heroes' scrolling marquee, or the Projects page's card grid) travels from FADE_START to FADE_END px
+ * below the top of the viewport. Pages without one behave as if it sat at FALLBACK_ANCHOR of the first
+ * screen, so the bar fades at about the same scroll depth everywhere.
  */
 const FADE_START = 360;
 const FADE_END = 100;
+const FALLBACK_ANCHOR = 0.95;
 
 /**
  * Section-aware navigation with three states:
@@ -47,15 +50,25 @@ export default function NavigationBar() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({ lerp: 0.1, smoothWheel: true, anchors: true });
+    setLenis(lenis);
     let raf = requestAnimationFrame(function loop(t) {
       lenis.raf(t);
       raf = requestAnimationFrame(loop);
     });
     return () => {
       cancelAnimationFrame(raf);
+      setLenis(null);
       lenis.destroy();
     };
   }, []);
+
+  // Remember back/forward navigations so pages that reset scroll on arrival leave restoration alone.
+  // The pathname effect runs after the new page's own effects, so the flag only lives for one arrival.
+  useEffect(() => {
+    window.addEventListener("popstate", markHistoryNavigation);
+    return () => window.removeEventListener("popstate", markHistoryNavigation);
+  }, []);
+  useEffect(() => clearHistoryNavigation(), [pathname]);
 
   // Top ↔ pill. setState bails out when the boolean doesn't change, so this only re-renders on a flip.
   useEffect(() => {
@@ -65,15 +78,11 @@ export default function NavigationBar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Scroll-scrubbed fade toward the marquee. Re-queried per route; pages without one keep the bar shown.
+  // Scroll-scrubbed fade toward the marker (re-queried per route), or toward the fallback anchor.
   useEffect(() => {
     const target = document.querySelector<HTMLElement>("[data-nav-fade]");
-    if (!target) {
-      fade.set(0);
-      return;
-    }
     const update = () => {
-      const top = target.getBoundingClientRect().top;
+      const top = target ? target.getBoundingClientRect().top : window.innerHeight * FALLBACK_ANCHOR - window.scrollY;
       const progress = Math.min(1, Math.max(0, (FADE_START - top) / (FADE_START - FADE_END)));
       fade.set(progress);
       if (progress >= 1) setMenuOpen(false);
