@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useMotionValue, useTransform } from "motion/react";
 import Lenis from "lenis";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,12 +18,18 @@ const links = [
 
 /** Past this many px of scroll the bar turns into the floating pill. */
 const PILL_THRESHOLD = 50;
+/**
+ * The bar fades out, scrubbed by scroll, while the `[data-nav-fade]` element (the home hero's
+ * scrolling marquee) travels from FADE_START to FADE_END px below the top of the viewport.
+ */
+const FADE_START = 360;
+const FADE_END = 100;
 
 /**
  * Section-aware navigation with three states:
  * - top: transparent, full-width bar
  * - pill: floating charcoal pill once scrolled past PILL_THRESHOLD
- * - hidden: slid out of view from the `#about` section downwards (restored on scroll-up)
+ * - faded: scroll-scrubbed fade-out as the hero marquee approaches, staying hidden below it (reverses on scroll-up)
  *
  * Also owns the site-wide Lenis smooth-scroll instance — it is mounted once in
  * the root layout, so it lives for the whole session.
@@ -32,8 +38,11 @@ export default function NavigationBar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  // Keyed by pathname so a stale "past about" from the home page never hides the bar elsewhere
-  const [aboutState, setAboutState] = useState({ path: "", past: false });
+  // 0 = fully shown, 1 = fully faded out
+  const fade = useMotionValue(0);
+  const opacity = useTransform(fade, [0, 1], [1, 0]);
+  const y = useTransform(fade, [0, 1], [0, -28]);
+  const pointerEvents = useTransform(fade, (v) => (v > 0.9 ? "none" : "auto"));
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -56,32 +65,36 @@ export default function NavigationBar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Hidden while the top edge of the viewport is inside #about or any section below it
+  // Scroll-scrubbed fade toward the marquee. Re-queried per route; pages without one keep the bar shown.
   useEffect(() => {
-    const about = document.getElementById("about");
-    if (!about) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        const past = entry.isIntersecting || entry.boundingClientRect.top < 0;
-        setAboutState({ path: pathname, past });
-        if (past) setMenuOpen(false);
-      },
-      // Shrink the root to a 0px line at the very top of the viewport
-      { rootMargin: "0px 0px -100% 0px" }
-    );
-    observer.observe(about);
-    return () => observer.disconnect();
-  }, [pathname]);
+    const target = document.querySelector<HTMLElement>("[data-nav-fade]");
+    if (!target) {
+      fade.set(0);
+      return;
+    }
+    const update = () => {
+      const top = target.getBoundingClientRect().top;
+      const progress = Math.min(1, Math.max(0, (FADE_START - top) / (FADE_START - FADE_END)));
+      fade.set(progress);
+      if (progress >= 1) setMenuOpen(false);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [pathname, fade]);
 
-  const hidden = aboutState.path === pathname && aboutState.past;
   const isActive = (href: string) => (href === "/" ? pathname === "/" : !href.includes("#") && pathname.startsWith(href));
 
   return (
-    <header
+    <motion.header
+      style={{ opacity, y, pointerEvents }}
       className={cn(
-        "fixed inset-x-0 top-0 z-60 flex justify-center transition-[padding,transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-        scrolled ? "pt-4" : "pt-0",
-        hidden && "pointer-events-none -translate-y-full opacity-0"
+        "fixed inset-x-0 top-0 z-60 flex justify-center transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        scrolled ? "pt-4" : "pt-0"
       )}
     >
       <nav
@@ -115,7 +128,7 @@ export default function NavigationBar() {
         <div className="flex items-center gap-3 justify-self-end">
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="hidden items-center rounded-full bg-pink px-6 py-2.5 font-display text-base uppercase leading-none tracking-tight text-black decoration-2 underline-offset-4 transition-[filter] duration-300 hover:underline hover:brightness-110 sm:inline-flex"
+            className="hidden items-center rounded-full bg-[linear-gradient(110deg,#d946ef,#ec4899,#be185d)] px-5 py-2.5 text-sm font-semibold text-blush underline-offset-4 shadow-[0_0_40px_-8px_rgb(217_70_239/0.7)] hover:underline sm:inline-flex"
           >
             Let&apos;s Connect
           </a>
@@ -167,6 +180,6 @@ export default function NavigationBar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

@@ -161,7 +161,8 @@ body {
 .grain::after {
   content: "";
   position: fixed;
-  inset: -50%;
+  /* Exactly the viewport: the noise is static, so a 4x-area overscan layer is pure compositing cost */
+  inset: 0;
   z-index: 70;
   pointer-events: none;
   opacity: 0.045;

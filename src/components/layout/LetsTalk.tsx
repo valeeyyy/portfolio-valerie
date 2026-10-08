@@ -47,7 +47,6 @@ export function ConnectButton({ className, size = "md" }: { className?: string; 
       >
         <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
         <span className="relative">Let&apos;s Connect</span>
-        <ArrowUpRight className="relative size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </a>
     </Magnetic>
   );

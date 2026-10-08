@@ -39,11 +39,13 @@ There is no test suite.
 - Shared helpers in `components/ui/reveal.tsx`: `Reveal`, `SectionLabel`, `ScrollRevealText`.
 - `Magnetic` and `ConnectButton` are exported from `components/layout/LetsTalk.tsx`; `CONTACT_EMAIL` is defined there too.
 
-**Vendored React Bits components:** `common/LiquidEther.tsx`, `common/LogoLoop.tsx`, `ui/SplashCursor.tsx` and `ui/BlurText.tsx` come from the React Bits shadcn registry (`@react-bits` in `components.json`). They are kept close to upstream, with relaxed lint rules scoped to just these files in `eslint.config.mjs`. Gotchas:
+**Vendored React Bits components:** `common/LiquidEther.tsx`, `common/LogoLoop.tsx`, `ui/SplashCursor.tsx`, `ui/BlurText.tsx` and `ui/FoldText.tsx` come from the React Bits shadcn registry (`@react-bits` in `components.json`). They are kept close to upstream, with relaxed lint rules scoped to just these files in `eslint.config.mjs`. Gotchas:
 - Their effects re-initialise when array/object props change identity, so pass **module-level constants** for `colors`, `PALETTE` and `BACK_COLOR`.
 - Local patches to preserve when updating from upstream:
-  - `SplashCursor`: a `PALETTE` prop and proper listener/RAF cleanup.
+  - `SplashCursor`: a `PALETTE` prop, proper listener/RAF cleanup, an idle sleep (the sim stops ~3s after the last pointer input and wakes on the next) and a backing store capped at 1x DPR.
+  - `LiquidEther`: output rendered at 1x DPR with antialiasing off.
   - `BlurText`: replays on every viewport entry.
+  - `FoldText` (`ui/FoldText.tsx`, GSAP): `trigger="scroll"` replays on every entry and resets on exit; in `char` mode a word's letters never wrap apart.
 - The hero's "Hello, I’m" line uses `BlurText`. The hero portrait is the `HERO_PHOTO` constant in `components/pages/home/HeroSection.tsx`.
 - `LogoLoop` sets each `node` item's font-size from `logoHeight`, so set explicit text sizes on custom nodes (see `ReviewsSection`).
 

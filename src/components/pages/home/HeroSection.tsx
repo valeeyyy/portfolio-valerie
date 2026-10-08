@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import LiquidEther from "@/components/common/LiquidEther";
 import LogoLoop, { type LogoItem } from "@/components/common/LogoLoop";
 import { ConnectButton, Magnetic } from "@/components/layout/LetsTalk";
@@ -152,7 +152,6 @@ export default function HeroSection() {
                   className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3.5 font-semibold text-blush backdrop-blur transition-colors hover:border-fuchsia-400/60"
                 >
                   See my work
-                  <ArrowUpRight className="size-4 transition-transform group-hover:rotate-45" />
                 </Link>
               </Magnetic>
             </motion.div>
@@ -176,42 +175,29 @@ export default function HeroSection() {
 
         {/* ---- Photo area ---- */}
         <motion.figure style={{ y: photoY }} className="relative mx-auto -mt-6 w-full max-w-[22rem] lg:-mt-24 lg:max-w-none">
-          <div aria-hidden className="bg-accent-gradient pointer-events-none absolute inset-6 -z-10 rounded-t-full opacity-40 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute inset-6 -z-10 rounded-t-full bg-pink-500 opacity-40 blur-3xl" />
           {/* offset outline arch */}
           <motion.div
             aria-hidden
             style={{ rotate: archRotate }}
-            className="absolute inset-0 translate-x-4 translate-y-4 rounded-t-full rounded-b-[2rem] border border-fuchsia-400/40"
+            className="absolute inset-0 translate-x-4 translate-y-4 rounded-t-full rounded-b-[2rem] border border-pink-400/50"
           />
           <motion.div
             initial={{ clipPath: "inset(100% 0% 0% 0% round 999px 999px 32px 32px)" }}
             animate={{ clipPath: "inset(0% 0% 0% 0% round 999px 999px 32px 32px)" }}
             transition={{ duration: 1.4, delay: 0.4, ease }}
-            className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[2rem] border border-white/10 bg-zinc-900"
+            className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[2rem] border border-pink-400/20 bg-zinc-900"
           >
             <motion.div style={{ y: imageY }} className="absolute -inset-y-[8%] inset-x-0">
               <Image src={HERO_PHOTO} alt="Portrait of Marsha Valerie" fill priority sizes="(min-width: 1024px) 30vw, 80vw" className="object-cover" />
             </motion.div>
-            <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-fuchsia-500/10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-pink-500/10" />
           </motion.div>
-
-          <motion.figcaption
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.4 }}
-            className="glass absolute -bottom-5 right-4 flex items-center gap-2 rounded-full px-4 py-2 text-sm text-blush/80"
-          >
-            <span className="relative flex size-2">
-              <span className="absolute inset-0 animate-ping rounded-full bg-fuchsia-400/70" />
-              <span className="relative size-2 rounded-full bg-fuchsia-400" />
-            </span>
-            Marsha Valerie · Creative Developer
-          </motion.figcaption>
         </motion.figure>
       </motion.div>
 
       {/* React Bits LogoLoop — tech stack marquee */}
-      <div className="relative z-10 border-y border-white/5 bg-zinc-950/60 py-6 backdrop-blur">
+      <div data-nav-fade className="relative z-10 border-y border-white/5 bg-zinc-950/60 py-6">
         <LogoLoop logos={stackLogos} speed={60} gap={56} logoHeight={32} pauseOnHover scaleOnHover fadeOut fadeOutColor="#09090b" ariaLabel="Technologies I work with" />
       </div>
     </section>

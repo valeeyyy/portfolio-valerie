@@ -1,10 +1,10 @@
 "use client";
 
-import { animate, motion, useInView, useMotionValue, useScroll, useTransform, type MotionValue } from "motion/react";
-import Image from "next/image";
+import { animate, motion, useInView, useMotionValue, useScroll, useTransform, type MotionValue, type Variants } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Award as AwardIcon, BadgeCheck, Code, Mic, Palette, Sparkles, Trophy, WandSparkles } from "lucide-react";
 import { awards, type Award } from "@/types/projects.md";
+import FoldText from "@/components/ui/FoldText";
 import { Reveal, ScrollRevealText, SectionLabel } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
 
@@ -63,107 +63,123 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   );
 }
 
-export function AboutSection() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const imgY = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);
-  const frameRotate = useTransform(scrollYProgress, [0, 1], [-6, 6]);
-  const badgeRotate = useTransform(scrollYProgress, [0, 1], [0, 220]);
-
+/** Four-point sparkle used by the About ornaments. */
+function Sparkle({ className }: { className?: string }) {
   return (
-    <section ref={ref} id="about" className="relative scroll-mt-24 px-6 py-28 md:py-40">
-      <div className="pointer-events-none absolute -left-40 top-40 size-[420px] rounded-full bg-pink-700/20 blur-[120px]" />
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+      <path d="M12 0C12.6 6.6 17.4 11.4 24 12C17.4 12.6 12.6 17.4 12 24C11.4 17.4 6.6 12.6 0 12C6.6 11.4 11.4 6.6 12 0Z" />
+    </svg>
+  );
+}
 
-      <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
-        {/* Portrait */}
-        <div className="relative mx-auto w-full max-w-md lg:sticky lg:top-28 lg:self-start">
-          <motion.div
-            style={{ rotate: frameRotate }}
-            className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 bg-zinc-900"
-          >
-            <motion.div style={{ y: imgY }} className="absolute -inset-[12%]">
-              <Image
-                src="https://picsum.photos/seed/valerie-portrait/900/1100"
-                alt="Portrait of Marsha Valerie"
-                fill
-                sizes="(min-width: 1024px) 40vw, 90vw"
-                className="object-cover grayscale-[30%]"
-              />
-            </motion.div>
-            <div className="absolute inset-0 bg-gradient-to-t from-fuchsia-950/70 via-transparent to-pink-500/10" />
-            <div className="glass absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl px-4 py-3">
-              <div>
-                <p className="font-semibold text-blush">Marsha Valerie</p>
-                <p className="text-sm text-mauve">Creative Front-end Engineer</p>
-              </div>
-              <span className="relative flex size-2.5">
-                <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/70" />
-                <span className="relative size-2.5 rounded-full bg-emerald-400" />
-              </span>
-            </div>
-          </motion.div>
+// Scattered down both margins, alternating sides and sizes so the section stays airy
+const sparkles = [
+  { className: "left-[18%] top-14 md:top-20", size: "size-6", delay: 0 },
+  { className: "right-[20%] top-24 opacity-80 md:top-32", size: "size-4", delay: 0.12 },
+  { className: "left-[7%] top-[22%] hidden lg:block", size: "size-8", delay: 0.05 },
+  { className: "right-[8%] top-[34%] hidden lg:block", size: "size-7", delay: 0.12 },
+  { className: "left-[11%] top-[52%] hidden opacity-80 lg:block", size: "size-5", delay: 0 },
+  { className: "right-[5%] top-[62%] hidden lg:block", size: "size-6", delay: 0.08 },
+  { className: "left-[5%] top-[80%] hidden lg:block", size: "size-7", delay: 0.12 },
+  { className: "right-[12%] top-[90%] hidden opacity-80 lg:block", size: "size-5", delay: 0 },
+];
 
-          {/* rotating badge */}
-          <motion.div
-            style={{ rotate: badgeRotate }}
-            className="bg-accent-gradient absolute -right-4 -top-6 grid size-28 place-items-center rounded-full shadow-[0_0_50px_-10px_rgb(217_70_239/0.9)] md:-right-8"
+/**
+ * Sparkle pop: bursts in from nothing with a spin and an overshoot, replaying on every scroll pass.
+ * The static wrapper is what's observed, so the scaling sparkle can't flicker itself out of view.
+ */
+const sparkleTrigger = { initial: "hidden", whileInView: "shown", viewport: { once: false, amount: 1 } } as const;
+const sparklePop: Variants = {
+  hidden: { opacity: 0, scale: 0, rotate: -120 },
+  shown: (delay: number) => ({
+    opacity: 1,
+    scale: [0, 1.5, 1],
+    rotate: 0,
+    transition: { duration: 0.75, delay, ease: [0.22, 1, 0.36, 1], scale: { duration: 0.75, delay, times: [0, 0.55, 1] } },
+  }),
+};
+
+// "About Me" in the "Design. Engineer. Animate. Ship." treatment: Anton, solid blush, then pink outline
+const ABOUT_HEADING_STYLE = { letterSpacing: "0.005em", lineHeight: 0.9 };
+
+export function AboutSection() {
+  return (
+    <section id="about" className="relative scroll-mt-24 overflow-x-clip px-6 py-28 md:py-40">
+      <div className="pointer-events-none absolute left-1/2 top-24 size-[520px] -translate-x-1/2 rounded-full bg-pink-700/20 blur-[120px]" />
+
+      {/* scattered sparkles — the side ones sit in the margins beside the centred copy, so they only show on wide screens */}
+      {sparkles.map((sp, i) => (
+        <motion.span key={i} {...sparkleTrigger} aria-hidden className={cn("pointer-events-none absolute", sp.className)}>
+          <motion.span
+            variants={sparklePop}
+            custom={sp.delay}
+            className="block text-pink-300 drop-shadow-[0_0_10px_rgb(244_114_182/0.85)]"
           >
-            <svg viewBox="0 0 120 120" className="absolute inset-0">
-              <defs>
-                <path id="about-badge" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
-              </defs>
-              <text className="fill-white text-[10.5px] font-semibold uppercase tracking-[0.3em]">
-                <textPath href="#about-badge" textLength="274" lengthAdjust="spacing">8 years • of craft • since 2018 •</textPath>
-              </text>
-            </svg>
-            <Sparkles className="size-7 text-blush" />
-          </motion.div>
+            <Sparkle className={sp.size} />
+          </motion.span>
+        </motion.span>
+      ))}
+
+      <div className="relative mx-auto flex max-w-5xl flex-col items-center justify-center text-center">
+        <h2 aria-label="About Me" className="text-[13vw] leading-[0.9] tracking-[0.005em] md:text-[8.5rem]">
+          <FoldText
+            text="About"
+            trigger="scroll"
+            fontSize="inherit"
+            fontWeight="inherit"
+            color="var(--text-blush)"
+            style={ABOUT_HEADING_STYLE}
+            className="mr-[0.18em]"
+          />
+          <FoldText
+            text="Me"
+            trigger="scroll"
+            fontSize="inherit"
+            fontWeight="inherit"
+            color="transparent"
+            style={ABOUT_HEADING_STYLE}
+            className="text-outline [--outline:#f9a8d4] [-webkit-text-stroke-width:1.5px]"
+          />
+        </h2>
+
+        <ScrollRevealText
+          className="mt-10 max-w-4xl justify-center text-3xl font-medium leading-[1.2] tracking-tight text-blush md:text-[2.75rem]"
+          highlight={["motion", "performance", "people"]}
+          text="I'm a front-end engineer and motion designer who believes the best interfaces are felt before they are understood. For eight years I've partnered with startups and studios to turn ambitious ideas into products where motion, performance and accessibility work together — built for real people, not just portfolios."
+        />
+
+        <div className="mt-16 grid w-full grid-cols-2 gap-x-6 gap-y-10 border-y border-white/10 py-10 md:grid-cols-4">
+          {stats.map((s, i) => (
+            <Reveal key={s.label} delay={i * 0.08} y={24}>
+              <p className="font-display text-gradient text-5xl md:text-6xl">
+                <Counter value={s.value} suffix={s.suffix} />
+              </p>
+              <p className="mt-2 text-sm text-mauve">{s.label}</p>
+            </Reveal>
+          ))}
         </div>
 
-        {/* Copy */}
-        <div>
-          <Reveal>
-            <SectionLabel>About me</SectionLabel>
-          </Reveal>
-          <ScrollRevealText
-            className="mt-8 text-3xl font-medium leading-[1.2] tracking-tight text-blush md:text-[2.75rem]"
-            highlight={["motion", "performance", "people"]}
-            text="I'm a front-end engineer and motion designer who believes the best interfaces are felt before they are understood. For eight years I've partnered with startups and studios to turn ambitious ideas into products where motion, performance and accessibility work together — built for real people, not just portfolios."
-          />
-
-          <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-y border-white/10 py-10 md:grid-cols-4">
-            {stats.map((s, i) => (
-              <Reveal key={s.label} delay={i * 0.08} y={24}>
-                <p className="font-display text-gradient text-5xl md:text-6xl">
-                  <Counter value={s.value} suffix={s.suffix} />
-                </p>
-                <p className="mt-2 text-sm text-mauve">{s.label}</p>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="mt-12 grid gap-4 sm:grid-cols-2">
-            {skills.map((skill, i) => (
-              <motion.div
-                key={skill.title}
-                initial={{ opacity: 0, y: 40, rotateX: -25 }}
-                whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-                viewport={{ once: false, amount: 0.4 }}
-                transition={{ duration: 0.8, delay: (i % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                style={{ transformPerspective: 800 }}
-                className="group relative overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/60 p-6 transition-colors hover:border-fuchsia-500/40"
-              >
-                <div className="pointer-events-none absolute -right-10 -top-10 size-32 rounded-full bg-fuchsia-600/0 blur-2xl transition-colors duration-500 group-hover:bg-fuchsia-600/25" />
-                <skill.icon className="size-6 text-petal" />
-                <h3 className="mt-4 text-xl font-semibold text-blush">{skill.title}</h3>
-                <ul className="mt-3 space-y-1.5 text-sm text-mauve">
-                  {skill.items.map((it) => (
-                    <li key={it}>{it}</li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </div>
+        <div className="mt-12 grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {skills.map((skill, i) => (
+            <motion.div
+              key={skill.title}
+              initial={{ opacity: 0, y: 40, rotateX: -25 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+              viewport={{ once: false, amount: 0.4 }}
+              transition={{ duration: 0.8, delay: (i % 4) * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transformPerspective: 800 }}
+              className="group relative flex flex-col items-center overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/60 p-6 transition-colors hover:border-pink-400/50"
+            >
+              <div className="pointer-events-none absolute -top-10 left-1/2 size-32 -translate-x-1/2 rounded-full bg-pink-500/0 blur-2xl transition-colors duration-500 group-hover:bg-pink-500/25" />
+              <skill.icon className="size-6 text-petal" />
+              <h3 className="mt-4 text-xl font-semibold text-blush transition-colors group-hover:text-petal">{skill.title}</h3>
+              <ul className="mt-3 space-y-1.5 text-sm text-mauve">
+                {skill.items.map((it) => (
+                  <li key={it}>{it}</li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

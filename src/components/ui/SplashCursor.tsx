@@ -115,6 +115,10 @@ export default function SplashCursor({
     const { signal } = abort;
     let rafId = 0;
     let disposed = false;
+    // Local patch: the sim sleeps once the dye has faded after the last input, and wakes on the next one
+    const IDLE_SLEEP_MS = 3000;
+    let running = false;
+    let lastInputTime = Date.now();
 
     if (!ext.supportLinearFiltering) {
       config.DYE_RESOLUTION = 256;
@@ -866,7 +870,8 @@ export default function SplashCursor({
     }
 
     function scaleByPixelRatio(input: number) {
-      const pixelRatio = window.devicePixelRatio || 1;
+      // Local patch: the dye texture is far below screen resolution, so a hi-DPI backing store only adds fill cost
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 1);
       return Math.floor(input * pixelRatio);
     }
 
@@ -878,13 +883,26 @@ export default function SplashCursor({
 
     function updateFrame() {
       if (disposed) return;
+      running = true;
       const dt = calcDeltaTime();
       if (resizeCanvas()) initFramebuffers();
       updateColors(dt);
       applyInputs();
       step(dt);
       render(null);
+      if (Date.now() - lastInputTime > IDLE_SLEEP_MS) {
+        running = false;
+        return;
+      }
       if (!disposed) rafId = requestAnimationFrame(updateFrame);
+    }
+
+    function wake() {
+      lastInputTime = Date.now();
+      if (running || disposed) return;
+      running = true;
+      lastUpdateTime = Date.now();
+      rafId = requestAnimationFrame(updateFrame);
     }
 
     function calcDeltaTime() {
@@ -1290,6 +1308,10 @@ export default function SplashCursor({
           updatePointerMoveData(pointer, posX, posY, pointer.color);
         }
       }, { signal });
+
+    for (const type of ['mousedown', 'mousemove', 'touchstart', 'touchmove'] as const) {
+      window.addEventListener(type, wake, { signal, passive: true });
+    }
 
     window.addEventListener('touchend', e => {
       const touches = e.changedTouches;
