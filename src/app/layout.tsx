@@ -28,12 +28,9 @@ const jost = Jost({
 const ADOBE_FONTS_KIT_ID = process.env.NEXT_PUBLIC_ADOBE_FONTS_KIT_ID;
 
 export const metadata: Metadata = {
-  title: {
-    default: "Marsha Valerie — Creative Front-end Engineer",
-    template: "%s · Marsha Valerie",
-  },
+  title: "Marsha Valerie Wibowo",
   description:
-    "Portfolio of Marsha Valerie, a creative front-end engineer crafting motion-rich, high-performance web experiences with Next.js, TypeScript and WebGL.",
+    "Portfolio of Marsha Valerie Wibowo, UI/UX Designer & Developer and Web Developer — designing meaningful digital products and engineering web experiences from concept to code.",
 };
 
 export const viewport: Viewport = {

@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CONTACT_EMAIL, ConnectButton } from "@/components/layout/LetsTalk";
+import { ConnectButton, WHATSAPP_URL } from "@/components/layout/LetsTalk";
 import { clearHistoryNavigation, markHistoryNavigation, setLenis } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
 
@@ -136,7 +136,9 @@ export default function NavigationBar() {
 
         <div className="flex items-center gap-3 justify-self-end">
           <a
-            href={`mailto:${CONTACT_EMAIL}`}
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden items-center rounded-full bg-[linear-gradient(110deg,#d946ef,#ec4899,#be185d)] px-5 py-2.5 text-sm font-semibold text-blush underline-offset-4 shadow-[0_0_40px_-8px_rgb(217_70_239/0.7)] hover:underline sm:inline-flex"
           >
             Let&apos;s Connect

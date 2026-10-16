@@ -10,11 +10,8 @@ import { ConnectButton, Magnetic } from "@/components/layout/LetsTalk";
 import BlurText from "@/components/ui/BlurText";
 import Typewriter from "@/components/ui/Typewriter";
 
-/**
- * Hero portrait. Drop your own photo into /public (e.g. /public/marsha.jpg)
- * and point this at "/marsha.jpg" — a 4:5 portrait crops best in the arch.
- */
-const HERO_PHOTO = "https://picsum.photos/seed/marsha-hero-portrait/900/1125";
+/** Hero portrait (transparent PNG in /public), zoomed and framed on the face inside the 4:5 arch. */
+const HERO_PHOTO = "/images/marsha-potrait.png";
 
 // "Hello, I'm" rises letter by letter (React Bits BlurText, replays on re-entry)
 const HELLO_FROM = { filter: "blur(10px)", opacity: 0, y: 24 };
@@ -26,9 +23,25 @@ const HELLO_TO = [
 // Stable references — LiquidEther re-initialises when `colors` changes identity.
 const ETHER_COLORS = ["#f0abfc", "#d946ef", "#db2777", "#831843"];
 
-const roles = ["Front-end Engineer", "Motion Designer", "Creative Developer", "Design Engineer"];
+const roles = ["UI/UX Designer", "Web Developer"];
 
-const stack = ["Next.js", "React", "TypeScript", "Three.js", "WebGL", "Motion", "Tailwind CSS", "Node.js", "Figma", "GLSL"];
+const stack = [
+  "Figma",
+  "HTML5",
+  "CSS3",
+  "Tailwind CSS",
+  "JavaScript",
+  "TypeScript",
+  "React",
+  "Next.js",
+  "PHP",
+  "Java",
+  "Kotlin",
+  "Python",
+  "SQL",
+  "MySQL",
+  "Git",
+];
 const stackLogos: LogoItem[] = stack.map((name) => ({
   title: name,
   node: (
@@ -82,7 +95,7 @@ export default function HeroSection() {
 
       <motion.div
         style={{ opacity: contentOpacity, scale: contentScale }}
-        className="relative z-10 mx-auto grid min-h-[100svh] w-full max-w-6xl content-center items-center gap-14 px-6 pb-20 pt-36 lg:grid-cols-[1.3fr_0.7fr] lg:gap-10"
+        className="relative z-10 mx-auto grid min-h-[100svh] w-full max-w-6xl content-center items-center gap-14 px-6 pb-20 pt-36 lg:grid-cols-[1.25fr_0.75fr] lg:gap-10"
       >
         <div className="flex flex-col">
           {/* small supporting intro */}
@@ -129,12 +142,12 @@ export default function HeroSection() {
             >
               <p className="flex flex-wrap items-center gap-x-2 text-lg text-blush/80 md:text-xl">
                 — a
-                <span className="inline-flex h-[1.4em] min-w-[19ch] items-center font-semibold text-petal">
+                <span className="inline-flex h-[1.4em] min-w-[16ch] items-center font-semibold text-petal">
                   <Typewriter aiWords={roles} />
                 </span>
               </p>
               <p className="mt-3 text-base leading-relaxed text-mauve md:text-lg">
-                I design and engineer motion-rich, high-performance web experiences for ambitious brands and products.
+                Designing meaningful digital products and engineering web experiences from concept to code.
               </p>
             </motion.div>
 
@@ -159,7 +172,7 @@ export default function HeroSection() {
         </div>
 
         {/* ---- Photo area ---- */}
-        <motion.figure style={{ y: photoY }} className="relative mx-auto -mt-6 w-full max-w-[20rem] lg:-mt-16 lg:max-w-[23rem]">
+        <motion.figure style={{ y: photoY }} className="relative mx-auto -mt-6 w-full max-w-[22rem] lg:-mt-16 lg:max-w-[25rem]">
           <div aria-hidden className="pointer-events-none absolute inset-6 -z-10 rounded-t-full bg-pink-500 opacity-40 blur-3xl" />
           {/* offset outline arch */}
           <motion.div
@@ -173,10 +186,12 @@ export default function HeroSection() {
             transition={{ duration: 1.4, delay: 0.4, ease }}
             className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[2rem] border border-pink-400/20 bg-zinc-900"
           >
+            {/* soft pink glow behind the cut-out portrait */}
+            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,rgb(236_72_153/0.35),transparent_65%)]" />
             <motion.div style={{ y: imageY }} className="absolute -inset-y-[8%] inset-x-0">
-              <Image src={HERO_PHOTO} alt="Portrait of Marsha Valerie" fill priority sizes="(min-width: 1024px) 30vw, 80vw" className="object-cover" />
+              <Image src={HERO_PHOTO} alt="Portrait of Marsha Valerie" fill priority sizes="(min-width: 1024px) 30vw, 80vw" className="scale-[1.15] object-cover object-[50%_35%]" />
             </motion.div>
-            <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-pink-500/10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-transparent to-transparent" />
           </motion.div>
         </motion.figure>
       </motion.div>

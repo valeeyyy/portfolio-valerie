@@ -52,9 +52,13 @@ export function SectionLabel({ children, className }: { children: ReactNode; cla
   );
 }
 
+const cleanWord = (word: string) => word.replace(/[^\w]/g, "").toLowerCase();
+
 /**
  * Paragraph whose words light up one by one as it scrolls through the viewport.
  * Fully scrubbed, so it reverses on scroll-up and restores on refresh.
+ * `highlight` takes words or multi-word phrases (punctuation and case are ignored);
+ * every word of each matching phrase gets the pink gradient.
  */
 export function ScrollRevealText({
   text,
@@ -68,19 +72,26 @@ export function ScrollRevealText({
   const ref = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] });
   const words = text.split(" ");
+  const cleaned = words.map(cleanWord);
+  const highlighted = new Set<number>();
+  for (const phrase of highlight) {
+    const target = phrase.split(" ").map(cleanWord);
+    for (let i = 0; i + target.length <= cleaned.length; i++) {
+      if (target.every((t, j) => cleaned[i + j] === t)) target.forEach((_, j) => highlighted.add(i + j));
+    }
+  }
 
   return (
     <p ref={ref} className={cn("flex flex-wrap", className)}>
       {words.map((word, i) => {
         const start = i / words.length;
         const end = start + 1 / words.length;
-        const clean = word.replace(/[^\w]/g, "").toLowerCase();
         return (
           <Word
             key={i}
             progress={scrollYProgress}
             range={[start, end]}
-            highlighted={highlight.includes(clean)}
+            highlighted={highlighted.has(i)}
           >
             {word}
           </Word>

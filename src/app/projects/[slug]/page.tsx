@@ -17,7 +17,6 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   const project = getProject(slug);
   if (!project) return {};
   return {
-    title: project.title,
     description: project.tagline,
     openGraph: { images: [project.cover] },
   };
@@ -30,8 +29,8 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
   const previous = getPreviousProject(slug);
   const next = getNextProject(slug);
 
-  // Placeholder copy for "About This Project", assembled from the project's data
-  const about = [project.summary, project.chapters.map((c) => c.body).join(" ")];
+  // "About This Project" copy; projects without their own fall back to placeholder copy from their data
+  const about = project.about ?? [project.summary, project.chapters.map((c) => c.body).join(" ")];
 
   // Detail shots after the hero image: a compact bento of two equal-height rows (wide + narrow, then
   // flipped), sharing one gap with the hero image. Single column on phones.
@@ -98,7 +97,18 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
           </Reveal>
           <Reveal delay={0.1} className="space-y-6 text-lg leading-relaxed text-blush/80 md:text-xl">
             {about.map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
+              <p key={i}>
+                {/* odd segments of a `**` split are the bold phrases */}
+                {paragraph.split("**").map((part, j) =>
+                  j % 2 ? (
+                    <strong key={j} className="font-semibold text-blush">
+                      {part}
+                    </strong>
+                  ) : (
+                    part
+                  ),
+                )}
+              </p>
             ))}
           </Reveal>
         </section>

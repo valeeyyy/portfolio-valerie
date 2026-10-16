@@ -4,7 +4,8 @@ import { motion, useSpring } from "motion/react";
 import { useRef, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-export const CONTACT_EMAIL = "hello@valerie.dev";
+/** WhatsApp chat link for +62 813-5773-5533 — every "Let's Connect" CTA opens it. */
+export const WHATSAPP_URL = "https://wa.me/6281357735533";
 
 /** Wraps any element so it is pulled toward the cursor while hovered. */
 export function Magnetic({ children, strength = 0.35, className }: { children: ReactNode; strength?: number; className?: string }) {
@@ -37,7 +38,9 @@ export function ConnectButton({ className, size = "md" }: { className?: string; 
   return (
     <Magnetic strength={0.3}>
       <a
-        href={`mailto:${CONTACT_EMAIL}`}
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
         className={cn(
           "group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(110deg,#d946ef,#ec4899,#be185d,#d946ef)] bg-[length:250%_auto] font-semibold text-blush shadow-[0_0_40px_-8px_rgb(217_70_239/0.7)] transition-[background-position,box-shadow] duration-700 hover:bg-right hover:shadow-[0_0_60px_-6px_rgb(217_70_239/0.9)]",
           size === "sm" ? "px-4 py-2 text-sm" : "px-6 py-3.5 text-base",

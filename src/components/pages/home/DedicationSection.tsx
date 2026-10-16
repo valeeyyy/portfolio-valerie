@@ -15,20 +15,20 @@ import { cn } from "@/lib/utils";
 /* ------------------------------------------------------------------ */
 
 const stats = [
-  { value: 8, suffix: "+", label: "Years building for the web" },
-  { value: 60, suffix: "+", label: "Products shipped" },
-  { value: 12, suffix: "", label: "Industry awards" },
-  { value: 99, suffix: "", label: "Avg. Lighthouse score" },
+  { value: 1.5, suffix: "+", label: "Years of Experience" },
+  { value: 5, suffix: "+", label: "Projects" },
+  { value: 2, suffix: "", label: "National Awards" },
 ];
 
 /** Counts up each time it scrolls into view and resets when it leaves. */
 function Counter({ value, suffix }: { value: number; suffix: string }) {
+  const decimals = Number.isInteger(value) ? 0 : 1;
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { amount: 0.6 });
   const count = useMotionValue(0);
   const [display, setDisplay] = useState(0);
 
-  useEffect(() => count.on("change", (v) => setDisplay(Math.round(v))), [count]);
+  useEffect(() => count.on("change", (v) => setDisplay(v)), [count]);
   useEffect(() => {
     const controls = animate(count, inView ? value : 0, { duration: inView ? 1.6 : 0.3, ease: [0.22, 1, 0.36, 1] });
     return () => controls.stop();
@@ -36,7 +36,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
   return (
     <span ref={ref} className="tabular-nums">
-      {display}
+      {display.toFixed(decimals)}
       {suffix}
     </span>
   );
@@ -89,11 +89,11 @@ export function AboutSection() {
 
         <ScrollRevealText
           className="mt-10 max-w-4xl justify-center text-3xl font-medium leading-[1.2] tracking-tight text-blush md:text-[2.75rem]"
-          highlight={["motion", "performance", "people"]}
-          text="I'm a front-end engineer and motion designer who believes the best interfaces are felt before they are understood. For eight years I've partnered with startups and studios to turn ambitious ideas into products where motion, performance and accessibility work together — built for real people, not just portfolios."
+          highlight={["Web Developer", "UI/UX Designer", "clean, structured code", "responsive, visually captivating"]}
+          text="I'm a Web Developer and UI/UX Designer dedicated to transforming creative vision into high-impact digital experiences. I align user-centered design with clean, structured code to build responsive, visually captivating web products optimized for performance and usability."
         />
 
-        <div className="mt-16 grid w-full grid-cols-2 gap-x-6 gap-y-10 border-y border-white/10 py-10 md:grid-cols-4">
+        <div className="mt-16 grid w-full grid-cols-3 gap-x-6 gap-y-10 border-y border-white/10 py-10">
           {stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.08} y={24}>
               <p className="font-display text-gradient text-5xl md:text-6xl">
@@ -147,20 +147,25 @@ function AwardCard({ award, index, progress }: { award: Award; index: number; pr
         style={{ transformStyle: "preserve-3d" }}
         className="relative size-full"
       >
-        {/* front — details */}
+        {/* front — details, over a faint wash of the award image */}
         <div className={cn(face, "flex flex-col justify-between bg-zinc-900/70 p-7 backdrop-blur")}>
+          <Image src={award.image} alt="" aria-hidden fill sizes="(min-width: 640px) 36rem, 88vw" className="pointer-events-none object-cover opacity-[0.12]" />
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-zinc-950/30 to-transparent" />
           <div className="pointer-events-none absolute -bottom-20 -right-20 size-56 rounded-full bg-fuchsia-600/10 blur-3xl transition-colors duration-700 group-hover:bg-fuchsia-500/30" />
 
-          <div className="flex items-center justify-between">
+          <div className="relative flex items-center justify-between">
             <span className="grid size-12 place-items-center rounded-2xl border border-white/10 bg-white/5 text-petal">
               <Icon className="size-5" />
             </span>
-            <span className="rounded-full border border-white/10 px-3 py-1 text-xs uppercase tracking-[0.15em] text-mauve">{award.kind}</span>
+            <span className="rounded-full border border-white/10 px-3 py-1 text-xs uppercase tracking-[0.15em] text-mauve">{award.label ?? award.kind}</span>
           </div>
-          <div>
+          <div className="relative">
             <p className="font-display text-6xl text-blush/10 transition-colors duration-500 group-hover:text-petal/30">{award.year}</p>
             <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-blush">{award.title}</h3>
-            <p className="mt-1 text-sm font-medium text-petal">{award.issuer}</p>
+            <p className="mt-1 text-sm font-medium text-petal">
+              {award.issuer}
+              {award.date && ` · ${award.date}`}
+            </p>
             <p className="mt-3 text-sm leading-relaxed text-mauve">{award.detail}</p>
           </div>
         </div>

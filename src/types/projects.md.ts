@@ -29,6 +29,8 @@ export interface Project {
   chapters: ProjectChapter[];
   liveUrl?: string;
   featured?: boolean;
+  /** "About this project" paragraphs on the detail page; `**text**` renders bold. Falls back to summary + chapters. */
+  about?: string[];
 }
 
 export interface Award {
@@ -37,6 +39,10 @@ export interface Award {
   year: string;
   detail: string;
   kind: "Award" | "Certification" | "Speaking";
+  /** Badge text; defaults to `kind` */
+  label?: string;
+  /** Shown after the issuer, e.g. "Nov 2025" */
+  date?: string;
   /** Shown on the back of the flip card */
   image: string;
 }
@@ -45,8 +51,8 @@ const img = (seed: string, w = 1600, h = 1000) => `https://picsum.photos/seed/${
 
 export const projects: Project[] = [
   {
-    slug: "aurora-analytics",
-    title: "Aurora Analytics",
+    slug: "sobat-panen",
+    title: "Sobat Panen",
     tagline: "Real-time product analytics that feels like a cockpit, not a spreadsheet.",
     summary:
       "A ground-up redesign of a B2B analytics suite serving 40k daily users. I led the front-end architecture, built a streaming chart engine on WebGL, and cut time-to-insight by more than half.",
@@ -85,10 +91,14 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://example.com",
     featured: true,
+    about: [
+      "Sobat Panen is a mobile marketplace designed to reshape how Indonesia’s agricultural ecosystem connects, helping farmers break free from unfair pricing and middleman dependency by connecting them directly with individual buyers, middlemen, and B2B businesses. Beyond simplifying transactions, the platform addresses the deeper challenges behind agricultural trade: limited bargaining power, unreliable market information, and a lack of trust between buyers and sellers. At its core, Sobat Panen combines AI-powered agricultural insights, secure transactions, and community-driven support into one integrated platform. SobatAI transforms official SP2KP market price data and BMKG weather information into actionable recommendations, helping farmers make more informed decisions about when to sell their produce.",
+      "An escrow payment system protects both parties by holding funds until goods are confirmed received, while reputation tiers encourage long-term trust. An AI-moderated community forum supports knowledge sharing, and a dedicated quality assurance process helps B2B buyers source produce more confidently from local farmers. Together, these features create a more transparent and accessible agricultural marketplace, empowering farmers to make smarter decisions while helping buyers find reliable sources of fresh produce.",
+    ],
   },
   {
-    slug: "maison-noir",
-    title: "Maison Noir",
+    slug: "floriene",
+    title: "Floriene",
     tagline: "A headless luxury storefront with editorial storytelling at its core.",
     summary:
       "An immersive commerce experience for a Parisian fragrance house. Scroll-driven product stories, a custom 3D bottle configurator, and a checkout that converts.",
@@ -127,10 +137,14 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://example.com",
     featured: true,
+    about: [
+      "**Floriene Website** is an e-commerce platform developed for our handmade pipe-cleaner flower business, bringing together a customer-friendly shopping experience and an integrated administration system. Key customer-facing features include a **product catalog** for browsing handmade flower arrangements, **online ordering** for convenient purchases, and a **loyalty program** that rewards eligible transactions and encourages repeat purchases.",
+      "The **admin panel** features a business dashboard with key metrics, including total customers, active products, pending orders, and revenue from completed transactions. Administrators can manage **users, products, categories, orders, and loyalty redemptions**, as well as filter orders by status and update fulfillment progress. Additional features include **role-based authentication** to protect administrative access and **input sanitization** to support secure database operations, enabling more organized order tracking and efficient business management.",
+    ],
   },
   {
-    slug: "lumen-ai",
-    title: "Lumen AI",
+    slug: "equilife",
+    title: "EquiLife",
     tagline: "A writing companion that thinks alongside you, not instead of you.",
     summary:
       "An AI-native document editor with streaming suggestions, inline citations, and a collaborative canvas. I designed the interaction model and built the editor core.",
@@ -168,6 +182,10 @@ export const projects: Project[] = [
       },
     ],
     featured: true,
+    about: [
+      "**EquiLife** is a mobile wellness application designed to promote healthier lifestyles through integrated tracking of sleep, nutrition, hydration, and physical activity. The platform helps users monitor daily habits, evaluate their overall well-being, and make informed decisions toward achieving a more balanced lifestyle.",
+      "Key features include the **Balance Meter**, which visualizes lifestyle balance through a radar chart, and **EquiSense**, an AI-powered tool that analyzes users’ schedules to generate personalized routine recommendations. Additional features include an AI-powered nutrition scanner, step tracking, workout recommendations, BMI and weight monitoring, and a badge and rewards system that incentivizes consistent healthy habits through redeemable vouchers.",
+    ],
   },
   {
     slug: "pulse-fitness",
@@ -308,19 +326,23 @@ export const getPreviousProject = (slug: string) => {
 
 export const awards: Award[] = [
   {
-    title: "Site of the Day — Maison Noir",
-    issuer: "Awwwards",
+    title: "HoloX Hology 9.0 — Sobat Panen",
+    issuer: "Fakultas Ilmu Komputer Universitas Brawijaya",
     year: "2026",
-    detail: "Recognised for editorial storytelling and performance in luxury commerce.",
+    detail: "Recognized for AI-driven agricultural innovation, intuitive UX design, and real-world impact.",
     kind: "Award",
-    image: img("award-1", 800, 1000),
+    label: "1st Place",
+    image: "/images/award-2.webp",
   },
   {
-    title: "FWA of the Day — Orbit Studio",
-    issuer: "FWA",
-    year: "2024",
-    detail: "Awarded for the real-time WebGL solar-system navigation.",
+    title: "UX Design Competition — EquiLife",
+    issuer: "Fakultas Sistem Informasi Universitas Telkom Purwokerto",
+    year: "2025",
+    date: "Nov 2025",
+    detail:
+      "Recognized for outstanding UX design, user-centered innovation, and meaningful impact.",
     kind: "Award",
-    image: img("award-2", 800, 1000),
+    label: "2nd Place",
+    image: "/images/award-1.webp",
   },
 ];

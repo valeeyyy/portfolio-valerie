@@ -37,7 +37,7 @@ There is no test suite.
 **Animation conventions (a project requirement):** animations must be scroll-linked and replay on every pass and after a refresh — never run-once.
 - Use `useScroll({ target, offset })` + `useTransform` for scrubbed effects, or `whileInView` with `viewport={{ once: false }}`.
 - Shared helpers in `components/ui/reveal.tsx`: `Reveal`, `SectionLabel`, `ScrollRevealText`.
-- `Magnetic` and `ConnectButton` are exported from `components/layout/LetsTalk.tsx`; `CONTACT_EMAIL` is defined there too.
+- `Magnetic` and `ConnectButton` are exported from `components/layout/LetsTalk.tsx`; `WHATSAPP_URL` (the WhatsApp link every "Let's Connect" CTA opens) is defined there too.
 
 **Vendored React Bits components:** `common/LiquidEther.tsx`, `common/LogoLoop.tsx`, `ui/SplashCursor.tsx`, `ui/BlurText.tsx` and `ui/FoldText.tsx` come from the React Bits shadcn registry (`@react-bits` in `components.json`). They are kept close to upstream, with relaxed lint rules scoped to just these files in `eslint.config.mjs`. Gotchas:
 - Their effects re-initialise when array/object props change identity, so pass **module-level constants** for `colors`, `PALETTE` and `BACK_COLOR`.
