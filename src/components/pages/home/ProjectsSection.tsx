@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "@/types/projects.md";
 import { Magnetic } from "@/components/layout/LetsTalk";
 import { ProjectBadge } from "@/components/common/Project";
@@ -18,14 +17,14 @@ export default function ProjectsSection() {
 
   return (
     <section id="work" className="relative bg-black px-4 pb-12 pt-16 [--peek:5rem] [--stack-top:1.5rem] md:pb-16 md:pt-24 md:[--peek:6rem]">
-      <Reveal className="mx-auto max-w-7xl text-center">
-        <h2 className="text-[15vw] leading-[0.88] tracking-[0.005em] text-blush md:text-[9.5rem]">
-          Work that <span className="text-outline [--outline:#f9a8d4] [-webkit-text-stroke-width:1.5px]">moves</span>{" "}
-          <span className="text-gradient">people</span>
+      <Reveal className="mx-auto flex max-w-6xl flex-col items-center text-center">
+        <h2 className="text-[16vw] leading-[0.9] tracking-[0.005em] md:text-[7.5rem]">
+          <span className="text-blush">Selected</span>{" "}
+          <span className="text-outline [--outline:#f9a8d4] [-webkit-text-stroke-width:1.5px]">projects</span>
         </h2>
       </Reveal>
 
-      <div className="mx-auto mt-20 max-w-6xl md:mt-28">
+      <div className="mx-auto mt-14 max-w-6xl md:mt-20">
         {featured.map((project, i) => (
           <ProjectCard key={project.slug} project={project} index={i} />
         ))}
@@ -37,17 +36,11 @@ export default function ProjectsSection() {
         <Magnetic>
           <Link
             href="/projects"
-            className="group relative inline-flex items-center gap-4 overflow-hidden rounded-full border border-pink-300/30 bg-surface-2 py-2 pl-7 pr-2 text-lg font-semibold text-blush shadow-[0_0_40px_-14px_rgb(236_72_153/0.7)] transition-[border-color,box-shadow] duration-500 hover:border-pink-300/70 hover:shadow-[0_0_56px_-10px_rgb(236_72_153/0.85)]"
+            className="group relative inline-flex items-center overflow-hidden rounded-full bg-[linear-gradient(110deg,#d946ef,#ec4899,#be185d,#d946ef)] bg-[length:250%_auto] px-8 py-4 text-lg font-semibold text-blush shadow-[0_0_40px_-8px_rgb(217_70_239/0.7)] transition-[background-position,box-shadow] duration-700 hover:bg-right hover:shadow-[0_0_60px_-6px_rgb(217_70_239/0.9)]"
           >
-            {/* pink fill sweeps in behind the label on hover */}
-            <span aria-hidden className="bg-accent-gradient absolute inset-0 origin-left scale-x-0 rounded-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
+            {/* same shimmer sweep as the Let's Connect button */}
+            <span aria-hidden className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
             <span className="relative">View all projects</span>
-            <span className="relative rounded-full border border-white/10 bg-zinc-950/40 px-2.5 py-1 text-xs font-medium tabular-nums text-petal transition-colors duration-500 group-hover:text-blush">
-              {String(projects.length).padStart(2, "0")}
-            </span>
-            <span className="bg-accent-gradient relative grid size-11 place-items-center rounded-full transition-[transform,background] duration-500 group-hover:rotate-45 group-hover:bg-none group-hover:bg-zinc-950">
-              <ArrowUpRight className="size-5" />
-            </span>
           </Link>
         </Magnetic>
       </div>
@@ -56,7 +49,6 @@ export default function ProjectsSection() {
 }
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const [side1, side2] = project.gallery;
   const caseStudy = `/projects/${project.slug}`;
 
   return (
@@ -72,7 +64,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <div className="flex min-w-0 items-center gap-4 md:gap-6">
           <span className="font-display text-gradient text-5xl leading-none md:text-7xl">{String(index + 1).padStart(2, "0")}</span>
           <div className="min-w-0">
-            <h3 className="truncate text-xl font-semibold leading-tight tracking-tight text-blush md:text-[1.65rem]">{project.title}</h3>
+            <h3 className="truncate text-3xl leading-none tracking-[0.005em] text-blush md:text-[3.25rem]">{project.title}</h3>
           </div>
         </div>
         <Link
@@ -89,24 +81,39 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       </header>
       <p className="line-clamp-2 px-5 pb-4 text-[15px] leading-relaxed text-blush/75 md:px-8">{project.tagline}</p>
 
-      {/* 60 / 40 image grid: one large landscape shot, two stacked on the right */}
-      <Link
-        href={caseStudy}
-        aria-label={`${project.title} — case study`}
-        className="grid h-[clamp(20rem,58vh,32rem)] grid-cols-2 grid-rows-[3fr_2fr] gap-3 px-3 pb-3 md:grid-cols-[3fr_2fr] md:grid-rows-2 md:gap-4 md:px-4 md:pb-4"
-      >
-        <GridImage src={project.cover} alt={project.title} sizes="(min-width: 768px) 60vw, 100vw" badge={project.badge} className="col-span-2 md:col-span-1 md:row-span-2" />
-        <GridImage src={side1} alt={`${project.title} detail`} sizes="(min-width: 768px) 40vw, 50vw" />
-        <GridImage src={side2} alt={`${project.title} detail`} sizes="(min-width: 768px) 40vw, 50vw" />
+      {/* one full-width landscape shot */}
+      <Link href={caseStudy} aria-label={`${project.title} — case study`} className="block px-3 pb-3 md:px-4 md:pb-4">
+        <GridImage
+          src={project.cover}
+          alt={project.title}
+          sizes="(min-width: 1152px) 72rem, 100vw"
+          badge={project.badge}
+          position={project.coverPosition}
+          className="h-[clamp(14rem,58vh,34rem)]"
+        />
       </Link>
     </article>
   );
 }
 
-function GridImage({ src, alt, sizes, badge, className = "" }: { src: string; alt: string; sizes: string; badge?: string; className?: string }) {
+function GridImage({
+  src,
+  alt,
+  sizes,
+  badge,
+  position,
+  className = "",
+}: {
+  src: string;
+  alt: string;
+  sizes: string;
+  badge?: string;
+  position?: string;
+  className?: string;
+}) {
   return (
     <div className={`group relative overflow-hidden rounded-2xl bg-zinc-900 ${className}`}>
-      <Image src={src} alt={alt} fill sizes={sizes} className="object-cover transition-transform duration-700 group-hover:scale-105" />
+      <Image src={src} alt={alt} fill sizes={sizes} style={{ objectPosition: position }} className="object-cover transition-transform duration-700 group-hover:scale-105" />
       {badge && <ProjectBadge label={badge} />}
     </div>
   );

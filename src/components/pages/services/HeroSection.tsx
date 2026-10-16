@@ -2,21 +2,20 @@
 
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import { services } from "@/types/service.md";
 import LogoLoop, { type LogoItem } from "@/components/common/LogoLoop";
-import { ConnectButton } from "@/components/layout/LetsTalk";
-import { SectionLabel } from "@/components/ui/reveal";
 
-const serviceLogos: LogoItem[] = services.map((s) => ({
-  title: s.title,
+// What the two roles cover, as an outlined marquee under the hero
+const offerings = ["Web Development", "UI/UX Design", "Responsive Websites", "Web Apps", "Wireframing", "Prototyping", "User Research"];
+const serviceLogos: LogoItem[] = offerings.map((title) => ({
+  title,
   node: (
     <span className="font-display text-outline text-5xl uppercase transition-colors duration-300 hover:text-petal md:text-7xl">
-      {s.title}
+      {title}
     </span>
   ),
 }));
 
-const words = ["Design.", "Engineer.", "Animate.", "Ship."];
+const words = ["Design.", "Develop.", "Deliver."];
 
 export default function ServicesHero() {
   const ref = useRef<HTMLElement>(null);
@@ -39,16 +38,13 @@ export default function ServicesHero() {
             key={i}
             className="absolute rounded-full border border-fuchsia-500/15"
             style={{ inset: `${i * 14}%`, borderStyle: i === 1 ? "dashed" : "solid", transform: `rotate(${i * 120}deg)` }}
-          >
-            <span className="bg-accent-gradient absolute left-1/2 top-0 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[0_0_20px_4px_rgb(217_70_239/0.6)]" />
-          </div>
+          />
         ))}
         <div className="absolute inset-[38%] rounded-full bg-fuchsia-600/25 blur-[80px]" />
       </motion.div>
 
       <motion.div style={{ y: contentY, opacity: contentOpacity }} className="relative z-10 mx-auto flex max-w-5xl flex-1 flex-col items-center justify-center px-6 text-center">
-        <SectionLabel>Services · {services.length} ways to collaborate</SectionLabel>
-        <h1 className="mt-8 text-[13vw] font-black leading-[0.9] tracking-[0.005em] md:text-[8.5rem]">
+        <h1 className="text-[13vw] font-black leading-[0.9] tracking-[0.005em] md:text-[8.5rem]">
           {words.map((w, i) => (
             <motion.span
               key={w}
@@ -68,11 +64,8 @@ export default function ServicesHero() {
           transition={{ delay: 0.7, duration: 0.8 }}
           className="mt-8 max-w-2xl text-lg text-mauve md:text-xl"
         >
-          End-to-end partnership from first sketch to production launch — or a focused sprint exactly where you need it.
+          From user research and wireframes to responsive, production-ready code, I design and build digital products that feel as good as they look.
         </motion.p>
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.8 }} className="mt-10">
-          <ConnectButton />
-        </motion.div>
       </motion.div>
 
       <div data-nav-fade className="relative z-10 py-10">

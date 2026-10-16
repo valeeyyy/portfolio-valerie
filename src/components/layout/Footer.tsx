@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import Link from "next/link";
-import { ConnectButton } from "@/components/layout/LetsTalk";
+import { ConnectButton, WHATSAPP_URL } from "@/components/layout/LetsTalk";
 
 const sitemap = [
   { href: "/", label: "Home" },
@@ -12,7 +12,7 @@ const sitemap = [
 
 // lucide-react v1 has no brand icons, so each channel is labelled by name
 const contacts = [
-  { label: "Phone", value: "+62 813-5773-5533", href: "tel:+6281357735533" },
+  { label: "Phone", value: "+62 813-5773-5533", href: WHATSAPP_URL },
   { label: "Email", value: "marsha.valerie.wibowo@gmail.com", href: "mailto:marsha.valerie.wibowo@gmail.com" },
   { label: "Instagram", value: "@marshavalerie_", href: "https://www.instagram.com/marshavalerie_/" },
   {
@@ -22,7 +22,7 @@ const contacts = [
   },
 ];
 
-// Same word treatment as "Design. Engineer. Animate. Ship." on the Services hero: blush → outline → gradient
+// Same word treatment as "Design. Develop. Deliver." on the Services hero: blush → outline → gradient
 const headingLines = [
   ["Have", "an", "idea?"],
   ["Let’s", "build", "it."],

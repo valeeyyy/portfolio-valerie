@@ -82,6 +82,7 @@ export default function Project({ project, index = 0, className }: { project: Pr
               alt={project.title}
               fill
               sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+              style={{ objectPosition: project.coverPosition }}
               className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
             />
             {project.badge && <ProjectBadge label={project.badge} />}

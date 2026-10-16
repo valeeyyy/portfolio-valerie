@@ -39,9 +39,7 @@ const stack = [
   "Java",
   "Kotlin",
   "Python",
-  "SQL",
   "MySQL",
-  "Git",
 ];
 const stackLogos: LogoItem[] = stack.map((name) => ({
   title: name,

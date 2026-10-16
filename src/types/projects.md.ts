@@ -19,6 +19,8 @@ export interface Project {
   badge?: string;
   /** Card / home preview image. */
   cover: string;
+  /** CSS object-position for the cropped cover in cards, e.g. "top" (default: centre). */
+  coverPosition?: string;
   /** Extra shots: the home showcase uses the first two; without `images`, the detail page shows them under the cover. */
   gallery: string[];
   /** Shown in the home page's stacked project showcase. */
@@ -102,6 +104,7 @@ export const projects: Project[] = [
     summary: "An AI wellness app that helps users balance daily work, rest and health.",
     badge: "2nd Place",
     cover: "/images/projects/equilife/poster.webp",
+    coverPosition: "top",
     gallery: ["/images/projects/equilife/app-home.webp", "/images/projects/equilife/main-features.webp"],
     images: [{ src: "/images/projects/equilife/poster.webp", width: 2400, height: 2135 }],
     links: [

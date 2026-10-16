@@ -26,7 +26,7 @@ export default function Home() {
               href="/services"
               className="group inline-flex items-center gap-2 self-start text-lg font-medium text-blush/80 transition-colors hover:text-blush md:self-auto"
             >
-              All services &amp; process
+              All services
               <ArrowUpRight className="size-5 transition-transform group-hover:rotate-45" />
             </Link>
           </Reveal>

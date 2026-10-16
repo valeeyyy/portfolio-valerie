@@ -54,7 +54,7 @@ const sparkles: SparkleSpot[] = [
   { className: "right-[12%] top-[90%] hidden opacity-80 lg:block", size: "size-5", delay: 0 },
 ];
 
-// "About Me" in the "Design. Engineer. Animate. Ship." treatment: Anton, solid blush, then pink outline
+// "About Me" in the services hero's "Design. Develop. Deliver." treatment: Anton, solid blush, then pink outline
 const ABOUT_HEADING_STYLE = { letterSpacing: "0.005em", lineHeight: 0.9 };
 
 export function AboutSection() {
@@ -202,7 +202,7 @@ export function AwardsSection() {
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
         <div className="mx-auto mb-12 flex w-full max-w-7xl items-end justify-between gap-6 px-6">
           <div>
-            <SectionLabel>Awards &amp; certifications</SectionLabel>
+            <SectionLabel>Awards</SectionLabel>
             <h2 className="mt-5 text-5xl font-bold leading-[0.95] tracking-[0.005em] text-blush md:text-7xl">
               Milestones that
               <br className="hidden md:block" /> <span className="text-gradient">matter</span>.

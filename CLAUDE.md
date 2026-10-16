@@ -28,7 +28,7 @@ There is no test suite.
 
 ## Architecture
 
-**Content is data, not CMS.** All portfolio content lives in `src/types/projects.md.ts` (projects, awards, helpers `getProject`/`getNextProject`) and `src/types/service.md.ts` (services, process steps, reviews). Import them as `@/types/projects.md` / `@/types/service.md`. Project detail pages (`src/app/projects/[slug]/page.tsx`) are prebuilt from this data via `generateStaticParams` with `dynamicParams = false`, so adding a project means adding an entry there. Service icons are stored as string keys (`ServiceIcon`) and mapped to lucide components in `components/common/Services.tsx`, because component references can't cross the server→client boundary.
+**Content is data, not CMS.** All portfolio content lives in `src/types/projects.md.ts` (projects, awards, helpers `getProject`/`getNextProject`) and `src/types/service.md.ts` (the two services: Web Developer and UI/UX Designer). Import them as `@/types/projects.md` / `@/types/service.md`. Project detail pages (`src/app/projects/[slug]/page.tsx`) are prebuilt from this data via `generateStaticParams` with `dynamicParams = false`, so adding a project means adding an entry there. Service icons are stored as string keys (`ServiceIcon`) and mapped to lucide components in `components/common/Services.tsx`, because component references can't cross the server→client boundary.
 
 **Root layout owns the persistent chrome.** `src/app/layout.tsx` mounts `SplashCursor`, `NavigationBar`, `LetsTalk` (the "Let's Connect" CTA, shown on every page) and `Footer` once. `NavigationBar` also owns the single site-wide Lenis instance. `src/app/template.tsx` re-mounts on each navigation to provide the page transition.
 
