@@ -4,6 +4,7 @@ import { motion, useMotionTemplate, useMotionValue, useScroll, useSpring, useTra
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, type MouseEvent } from "react";
+import { Trophy } from "lucide-react";
 import type { Project as ProjectData } from "@/types/projects.md";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +19,16 @@ const HOVER_SCALE = 1.04;
  * it rises and untilts as its row enters from below, holds, then lifts away and tips back as the
  * row leaves at the top — all reversing when scrolling up. Each column trails the one to its left.
  */
+/** Award ribbon pinned to the top-left of a project image. Place inside a `relative` image box. */
+export function ProjectBadge({ label }: { label: string }) {
+  return (
+    <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-[linear-gradient(110deg,#d946ef,#ec4899,#be185d)] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-blush shadow-[0_0_24px_-6px_rgb(217_70_239/0.8)] md:left-4 md:top-4">
+      <Trophy className="size-3.5" aria-hidden />
+      {label}
+    </span>
+  );
+}
+
 export default function Project({ project, index = 0, className }: { project: ProjectData; index?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
@@ -73,13 +84,11 @@ export default function Project({ project, index = 0, className }: { project: Pr
               sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
               className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
             />
+            {project.badge && <ProjectBadge label={project.badge} />}
           </div>
 
           <div className="flex flex-1 flex-col px-2 pb-2 pt-5" style={{ transform: "translateZ(24px)" }}>
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-petal/90">
-              {project.client} · {project.year}
-            </p>
-            <h3 className="mt-2 text-2xl font-semibold leading-tight tracking-tight text-blush md:text-[1.65rem]">{project.title}</h3>
+            <h3 className="text-2xl font-semibold leading-tight tracking-tight text-blush md:text-[1.65rem]">{project.title}</h3>
             <p className="mt-2.5 line-clamp-2 text-[15px] leading-relaxed text-blush/75">{project.tagline}</p>
 
             {/* text link + long arrow whose shaft stretches on hover */}

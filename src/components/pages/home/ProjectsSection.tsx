@@ -5,11 +5,12 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "@/types/projects.md";
 import { Magnetic } from "@/components/layout/LetsTalk";
+import { ProjectBadge } from "@/components/common/Project";
 import { Reveal } from "@/components/ui/reveal";
 
 /**
  * Case-study deck: every card sticks a header's height lower than the one before it, so the
- * next card slides over the previous one and leaves only its header row (number, client, link) peeking out.
+ * next card slides over the previous one and leaves only its header row (number, title, link) peeking out.
  * `--peek` is that header height and drives both the header row and the sticky offsets.
  */
 export default function ProjectsSection() {
@@ -66,15 +67,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       className={`sticky overflow-hidden rounded-3xl border border-white/25 bg-zinc-950 ${index > 0 ? "mt-[22vh]" : ""}`}
     >
       {/* header row — exactly --peek tall, so it's what stays visible once the next card covers this one.
-          Same information style as the Projects page cards: client · year eyebrow, title, details link. */}
+          Same information style as the Projects page cards: title and details link. */}
       <header className="flex h-[var(--peek)] items-center justify-between gap-4 px-5 md:px-8">
         <div className="flex min-w-0 items-center gap-4 md:gap-6">
           <span className="font-display text-gradient text-5xl leading-none md:text-7xl">{String(index + 1).padStart(2, "0")}</span>
           <div className="min-w-0">
-            <p className="truncate text-[0.65rem] font-medium uppercase tracking-[0.2em] text-petal/90 md:text-xs">
-              {project.client} · {project.year}
-            </p>
-            <h3 className="mt-1 truncate text-xl font-semibold leading-tight tracking-tight text-blush md:text-[1.65rem]">{project.title}</h3>
+            <h3 className="truncate text-xl font-semibold leading-tight tracking-tight text-blush md:text-[1.65rem]">{project.title}</h3>
           </div>
         </div>
         <Link
@@ -97,7 +95,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         aria-label={`${project.title} — case study`}
         className="grid h-[clamp(20rem,58vh,32rem)] grid-cols-2 grid-rows-[3fr_2fr] gap-3 px-3 pb-3 md:grid-cols-[3fr_2fr] md:grid-rows-2 md:gap-4 md:px-4 md:pb-4"
       >
-        <GridImage src={project.cover} alt={project.title} sizes="(min-width: 768px) 60vw, 100vw" className="col-span-2 md:col-span-1 md:row-span-2" />
+        <GridImage src={project.cover} alt={project.title} sizes="(min-width: 768px) 60vw, 100vw" badge={project.badge} className="col-span-2 md:col-span-1 md:row-span-2" />
         <GridImage src={side1} alt={`${project.title} detail`} sizes="(min-width: 768px) 40vw, 50vw" />
         <GridImage src={side2} alt={`${project.title} detail`} sizes="(min-width: 768px) 40vw, 50vw" />
       </Link>
@@ -105,10 +103,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   );
 }
 
-function GridImage({ src, alt, sizes, className = "" }: { src: string; alt: string; sizes: string; className?: string }) {
+function GridImage({ src, alt, sizes, badge, className = "" }: { src: string; alt: string; sizes: string; badge?: string; className?: string }) {
   return (
     <div className={`group relative overflow-hidden rounded-2xl bg-zinc-900 ${className}`}>
       <Image src={src} alt={alt} fill sizes={sizes} className="object-cover transition-transform duration-700 group-hover:scale-105" />
+      {badge && <ProjectBadge label={badge} />}
     </div>
   );
 }

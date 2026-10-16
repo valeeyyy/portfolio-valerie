@@ -1,35 +1,36 @@
-export type ProjectCategory = "Web App" | "E-commerce" | "Brand Site" | "Mobile" | "AI Product";
-
-export interface ProjectMetric {
+export interface ProjectLink {
   label: string;
-  value: string;
+  href: string;
 }
 
-export interface ProjectChapter {
-  eyebrow: string;
-  title: string;
-  body: string;
-  image: string;
+export interface ProjectImage {
+  src: string;
+  width: number;
+  height: number;
 }
 
 export interface Project {
   slug: string;
   title: string;
   tagline: string;
+  /** Fallback "About this project" copy for projects without `about`. */
   summary: string;
-  category: ProjectCategory;
-  year: string;
-  client: string;
-  role: string;
-  duration: string;
-  stack: string[];
+  /** Award ribbon pinned to the card image, e.g. "1st Place". */
+  badge?: string;
+  /** Card / home preview image. */
   cover: string;
+  /** Extra shots: the home showcase uses the first two; without `images`, the detail page shows them under the cover. */
   gallery: string[];
-  metrics: ProjectMetric[];
-  chapters: ProjectChapter[];
-  liveUrl?: string;
+  /** Shown in the home page's stacked project showcase. */
   featured?: boolean;
-  /** "About this project" paragraphs on the detail page; `**text**` renders bold. Falls back to summary + chapters. */
+  /** External links shown as gradient buttons under the title on the detail page (e.g. prototype, source code). */
+  links?: ProjectLink[];
+  /**
+   * Detail-page images shown uncropped at their natural aspect ratio (in rows of two, then full width).
+   * When set, replaces the cover + bento detail shots there; cards still use `cover`.
+   */
+  images?: ProjectImage[];
+  /** "About this project" paragraphs on the detail page; `**text**` renders bold. Falls back to `summary`. */
   about?: string[];
 }
 
@@ -47,95 +48,47 @@ export interface Award {
   image: string;
 }
 
-const img = (seed: string, w = 1600, h = 1000) => `https://picsum.photos/seed/${seed}/${w}/${h}`;
-
 export const projects: Project[] = [
   {
     slug: "sobat-panen",
     title: "Sobat Panen",
-    tagline: "Real-time product analytics that feels like a cockpit, not a spreadsheet.",
+    tagline: "AI-driven agricultural marketplace for direct trade, fair pricing, and accessible UX.",
     summary:
       "A ground-up redesign of a B2B analytics suite serving 40k daily users. I led the front-end architecture, built a streaming chart engine on WebGL, and cut time-to-insight by more than half.",
-    category: "Web App",
-    year: "2026",
-    client: "Aurora Labs",
-    role: "Lead Front-end Engineer",
-    duration: "7 months",
-    stack: ["Next.js", "TypeScript", "WebGL", "tRPC", "Tailwind CSS"],
-    cover: img("aurora-dash"),
-    gallery: [img("aurora-1", 1200, 900), img("aurora-2", 1200, 900), img("aurora-3", 1200, 900)],
-    metrics: [
-      { label: "Faster time-to-insight", value: "58%" },
-      { label: "Lighthouse performance", value: "99" },
-      { label: "Daily active users", value: "40k" },
+    badge: "1st Place",
+    cover: "/images/projects/sobat-panen/farmer-screens.webp",
+    gallery: ["/images/projects/sobat-panen/buyer-screens.webp", "/images/projects/sobat-panen/logo.webp"],
+    images: [
+      { src: "/images/projects/sobat-panen/logo.webp", width: 1254, height: 1254 },
+      { src: "/images/projects/sobat-panen/farmer-screens.webp", width: 1920, height: 1080 },
+      { src: "/images/projects/sobat-panen/buyer-screens.webp", width: 1920, height: 1080 },
     ],
-    chapters: [
+    links: [
       {
-        eyebrow: "01 — The challenge",
-        title: "Dashboards nobody trusted",
-        body: "Charts lagged minutes behind reality and the UI froze above 10k data points. Teams were exporting CSVs to do their real analysis elsewhere.",
-        image: img("aurora-c1", 1200, 800),
-      },
-      {
-        eyebrow: "02 — The approach",
-        title: "A streaming render pipeline",
-        body: "I replaced SVG charts with a GPU-backed renderer fed by a WebSocket diff stream, and moved aggregation into a Web Worker so the main thread stays at 60fps.",
-        image: img("aurora-c2", 1200, 800),
-      },
-      {
-        eyebrow: "03 — The outcome",
-        title: "From reporting to piloting",
-        body: "Live views now handle 2M points without dropping a frame. Support tickets about 'stale data' went to zero within a month of launch.",
-        image: img("aurora-c3", 1200, 800),
+        label: "View Prototype",
+        href: "https://www.figma.com/proto/LU6hJu4jfNPpApEb53Hc4z/SOBAT-PANENNN?node-id=11-3&p=f&t=uuH9PGGAfCjh2UUF-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=11%3A3",
       },
     ],
-    liveUrl: "https://example.com",
     featured: true,
     about: [
-      "Sobat Panen is a mobile marketplace designed to reshape how Indonesia’s agricultural ecosystem connects, helping farmers break free from unfair pricing and middleman dependency by connecting them directly with individual buyers, middlemen, and B2B businesses. Beyond simplifying transactions, the platform addresses the deeper challenges behind agricultural trade: limited bargaining power, unreliable market information, and a lack of trust between buyers and sellers. At its core, Sobat Panen combines AI-powered agricultural insights, secure transactions, and community-driven support into one integrated platform. SobatAI transforms official SP2KP market price data and BMKG weather information into actionable recommendations, helping farmers make more informed decisions about when to sell their produce.",
-      "An escrow payment system protects both parties by holding funds until goods are confirmed received, while reputation tiers encourage long-term trust. An AI-moderated community forum supports knowledge sharing, and a dedicated quality assurance process helps B2B buyers source produce more confidently from local farmers. Together, these features create a more transparent and accessible agricultural marketplace, empowering farmers to make smarter decisions while helping buyers find reliable sources of fresh produce.",
+      "**Sobat Panen** is a **mobile marketplace** designed to reshape how Indonesia’s agricultural ecosystem connects, helping farmers break free from **unfair pricing and middleman dependency** by connecting them directly with individual buyers, middlemen, and B2B businesses. Beyond simplifying transactions, the platform addresses the deeper challenges behind agricultural trade: limited bargaining power, unreliable market information, and a lack of trust between buyers and sellers. At its core, Sobat Panen combines **AI-powered agricultural insights**, **secure transactions**, and **community-driven support** into one integrated platform. **SobatAI** transforms official **SP2KP market price data** and **BMKG weather information** into actionable recommendations, helping farmers make more informed decisions about when to sell their produce.",
+      "An **escrow payment system** protects both parties by holding funds until goods are confirmed received, while **reputation tiers** encourage long-term trust. An **AI-moderated community forum** supports knowledge sharing, and a dedicated **quality assurance process** helps B2B buyers source produce more confidently from local farmers. Together, these features create a more **transparent and accessible agricultural marketplace**, empowering farmers to make smarter decisions while helping buyers find reliable sources of fresh produce.",
     ],
   },
   {
     slug: "floriene",
     title: "Floriene",
-    tagline: "A headless luxury storefront with editorial storytelling at its core.",
+    tagline: "E-commerce platform designed for seamless customer ordering and efficient order processing.",
     summary:
       "An immersive commerce experience for a Parisian fragrance house. Scroll-driven product stories, a custom 3D bottle configurator, and a checkout that converts.",
-    category: "E-commerce",
-    year: "2026",
-    client: "Maison Noir Paris",
-    role: "Front-end Engineer & Motion Designer",
-    duration: "5 months",
-    stack: ["Next.js", "Shopify Hydrogen", "Three.js", "Motion", "Sanity"],
-    cover: img("maison-noir"),
-    gallery: [img("maison-1", 1200, 900), img("maison-2", 1200, 900), img("maison-3", 1200, 900)],
-    metrics: [
-      { label: "Conversion uplift", value: "+34%" },
-      { label: "Avg. session length", value: "4m 12s" },
-      { label: "Awwwards SOTD", value: "1×" },
+    cover: "/images/projects/floriene/homepage.webp",
+    gallery: ["/images/projects/floriene/order-form.webp", "/images/projects/floriene/admin-dashboard.webp"],
+    images: [
+      { src: "/images/projects/floriene/homepage.webp", width: 2000, height: 1083 },
+      { src: "/images/projects/floriene/order-form.webp", width: 2000, height: 1086 },
+      { src: "/images/projects/floriene/admin-dashboard.webp", width: 2000, height: 1083 },
     ],
-    chapters: [
-      {
-        eyebrow: "01 — The challenge",
-        title: "Luxury that loads slowly isn't luxury",
-        body: "The previous site leaned on autoplay video and weighed 18MB on first load. Mobile bounce rate sat at 71%.",
-        image: img("maison-c1", 1200, 800),
-      },
-      {
-        eyebrow: "02 — The approach",
-        title: "Story first, pixels second",
-        body: "Each fragrance became a scroll-told chapter with progressively loaded imagery. The 3D configurator streams compressed glTF only when it enters the viewport.",
-        image: img("maison-c2", 1200, 800),
-      },
-      {
-        eyebrow: "03 — The outcome",
-        title: "An award-winning storefront",
-        body: "First load dropped to 410KB, conversion rose by a third, and the site picked up Site of the Day on Awwwards.",
-        image: img("maison-c3", 1200, 800),
-      },
-    ],
-    liveUrl: "https://example.com",
+    links: [{ label: "View Source Code", href: "https://github.com/valeeyyy/FLORIENE" }],
     featured: true,
     about: [
       "**Floriene Website** is an e-commerce platform developed for our handmade pipe-cleaner flower business, bringing together a customer-friendly shopping experience and an integrated administration system. Key customer-facing features include a **product catalog** for browsing handmade flower arrangements, **online ordering** for convenient purchases, and a **loyalty program** that rewards eligible transactions and encourages repeat purchases.",
@@ -145,40 +98,16 @@ export const projects: Project[] = [
   {
     slug: "equilife",
     title: "EquiLife",
-    tagline: "A writing companion that thinks alongside you, not instead of you.",
-    summary:
-      "An AI-native document editor with streaming suggestions, inline citations, and a collaborative canvas. I designed the interaction model and built the editor core.",
-    category: "AI Product",
-    year: "2025",
-    client: "Lumen Inc.",
-    role: "Design Engineer",
-    duration: "9 months",
-    stack: ["React", "TypeScript", "ProseMirror", "Yjs", "Edge Functions"],
-    cover: img("lumen-ai"),
-    gallery: [img("lumen-1", 1200, 900), img("lumen-2", 1200, 900), img("lumen-3", 1200, 900)],
-    metrics: [
-      { label: "Weekly retention", value: "62%" },
-      { label: "Suggestion latency", value: "180ms" },
-      { label: "Seed raised after demo", value: "$6M" },
-    ],
-    chapters: [
+    tagline: "AI wellness app streamlining daily work-life balance and health management.",
+    summary: "An AI wellness app that helps users balance daily work, rest and health.",
+    badge: "2nd Place",
+    cover: "/images/projects/equilife/poster.webp",
+    gallery: ["/images/projects/equilife/app-home.webp", "/images/projects/equilife/main-features.webp"],
+    images: [{ src: "/images/projects/equilife/poster.webp", width: 2400, height: 2135 }],
+    links: [
       {
-        eyebrow: "01 — The challenge",
-        title: "AI that interrupts",
-        body: "Early prototypes dumped walls of generated text into the document. Writers felt replaced rather than helped.",
-        image: img("lumen-c1", 1200, 800),
-      },
-      {
-        eyebrow: "02 — The approach",
-        title: "Ghost text and gentle margins",
-        body: "Suggestions stream into the margin as ghost text and only merge on intent. Every generated sentence links back to its source.",
-        image: img("lumen-c2", 1200, 800),
-      },
-      {
-        eyebrow: "03 — The outcome",
-        title: "A tool writers keep open",
-        body: "Weekly retention climbed to 62% and the product demo helped close a $6M seed round.",
-        image: img("lumen-c3", 1200, 800),
+        label: "View Prototype",
+        href: "https://www.figma.com/proto/coecbPCtPS5QSQbgUMYYKR/EquiLife?node-id=564-1822&t=8X1GIP441Dzterbo-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=243%3A937",
       },
     ],
     featured: true,
@@ -188,129 +117,60 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "pulse-fitness",
-    title: "Pulse Fitness",
-    tagline: "A training app that adapts to how your body actually feels today.",
-    summary:
-      "A cross-platform fitness app with adaptive programming, haptic-rich workouts, and wearable sync. I owned the React Native UI layer and animation system.",
-    category: "Mobile",
-    year: "2025",
-    client: "Pulse Health",
-    role: "Senior Mobile Engineer",
-    duration: "6 months",
-    stack: ["React Native", "Expo", "Reanimated", "GraphQL", "HealthKit"],
-    cover: img("pulse-fit"),
-    gallery: [img("pulse-1", 1200, 900), img("pulse-2", 1200, 900), img("pulse-3", 1200, 900)],
-    metrics: [
-      { label: "App Store rating", value: "4.9" },
-      { label: "Workouts completed", value: "1.2M" },
-      { label: "Crash-free sessions", value: "99.8%" },
+    slug: "flip-and-learn",
+    title: "Flip & Learn",
+    tagline: "Java-based gamified app enhancing cognitive skills and learning retention for young students.",
+    summary: "A Java-based educational memory game that builds young learners' memory and cognitive skills.",
+    cover: "/images/projects/flip-and-learn/game-board.webp",
+    gallery: ["/images/projects/flip-and-learn/power-ups.webp", "/images/projects/flip-and-learn/sdg-quiz.webp"],
+    images: [
+      { src: "/images/projects/flip-and-learn/game-board.webp", width: 2000, height: 1249 },
+      { src: "/images/projects/flip-and-learn/power-ups.webp", width: 2000, height: 1247 },
+      { src: "/images/projects/flip-and-learn/sdg-quiz.webp", width: 2000, height: 1249 },
     ],
-    chapters: [
-      {
-        eyebrow: "01 — The challenge",
-        title: "One plan never fits all",
-        body: "Static programs led to burnout and churn after week three. Users wanted a coach, not a calendar.",
-        image: img("pulse-c1", 1200, 800),
-      },
-      {
-        eyebrow: "02 — The approach",
-        title: "Readiness-driven sessions",
-        body: "Morning check-ins and wearable data feed an adaptive plan. Workouts reshape themselves with fluid, interruptible animations.",
-        image: img("pulse-c2", 1200, 800),
-      },
-      {
-        eyebrow: "03 — The outcome",
-        title: "Habits that stick",
-        body: "Week-eight retention doubled and the app was featured by Apple in 'Apps We Love'.",
-        image: img("pulse-c3", 1200, 800),
-      },
+    links: [{ label: "View Source Code", href: "https://github.com/valeeyyy/FlipNLearn" }],
+    about: [
+      "**Flip & Learn** is a **Java-based educational memory game** that helps young learners sharpen their **memory retention** and **cognitive skills**. Players flip tiles to find matching pairs against the clock, across **Easy, Medium and Hard difficulty levels**, and can **save and load** their progress at any time.",
+      "Matching pairs earns **coins** that can be spent on **power-ups**: Hint, Shuffle, RevealAll, FreezeTime and AutoMatch. Along the way, **SDG 4 quiz questions** on quality education turn each round into a learning moment, combining play with meaningful knowledge.",
     ],
   },
   {
-    slug: "orbit-studio",
-    title: "Orbit Studio",
-    tagline: "A brand site for a space-tech studio that literally orbits your cursor.",
-    summary:
-      "An experimental marketing site with a real-time WebGL solar system, scroll-choreographed typography, and a custom CMS for mission logs.",
-    category: "Brand Site",
-    year: "2024",
-    client: "Orbit Aerospace",
-    role: "Creative Developer",
-    duration: "3 months",
-    stack: ["Next.js", "React Three Fiber", "GLSL", "Motion", "Contentful"],
-    cover: img("orbit-space"),
-    gallery: [img("orbit-1", 1200, 900), img("orbit-2", 1200, 900), img("orbit-3", 1200, 900)],
-    metrics: [
-      { label: "Inbound leads", value: "3.1×" },
-      { label: "FWA of the Day", value: "1×" },
-      { label: "Avg. FPS on mobile", value: "58" },
+    slug: "rector-cup-2026",
+    title: "Rector Cup 2026",
+    tagline: "Centralized platform delivering live scores and schedules for the university's sports competition.",
+    summary: "A centralized competition platform for live scores, schedules and event updates at Universitas Ciputra's Rector Cup.",
+    cover: "/images/projects/rector-cup/homepage.webp",
+    gallery: ["/images/projects/rector-cup/competitions.webp", "/images/projects/rector-cup/closing-announcement.webp"],
+    images: [
+      { src: "/images/projects/rector-cup/homepage.webp", width: 2000, height: 1083 },
+      { src: "/images/projects/rector-cup/competitions.webp", width: 2000, height: 1086 },
+      { src: "/images/projects/rector-cup/closing-announcement.webp", width: 2000, height: 1085 },
     ],
-    chapters: [
-      {
-        eyebrow: "01 — The challenge",
-        title: "Make engineering feel cinematic",
-        body: "Orbit's work is technically brilliant but hard to picture. Their old site was a PDF in disguise.",
-        image: img("orbit-c1", 1200, 800),
-      },
-      {
-        eyebrow: "02 — The approach",
-        title: "A playable universe",
-        body: "Visitors steer a lightweight WebGL system with their cursor. Each planet opens a mission log authored in the CMS.",
-        image: img("orbit-c2", 1200, 800),
-      },
-      {
-        eyebrow: "03 — The outcome",
-        title: "Leads from orbit",
-        body: "Inbound partnership requests tripled in the first quarter after launch.",
-        image: img("orbit-c3", 1200, 800),
-      },
+    links: [{ label: "View Source Code", href: "https://github.com/UCYenyen/rectorcupuc-2026" }],
+    about: [
+      "**Rector Cup UC 2026** is a **centralized competition platform** designed to streamline **real-time match tracking, schedules, and event updates** for Universitas Ciputra’s annual flagship tournament. Participants and spectators can easily browse **tournament brackets**, filter schedules by competition branch, and check **live scores** through an intuitive, mobile-responsive interface.",
+      "Built with **Next.js, TypeScript, Tailwind CSS, Prisma, and PostgreSQL**, the system features **dynamic match updates**, structured team standings, **seamless participant registration**, and an **admin dashboard** for document verification and match management. By digitizing tournament schedules and registration data into **one accessible hub**, the platform enhances spectator engagement and ensures **smooth operational coordination** throughout the event.",
     ],
-    liveUrl: "https://example.com",
   },
   {
-    slug: "verde-bank",
-    title: "Verde Bank",
-    tagline: "Banking for climate-conscious savers, with every transaction's footprint.",
-    summary:
-      "A design system and web banking platform for a green neobank. Accessible to WCAG 2.2 AA, themeable, and shipped across three product teams.",
-    category: "Web App",
-    year: "2024",
-    client: "Verde Financial",
-    role: "Design Systems Engineer",
-    duration: "8 months",
-    stack: ["React", "TypeScript", "Storybook", "Radix UI", "Vanilla Extract"],
-    cover: img("verde-bank"),
-    gallery: [img("verde-1", 1200, 900), img("verde-2", 1200, 900), img("verde-3", 1200, 900)],
-    metrics: [
-      { label: "Components shipped", value: "86" },
-      { label: "Accessibility score", value: "100" },
-      { label: "Faster feature delivery", value: "2.4×" },
+    slug: "valey",
+    title: "Valey",
+    tagline: "Personal portfolio platform connecting projects, creative work, and identity in one cohesive space.",
+    summary: "A handcrafted personal website and portfolio hub for an Informatics student at the intersection of code and creativity.",
+    cover: "/images/projects/valey/homepage.webp",
+    gallery: ["/images/projects/valey/projects.webp", "/images/projects/valey/hobbies.webp"],
+    images: [
+      { src: "/images/projects/valey/homepage.webp", width: 2000, height: 1082 },
+      { src: "/images/projects/valey/projects.webp", width: 2000, height: 1086 },
+      { src: "/images/projects/valey/hobbies.webp", width: 2000, height: 1083 },
     ],
-    chapters: [
-      {
-        eyebrow: "01 — The challenge",
-        title: "Three teams, three UIs",
-        body: "Each squad had forked its own button. Inconsistency was eroding trust in a product that handles people's money.",
-        image: img("verde-c1", 1200, 800),
-      },
-      {
-        eyebrow: "02 — The approach",
-        title: "Tokens all the way down",
-        body: "I built a token pipeline from Figma to code, a headless component layer on Radix, and documentation that teams actually read.",
-        image: img("verde-c2", 1200, 800),
-      },
-      {
-        eyebrow: "03 — The outcome",
-        title: "One voice, shipped faster",
-        body: "Feature delivery sped up 2.4× and every core flow now passes automated accessibility audits.",
-        image: img("verde-c3", 1200, 800),
-      },
+    links: [{ label: "View Live Site", href: "https://valey-personal-website.vercel.app/" }],
+    about: [
+      "**Valey** is a handcrafted personal website and living portfolio hub built using **HTML, Tailwind CSS, and vanilla JavaScript** to showcase the identity of an Informatics student at the intersection of code and creativity. Designed as a cohesive multi-page digital space, the website features a **Home page** for first impressions, a **Projects index** linking to detailed individual case studies, a **Hobbies page**, and a visual **Gallery** for creative self-expression. Built upon a **unified design system** with standardized typography, spacing, and color palettes, Valey serves as an active **personal brand hub** linked across professional and social profiles.",
     ],
   },
 ];
 
-export const projectCategories: ProjectCategory[] = Array.from(new Set(projects.map((p) => p.category)));
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 

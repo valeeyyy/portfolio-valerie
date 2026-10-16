@@ -8,9 +8,10 @@ import LiquidEther from "@/components/common/LiquidEther";
 import LogoLoop, { type LogoItem } from "@/components/common/LogoLoop";
 import { ConnectButton, Magnetic } from "@/components/layout/LetsTalk";
 import BlurText from "@/components/ui/BlurText";
+import Sparkles, { type SparkleSpot } from "@/components/ui/sparkles";
 import Typewriter from "@/components/ui/Typewriter";
 
-/** Hero portrait (transparent PNG in /public), zoomed and framed on the face inside the 4:5 arch. */
+/** Hero portrait: a transparent cut-out PNG in /public, shown frameless with the top cropped to the hair line. */
 const HERO_PHOTO = "/images/marsha-potrait.png";
 
 // "Hello, I'm" rises letter by letter (React Bits BlurText, replays on re-entry)
@@ -59,6 +60,14 @@ const nameLines = [
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+// Sparkles around the portrait, popping in after it has risen
+const portraitSparkles: SparkleSpot[] = [
+  { className: "-left-3 top-[16%]", size: "size-7", delay: 0.9 },
+  { className: "right-[2%] top-[4%]", size: "size-5", delay: 1.05 },
+  { className: "-right-4 top-[44%]", size: "size-6", delay: 1.2 },
+  { className: "left-[2%] top-[58%] opacity-80", size: "size-4", delay: 1.3 },
+];
+
 export default function HeroSection() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -68,8 +77,7 @@ export default function HeroSection() {
   const line1X = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
   const lineX = [line0X, line1X];
   const photoY = useTransform(scrollYProgress, [0, 1], ["0%", "-14%"]);
-  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
-  const archRotate = useTransform(scrollYProgress, [0, 1], [-4, 8]);
+  const ringRotate = useTransform(scrollYProgress, [0, 1], [0, 120]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
   const contentScale = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
@@ -171,28 +179,44 @@ export default function HeroSection() {
 
         </div>
 
-        {/* ---- Photo area ---- */}
-        <motion.figure style={{ y: photoY }} className="relative mx-auto -mt-6 w-full max-w-[22rem] lg:-mt-16 lg:max-w-[25rem]">
-          <div aria-hidden className="pointer-events-none absolute inset-6 -z-10 rounded-t-full bg-pink-500 opacity-40 blur-3xl" />
-          {/* offset outline arch */}
+        {/* ---- Photo area: frameless cut-out portrait over a glow, a spinning gradient halo and sparkles ---- */}
+        <motion.figure style={{ y: photoY }} className="relative mx-auto -mt-6 w-full max-w-[18rem] sm:max-w-[21rem] lg:-mt-10 lg:max-w-[25rem]">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-[40%] size-[120%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(236_72_153/0.5),rgb(192_38_211/0.22)_55%,transparent)] blur-2xl"
+          />
+          {/* halo behind the head: a soft disc inside a slowly spinning gradient ring */}
           <motion.div
             aria-hidden
-            style={{ rotate: archRotate }}
-            className="absolute inset-0 translate-x-4 translate-y-4 rounded-t-full rounded-b-[2rem] border border-pink-400/50"
-          />
-          <motion.div
-            initial={{ clipPath: "inset(100% 0% 0% 0% round 999px 999px 32px 32px)" }}
-            animate={{ clipPath: "inset(0% 0% 0% 0% round 999px 999px 32px 32px)" }}
-            transition={{ duration: 1.4, delay: 0.4, ease }}
-            className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[2rem] border border-pink-400/20 bg-zinc-900"
+            initial={{ opacity: 0, scale: 0.7 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.4, delay: 0.3, ease }}
+            className="absolute left-1/2 top-[7%] aspect-square w-[94%] -translate-x-1/2"
           >
-            {/* soft pink glow behind the cut-out portrait */}
-            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,rgb(236_72_153/0.35),transparent_65%)]" />
-            <motion.div style={{ y: imageY }} className="absolute -inset-y-[8%] inset-x-0">
-              <Image src={HERO_PHOTO} alt="Portrait of Marsha Valerie" fill priority sizes="(min-width: 1024px) 30vw, 80vw" className="scale-[1.15] object-cover object-[50%_35%]" />
+            <div className="absolute inset-[5%] rounded-full bg-gradient-to-b from-pink-400/25 via-fuchsia-500/10 to-transparent" />
+            <motion.div style={{ rotate: ringRotate }} className="absolute inset-0">
+              <div className="size-full animate-[spin_18s_linear_infinite] rounded-full bg-[conic-gradient(from_0deg,#f0abfc,#d946ef,#ec4899,transparent_65%,#f0abfc)] [mask:radial-gradient(farthest-side,transparent_calc(100%-2px),#000_calc(100%-1.5px))]" />
             </motion.div>
-            <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-transparent to-transparent" />
           </motion.div>
+
+          {/* the blazer runs into the photo's side and bottom edges: soften just those edges so it reads as a cut-out, not a box */}
+          <motion.div
+            initial={{ opacity: 0, y: 60 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.3, delay: 0.45, ease }}
+            className="relative aspect-[75/112] [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,#000_14%,#000_86%,transparent),linear-gradient(to_bottom,#000_72%,transparent)]"
+          >
+            <Image
+              src={HERO_PHOTO}
+              alt="Portrait of Marsha Valerie"
+              fill
+              priority
+              sizes="(min-width: 1024px) 25rem, (min-width: 640px) 21rem, 18rem"
+              className="object-cover object-bottom"
+            />
+          </motion.div>
+
+          <Sparkles spots={portraitSparkles} />
         </motion.figure>
       </motion.div>
 
