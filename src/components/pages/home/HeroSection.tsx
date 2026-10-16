@@ -60,10 +60,10 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 // Sparkles around the portrait, popping in after it has risen
 const portraitSparkles: SparkleSpot[] = [
-  { className: "-left-3 top-[16%]", size: "size-7", delay: 0.9 },
-  { className: "right-[2%] top-[4%]", size: "size-5", delay: 1.05 },
-  { className: "-right-4 top-[44%]", size: "size-6", delay: 1.2 },
-  { className: "left-[2%] top-[58%] opacity-80", size: "size-4", delay: 1.3 },
+  { className: "-left-3 top-[23%]", size: "size-7", delay: 0.9 },
+  { className: "right-[2%] top-[6%]", size: "size-5", delay: 1.05 },
+  { className: "-right-4 top-[63%]", size: "size-6", delay: 1.2 },
+  { className: "left-[2%] top-[83%] opacity-80", size: "size-4", delay: 1.3 },
 ];
 
 export default function HeroSection() {
@@ -84,7 +84,9 @@ export default function HeroSection() {
   return (
     <section ref={ref} className="relative flex flex-col overflow-hidden">
       {/* React Bits LiquidEther background */}
-      <motion.div style={{ y: bgY, opacity: bgOpacity }} className="absolute inset-0">
+      {/* will-change: the scroll-driven layers below get their own GPU layer, so scrolling moves them
+          instead of repainting the WebGL canvas, the blurred glows and the masked portrait every frame */}
+      <motion.div style={{ y: bgY, opacity: bgOpacity }} className="absolute inset-0 will-change-transform">
         <LiquidEther
           colors={ETHER_COLORS}
           mouseForce={22}
@@ -101,7 +103,7 @@ export default function HeroSection() {
 
       <motion.div
         style={{ opacity: contentOpacity, scale: contentScale }}
-        className="relative z-10 mx-auto grid min-h-[100svh] w-full max-w-6xl content-center items-center gap-14 px-6 pb-20 pt-36 lg:grid-cols-[1.25fr_0.75fr] lg:gap-10"
+        className="relative z-10 mx-auto grid min-h-[100svh] w-full max-w-7xl will-change-transform content-center items-center gap-14 px-6 pb-20 pt-36 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10"
       >
         <div className="flex flex-col">
           {/* small supporting intro */}
@@ -178,10 +180,12 @@ export default function HeroSection() {
         </div>
 
         {/* ---- Photo area: frameless cut-out portrait over a glow, a spinning gradient halo and sparkles ---- */}
-        <motion.figure style={{ y: photoY }} className="relative mx-auto -mt-6 w-full max-w-[18rem] sm:max-w-[21rem] lg:-mt-10 lg:max-w-[25rem]">
+        {/* The grid centres the photo on the whole copy column; on desktop it is lifted ~94px (measured at
+            1024–1920px wide) so it centres on the "Marsha Valerie" name instead. */}
+        <motion.figure style={{ y: photoY }} className="relative mx-auto w-full max-w-[18rem] will-change-transform sm:max-w-[22rem] lg:max-w-[26rem] lg:-translate-y-[5.875rem]">
           <div
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-[40%] size-[120%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(236_72_153/0.5),rgb(192_38_211/0.22)_55%,transparent)] blur-2xl"
+            className="pointer-events-none absolute left-1/2 top-[55%] size-[120%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(236_72_153/0.5),rgb(192_38_211/0.22)_55%,transparent)] blur-2xl"
           />
           {/* halo behind the head: a soft disc inside a slowly spinning gradient ring */}
           <motion.div
@@ -189,28 +193,31 @@ export default function HeroSection() {
             initial={{ opacity: 0, scale: 0.7 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.4, delay: 0.3, ease }}
-            className="absolute left-1/2 top-[7%] aspect-square w-[94%] -translate-x-1/2"
+            className="absolute left-1/2 top-[10%] aspect-square w-[94%] -translate-x-1/2"
           >
             <div className="absolute inset-[5%] rounded-full bg-gradient-to-b from-pink-400/25 via-fuchsia-500/10 to-transparent" />
-            <motion.div style={{ rotate: ringRotate }} className="absolute inset-0">
-              <div className="size-full animate-[spin_18s_linear_infinite] rounded-full bg-[conic-gradient(from_0deg,#f0abfc,#d946ef,#ec4899,transparent_65%,#f0abfc)] [mask:radial-gradient(farthest-side,transparent_calc(100%-2px),#000_calc(100%-1.5px))]" />
+            <motion.div style={{ rotate: ringRotate }} className="absolute inset-0 will-change-transform">
+              <div className="size-full animate-spin-slow rounded-full will-change-transform bg-[conic-gradient(from_0deg,#f0abfc,#d946ef,#ec4899,transparent_65%,#f0abfc)] [mask:radial-gradient(farthest-side,transparent_calc(100%-2px),#000_calc(100%-1.5px))]" />
             </motion.div>
           </motion.div>
 
-          {/* the blazer runs into the photo's side and bottom edges: soften just those edges so it reads as a cut-out, not a box */}
+          {/* "pop-out" crop: the box ends on the ring's bottom edge, so the portrait sits level with the copy.
+              Below the ring's centre (55% down) the photo is clipped to its circle (radius 47% of the width = 45% of
+              the height); above it the head and hair stay free, so the blazer ends on the ring instead of the photo's edges.
+              The 750×1332 photo is cropped from y≈212 (just above the hair): object-position 38.6% = 212 / (1332 − 783). */}
           <motion.div
             initial={{ opacity: 0, y: 60 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.3, delay: 0.45, ease }}
-            className="relative aspect-[75/112] [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,#000_14%,#000_86%,transparent),linear-gradient(to_bottom,#000_72%,transparent)]"
+            className="relative aspect-[750/783] [mask-image:radial-gradient(ellipse_47%_45%_at_50%_55%,#000_99%,transparent_100%),linear-gradient(to_bottom,#000_55%,transparent_55%)]"
           >
             <Image
               src={HERO_PHOTO}
               alt="Portrait of Marsha Valerie"
               fill
               priority
-              sizes="(min-width: 1024px) 25rem, (min-width: 640px) 21rem, 18rem"
-              className="object-cover object-bottom"
+              sizes="(min-width: 1024px) 26rem, (min-width: 640px) 22rem, 18rem"
+              className="object-cover object-[50%_38.6%]"
             />
           </motion.div>
 

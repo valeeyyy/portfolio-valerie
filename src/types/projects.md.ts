@@ -13,27 +13,20 @@ export interface Project {
   slug: string;
   title: string;
   tagline: string;
-  /** Fallback "About this project" copy for projects without `about`. */
-  summary: string;
   /** Award ribbon pinned to the card image, e.g. "1st Place". */
   badge?: string;
   /** Card / home preview image. */
   cover: string;
   /** CSS object-position for the cropped cover in cards, e.g. "top" (default: centre). */
   coverPosition?: string;
-  /** Extra shots: the home showcase uses the first two; without `images`, the detail page shows them under the cover. */
-  gallery: string[];
   /** Shown in the home page's stacked project showcase. */
   featured?: boolean;
   /** External links shown as gradient buttons under the title on the detail page (e.g. prototype, source code). */
   links?: ProjectLink[];
-  /**
-   * Detail-page images shown uncropped at their natural aspect ratio (in rows of two, then full width).
-   * When set, replaces the cover + bento detail shots there; cards still use `cover`.
-   */
-  images?: ProjectImage[];
-  /** "About this project" paragraphs on the detail page; `**text**` renders bold. Falls back to `summary`. */
-  about?: string[];
+  /** Detail-page images, shown uncropped at their natural aspect ratio (in rows of two, then full width). */
+  images: ProjectImage[];
+  /** "About this project" paragraphs on the detail page; `**text**` renders bold. */
+  about: string[];
 }
 
 export interface Award {
@@ -41,9 +34,8 @@ export interface Award {
   issuer: string;
   year: string;
   detail: string;
-  kind: "Award" | "Certification" | "Speaking";
-  /** Badge text; defaults to `kind` */
-  label?: string;
+  /** Badge text, e.g. "1st Place" */
+  label: string;
   /** Shown after the issuer, e.g. "Nov 2025" */
   date?: string;
   /** Shown on the back of the flip card */
@@ -55,11 +47,8 @@ export const projects: Project[] = [
     slug: "sobat-panen",
     title: "Sobat Panen",
     tagline: "AI-driven agricultural marketplace for direct trade, fair pricing, and accessible UX.",
-    summary:
-      "A ground-up redesign of a B2B analytics suite serving 40k daily users. I led the front-end architecture, built a streaming chart engine on WebGL, and cut time-to-insight by more than half.",
     badge: "1st Place",
     cover: "/images/projects/sobat-panen/farmer-screens.webp",
-    gallery: ["/images/projects/sobat-panen/buyer-screens.webp", "/images/projects/sobat-panen/logo.webp"],
     images: [
       { src: "/images/projects/sobat-panen/logo.webp", width: 1254, height: 1254 },
       { src: "/images/projects/sobat-panen/farmer-screens.webp", width: 1920, height: 1080 },
@@ -81,10 +70,7 @@ export const projects: Project[] = [
     slug: "floriene",
     title: "Floriene",
     tagline: "E-commerce platform designed for seamless customer ordering and efficient order processing.",
-    summary:
-      "An immersive commerce experience for a Parisian fragrance house. Scroll-driven product stories, a custom 3D bottle configurator, and a checkout that converts.",
     cover: "/images/projects/floriene/homepage.webp",
-    gallery: ["/images/projects/floriene/order-form.webp", "/images/projects/floriene/admin-dashboard.webp"],
     images: [
       { src: "/images/projects/floriene/homepage.webp", width: 2000, height: 1083 },
       { src: "/images/projects/floriene/order-form.webp", width: 2000, height: 1086 },
@@ -101,11 +87,9 @@ export const projects: Project[] = [
     slug: "equilife",
     title: "EquiLife",
     tagline: "AI wellness app streamlining daily work-life balance and health management.",
-    summary: "An AI wellness app that helps users balance daily work, rest and health.",
     badge: "2nd Place",
     cover: "/images/projects/equilife/poster.webp",
     coverPosition: "top",
-    gallery: ["/images/projects/equilife/app-home.webp", "/images/projects/equilife/main-features.webp"],
     images: [{ src: "/images/projects/equilife/poster.webp", width: 2400, height: 2135 }],
     links: [
       {
@@ -123,9 +107,7 @@ export const projects: Project[] = [
     slug: "flip-and-learn",
     title: "Flip & Learn",
     tagline: "Java-based gamified app enhancing cognitive skills and learning retention for young students.",
-    summary: "A Java-based educational memory game that builds young learners' memory and cognitive skills.",
     cover: "/images/projects/flip-and-learn/game-board.webp",
-    gallery: ["/images/projects/flip-and-learn/power-ups.webp", "/images/projects/flip-and-learn/sdg-quiz.webp"],
     images: [
       { src: "/images/projects/flip-and-learn/game-board.webp", width: 2000, height: 1249 },
       { src: "/images/projects/flip-and-learn/power-ups.webp", width: 2000, height: 1247 },
@@ -141,9 +123,7 @@ export const projects: Project[] = [
     slug: "rector-cup-2026",
     title: "Rector Cup 2026",
     tagline: "Centralized platform delivering live scores and schedules for the university's sports competition.",
-    summary: "A centralized competition platform for live scores, schedules and event updates at Universitas Ciputra's Rector Cup.",
     cover: "/images/projects/rector-cup/homepage.webp",
-    gallery: ["/images/projects/rector-cup/competitions.webp", "/images/projects/rector-cup/closing-announcement.webp"],
     images: [
       { src: "/images/projects/rector-cup/homepage.webp", width: 2000, height: 1083 },
       { src: "/images/projects/rector-cup/competitions.webp", width: 2000, height: 1086 },
@@ -159,9 +139,7 @@ export const projects: Project[] = [
     slug: "valey",
     title: "Valey",
     tagline: "Personal portfolio platform connecting projects, creative work, and identity in one cohesive space.",
-    summary: "A handcrafted personal website and portfolio hub for an Informatics student at the intersection of code and creativity.",
     cover: "/images/projects/valey/homepage.webp",
-    gallery: ["/images/projects/valey/projects.webp", "/images/projects/valey/hobbies.webp"],
     images: [
       { src: "/images/projects/valey/homepage.webp", width: 2000, height: 1082 },
       { src: "/images/projects/valey/projects.webp", width: 2000, height: 1086 },
@@ -193,7 +171,6 @@ export const awards: Award[] = [
     issuer: "Fakultas Ilmu Komputer Universitas Brawijaya",
     year: "2026",
     detail: "Recognized for AI-driven agricultural innovation, intuitive UX design, and real-world impact.",
-    kind: "Award",
     label: "1st Place",
     image: "/images/award-2.webp",
   },
@@ -204,7 +181,6 @@ export const awards: Award[] = [
     date: "Nov 2025",
     detail:
       "Recognized for outstanding UX design, user-centered innovation, and meaningful impact.",
-    kind: "Award",
     label: "2nd Place",
     image: "/images/award-1.webp",
   },

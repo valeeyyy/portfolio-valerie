@@ -3,7 +3,7 @@
 import { animate, motion, useInView, useMotionValue, useScroll, useTransform, type MotionValue } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { Award as AwardIcon, BadgeCheck, Mic, Trophy } from "lucide-react";
+import { Award as AwardIcon, Trophy } from "lucide-react";
 import { awards, type Award } from "@/types/projects.md";
 import FoldText from "@/components/ui/FoldText";
 import Sparkles, { type SparkleSpot } from "@/components/ui/sparkles";
@@ -112,14 +112,11 @@ export function AboutSection() {
 /*  Awards — horizontal scroll-jacked track                            */
 /* ------------------------------------------------------------------ */
 
-const awardIcon = { Award: Trophy, Certification: BadgeCheck, Speaking: Mic } as const;
-
 /**
  * Click-to-flip card (after React Bits' Flip Card): the details on the front, the award image on the
  * back. The outer article keeps the scroll bob; only the inner face pair rotates.
  */
 function AwardCard({ award, index, progress }: { award: Award; index: number; progress: MotionValue<number> }) {
-  const Icon = awardIcon[award.kind];
   const [flipped, setFlipped] = useState(false);
   const toggle = () => setFlipped((f) => !f);
   // each card bobs on its own phase as the track slides
@@ -155,9 +152,9 @@ function AwardCard({ award, index, progress }: { award: Award; index: number; pr
 
           <div className="relative flex items-center justify-between">
             <span className="grid size-12 place-items-center rounded-2xl border border-white/10 bg-white/5 text-petal">
-              <Icon className="size-5" />
+              <Trophy className="size-5" />
             </span>
-            <span className="rounded-full border border-white/10 px-3 py-1 text-xs uppercase tracking-[0.15em] text-mauve">{award.label ?? award.kind}</span>
+            <span className="rounded-full border border-white/10 px-3 py-1 text-xs uppercase tracking-[0.15em] text-mauve">{award.label}</span>
           </div>
           <div className="relative">
             <p className="font-display text-6xl text-blush/10 transition-colors duration-500 group-hover:text-petal/30">{award.year}</p>

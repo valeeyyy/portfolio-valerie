@@ -31,18 +31,10 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
   const previous = getPreviousProject(slug);
   const next = getNextProject(slug);
 
-  // "About This Project" copy; projects without their own fall back to their one-line summary
-  const about = project.about ?? [project.summary];
-
-  // Detail shots after the hero image (projects without `images`): a compact bento, wide + narrow
-  // then flipped, sharing one gap with the hero image. Single column on phones.
-  const bentoSpans = ["md:col-span-7", "md:col-span-5", "md:col-span-5", "md:col-span-7"];
-  const details = project.gallery.map((src, i) => ({ src, className: bentoSpans[i % bentoSpans.length] }));
-
-  // Projects with sized `images` show them uncropped instead: rows of two sharing one height
-  // (each grows by its aspect ratio), a leftover image spans the full width. Stacked on phones.
+  // Images are shown uncropped: rows of two sharing one height (each grows by its aspect ratio),
+  // a leftover image spans the full width. Stacked on phones.
   const imageRows = [];
-  for (let i = 0; i < (project.images?.length ?? 0); i += 2) imageRows.push(project.images!.slice(i, i + 2));
+  for (let i = 0; i < project.images.length; i += 2) imageRows.push(project.images.slice(i, i + 2));
 
   return (
     <article className="relative overflow-hidden px-6 pb-24 pt-36 md:pb-32 md:pt-40">
@@ -81,59 +73,29 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
           </Reveal>
         )}
 
-        {project.images ? (
-          <div className="mt-12 flex flex-col gap-4 md:mt-16 md:gap-6">
-            {imageRows.map((row, r) => (
-              <div key={r} className="flex flex-col gap-4 md:flex-row md:gap-6">
-                {row.map((image, i) => (
-                  // the ratio lives on a plain div: Motion mangles a "w / h" aspectRatio string on its own elements
-                  <div
-                    key={image.src}
-                    style={{ aspectRatio: `${image.width} / ${image.height}`, "--ar": image.width / image.height } as CSSProperties}
-                    className="relative w-full md:[flex:var(--ar)_1_0%]"
-                  >
-                    <RevealImage
-                      src={image.src}
-                      alt={`${project.title} — image ${r * 2 + i + 1}`}
-                      priority={r === 0}
-                      delay={r === 0 ? 0.3 + i * 0.12 : i * 0.12}
-                      sizes={row.length > 1 ? "(min-width: 768px) 60vw, 100vw" : "(min-width: 1152px) 72rem, 100vw"}
-                      className="absolute inset-0"
-                    />
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        ) : (
-          <>
-            {/* Project image */}
-            <div className="mt-12 md:mt-16">
-              <RevealImage
-                src={project.cover}
-                alt={project.title}
-                priority
-                delay={0.3}
-                sizes="(min-width: 1152px) 72rem, 100vw"
-                className="aspect-[16/10] md:aspect-[16/9]"
-              />
-            </div>
-
-            {/* Detail shots */}
-            <div className="mt-4 grid gap-4 md:mt-6 md:grid-cols-12 md:gap-6">
-              {details.map((d, i) => (
-                <RevealImage
-                  key={d.src}
-                  src={d.src}
-                  alt={`${project.title} — detail ${i + 1}`}
-                  delay={(i % 2) * 0.12}
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className={`aspect-[4/3] md:aspect-auto md:h-[clamp(16rem,30vw,24rem)] ${d.className}`}
-                />
+        <div className="mt-12 flex flex-col gap-4 md:mt-16 md:gap-6">
+          {imageRows.map((row, r) => (
+            <div key={r} className="flex flex-col gap-4 md:flex-row md:gap-6">
+              {row.map((image, i) => (
+                // the ratio lives on a plain div: Motion mangles a "w / h" aspectRatio string on its own elements
+                <div
+                  key={image.src}
+                  style={{ aspectRatio: `${image.width} / ${image.height}`, "--ar": image.width / image.height } as CSSProperties}
+                  className="relative w-full md:[flex:var(--ar)_1_0%]"
+                >
+                  <RevealImage
+                    src={image.src}
+                    alt={`${project.title} — image ${r * 2 + i + 1}`}
+                    priority={r === 0}
+                    delay={r === 0 ? 0.3 + i * 0.12 : i * 0.12}
+                    sizes={row.length > 1 ? "(min-width: 768px) 60vw, 100vw" : "(min-width: 1152px) 72rem, 100vw"}
+                    className="absolute inset-0"
+                  />
+                </div>
               ))}
             </div>
-          </>
-        )}
+          ))}
+        </div>
 
         {/* About this project */}
         <section className="mt-20 grid gap-8 border-t border-white/10 pt-14 md:mt-28 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:pt-20">
@@ -143,7 +105,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
             </h2>
           </Reveal>
           <Reveal delay={0.1} className="space-y-6 text-justify text-lg leading-relaxed text-blush/80 md:text-xl">
-            {about.map((paragraph, i) => (
+            {project.about.map((paragraph, i) => (
               <p key={i}>
                 {/* odd segments of a `**` split are the bold phrases */}
                 {paragraph.split("**").map((part, j) =>

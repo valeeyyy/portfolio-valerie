@@ -62,7 +62,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           Same information style as the Projects page cards: title and details link. */}
       <header className="flex h-[var(--peek)] items-center justify-between gap-4 px-5 md:px-8">
         <div className="flex min-w-0 items-center gap-4 md:gap-6">
-          <span className="font-display text-gradient text-5xl leading-none md:text-7xl">{String(index + 1).padStart(2, "0")}</span>
+          <span className="font-display text-gradient text-3xl leading-none md:text-[3.25rem]">{String(index + 1).padStart(2, "0")}</span>
           <div className="min-w-0">
             <h3 className="truncate text-3xl leading-none tracking-[0.005em] text-blush md:text-[3.25rem]">{project.title}</h3>
           </div>

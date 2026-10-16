@@ -12,7 +12,6 @@
   --muted: #a1a1aa;
   --pink: #d946ef;
   --pink-soft: #f0abfc;
-  --glow: 0 0 60px -10px rgb(217 70 239 / 0.55);
   /* Text palette — soft pink on dark */
   --text-blush: #fbe7ef; /* headings & primary copy */
   --text-petal: #f9a8d4; /* highlights, eyebrows, accents */
@@ -145,16 +144,6 @@ body {
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   border: 1px solid var(--border);
-}
-
-@utility glow {
-  box-shadow: var(--glow);
-}
-
-/* Faint dotted grid used behind sections */
-@utility bg-grid {
-  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
-  background-size: 28px 28px;
 }
 
 /* Film grain overlay, layered over everything at very low opacity */
