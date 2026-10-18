@@ -62,7 +62,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(110deg,#d946ef,#ec4899,#be185d,#d946ef)] bg-[length:250%_auto] px-6 py-3.5 font-semibold text-blush shadow-[0_0_40px_-8px_rgb(217_70_239/0.7)] transition-[background-position,box-shadow] duration-700 hover:bg-right hover:shadow-[0_0_60px_-6px_rgb(217_70_239/0.9)]"
+                  className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(110deg,#d946ef,#ec4899,#be185d,#d946ef)] bg-[length:250%_auto] px-6 py-3.5 font-semibold text-on-accent shadow-[0_0_40px_-8px_rgb(217_70_239/0.7)] transition-[background-position,box-shadow] duration-700 hover:bg-right hover:shadow-[0_0_60px_-6px_rgb(217_70_239/0.9)]"
                 >
                   <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
                   <span className="relative">{link.label}</span>
@@ -98,7 +98,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
         </div>
 
         {/* About this project */}
-        <section className="mt-20 grid gap-8 border-t border-white/10 pt-14 md:mt-28 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:pt-20">
+        <section className="mt-20 grid gap-8 border-t border-tint/10 pt-14 md:mt-28 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:pt-20">
           <Reveal>
             <h2 className="text-5xl leading-[0.95] tracking-[0.005em] text-blush md:text-6xl">
               About this <span className="text-gradient">project</span>
@@ -123,7 +123,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
         </section>
 
         {/* Previous / next */}
-        <nav aria-label="More projects" className="mt-20 grid gap-4 border-t border-white/10 pt-10 md:mt-28 md:grid-cols-2">
+        <nav aria-label="More projects" className="mt-20 grid gap-4 border-t border-tint/10 pt-10 md:mt-28 md:grid-cols-2">
           <Link
             href={`/projects/${previous.slug}`}
             className="group flex flex-col items-start"

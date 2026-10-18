@@ -7,11 +7,12 @@ import { useRef } from "react";
 import LiquidEther from "@/components/common/LiquidEther";
 import LogoLoop, { type LogoItem } from "@/components/common/LogoLoop";
 import { ConnectButton, Magnetic } from "@/components/layout/LetsTalk";
+import { useTheme } from "@/components/layout/ThemeToggle";
 import BlurText from "@/components/ui/BlurText";
 import Sparkles, { type SparkleSpot } from "@/components/ui/sparkles";
 import Typewriter from "@/components/ui/Typewriter";
 
-/** Hero portrait: a transparent cut-out PNG in /public, shown frameless with the top cropped to the hair line. */
+/** Hero portrait: a transparent cut-out PNG in /public, set in a framed photo card. */
 const HERO_PHOTO = "/images/marsha-potrait.png";
 
 // "Hello, I'm" rises letter by letter (React Bits BlurText, replays on re-entry)
@@ -23,6 +24,7 @@ const HELLO_TO = [
 
 // Stable references — LiquidEther re-initialises when `colors` changes identity.
 const ETHER_COLORS = ["#f0abfc", "#d946ef", "#db2777", "#831843"];
+const ETHER_COLORS_LIGHT = ["#fbcfe8", "#f9a8d4", "#f472b6", "#e879a8"];
 
 const roles = ["UI/UX Designer", "Web Developer"];
 
@@ -53,21 +55,24 @@ const stackLogos: LogoItem[] = stack.map((name) => ({
 
 const nameLines = [
   { text: "Marsha", className: "text-gradient animate-gradient" },
-  { text: "Valerie", className: "text-outline pl-[0.3em] [--outline:#f9a8d4] [-webkit-text-stroke-width:2px]" },
+  { text: "Valerie", className: "text-outline pl-[0.3em] [--outline:var(--outline-accent)] [-webkit-text-stroke-width:2px]" },
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 // Sparkles around the portrait, popping in after it has risen
 const portraitSparkles: SparkleSpot[] = [
-  { className: "-left-3 top-[23%]", size: "size-7", delay: 0.9 },
-  { className: "right-[2%] top-[6%]", size: "size-5", delay: 1.05 },
-  { className: "-right-4 top-[63%]", size: "size-6", delay: 1.2 },
-  { className: "left-[2%] top-[83%] opacity-80", size: "size-4", delay: 1.3 },
+  { className: "-left-10 -top-6", size: "size-8", delay: 0.9 },
+  { className: "-left-16 top-[2%] opacity-80", size: "size-4", delay: 1 },
+  { className: "-right-12 top-[22%]", size: "size-6", delay: 1.05 },
+  { className: "-left-14 top-[54%]", size: "size-5", delay: 1.15 },
+  { className: "-right-14 top-[76%]", size: "size-5", delay: 1.2 },
+  { className: "-left-12 -bottom-4 opacity-80", size: "size-4", delay: 1.3 },
 ];
 
 export default function HeroSection() {
   const ref = useRef<HTMLElement>(null);
+  const light = useTheme() === "light";
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
 
   // Scroll-scrubbed exit choreography — reverses on scroll-up, restores on refresh
@@ -75,7 +80,8 @@ export default function HeroSection() {
   const line1X = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
   const lineX = [line0X, line1X];
   const photoY = useTransform(scrollYProgress, [0, 1], ["0%", "-14%"]);
-  const ringRotate = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  const backCardY = useTransform(scrollYProgress, [0, 1], ["0%", "6%"]);
+  const orbitRotate = useTransform(scrollYProgress, [0, 1], [-18, 6]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
   const contentScale = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
@@ -88,7 +94,8 @@ export default function HeroSection() {
           instead of repainting the WebGL canvas, the blurred glows and the masked portrait every frame */}
       <motion.div style={{ y: bgY, opacity: bgOpacity }} className="absolute inset-0 will-change-transform">
         <LiquidEther
-          colors={ETHER_COLORS}
+          colors={light ? ETHER_COLORS_LIGHT : ETHER_COLORS}
+          lightMode={light}
           mouseForce={22}
           cursorSize={110}
           resolution={0.45}
@@ -98,12 +105,12 @@ export default function HeroSection() {
           isViscous={false}
         />
       </motion.div>
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,#09090b_92%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,var(--background)_92%)]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-background to-transparent" />
 
       <motion.div
         style={{ opacity: contentOpacity, scale: contentScale }}
-        className="relative z-10 mx-auto grid min-h-[100svh] w-full max-w-7xl will-change-transform content-center items-center gap-14 px-6 pb-20 pt-36 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10"
+        className="relative z-10 mx-auto grid min-h-[100svh] w-full max-w-7xl will-change-transform content-center items-center gap-16 px-6 pb-20 pt-36 lg:grid-cols-[auto_auto] lg:justify-center lg:gap-16 xl:gap-20"
       >
         <div className="flex flex-col">
           {/* small supporting intro */}
@@ -169,7 +176,7 @@ export default function HeroSection() {
               <Magnetic>
                 <Link
                   href="/projects"
-                  className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3.5 font-semibold text-blush backdrop-blur transition-colors hover:border-fuchsia-400/60"
+                  className="group inline-flex items-center gap-2 rounded-full border border-tint/15 bg-tint/5 px-6 py-3.5 font-semibold text-blush backdrop-blur transition-colors hover:border-fuchsia-400/60"
                 >
                   See my work
                 </Link>
@@ -179,55 +186,100 @@ export default function HeroSection() {
 
         </div>
 
-        {/* ---- Photo area: frameless cut-out portrait over a glow, a spinning gradient halo and sparkles ---- */}
-        {/* The grid centres the photo on the whole copy column; on desktop it is lifted ~94px (measured at
-            1024–1920px wide) so it centres on the "Marsha Valerie" name instead. */}
-        <motion.figure style={{ y: photoY }} className="relative mx-auto w-full max-w-[18rem] will-change-transform sm:max-w-[22rem] lg:max-w-[26rem] lg:-translate-y-[5.875rem]">
+        {/* ---- Photo area: a framed photo card on a tilted backing card, with a strip of tape, an orbit ring,
+            a soft glow and sparkles ---- */}
+        <motion.figure
+          style={{ y: photoY }}
+          className="relative mx-auto w-[min(17rem,72vw)] will-change-transform sm:w-[20rem] lg:mx-0 lg:w-[21rem] xl:w-[23rem]"
+        >
           <div
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-[55%] size-[120%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(236_72_153/0.5),rgb(192_38_211/0.22)_55%,transparent)] blur-2xl"
+            className="pointer-events-none absolute left-1/2 top-1/2 size-[130%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(236_72_153/0.4),rgb(192_38_211/0.18)_55%,transparent)] blur-2xl"
           />
-          {/* halo behind the head: a soft disc inside a slowly spinning gradient ring */}
-          <motion.div
-            aria-hidden
-            initial={{ opacity: 0, scale: 0.7 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.4, delay: 0.3, ease }}
-            className="absolute left-1/2 top-[10%] aspect-square w-[94%] -translate-x-1/2"
-          >
-            <div className="absolute inset-[5%] rounded-full bg-gradient-to-b from-pink-400/25 via-fuchsia-500/10 to-transparent" />
-            <motion.div style={{ rotate: ringRotate }} className="absolute inset-0 will-change-transform">
-              <div className="size-full animate-spin-slow rounded-full will-change-transform bg-[conic-gradient(from_0deg,#f0abfc,#d946ef,#ec4899,transparent_65%,#f0abfc)] [mask:radial-gradient(farthest-side,transparent_calc(100%-2px),#000_calc(100%-1.5px))]" />
-            </motion.div>
-          </motion.div>
 
-          {/* "pop-out" crop: the box ends on the ring's bottom edge, so the portrait sits level with the copy.
-              Below the ring's centre (55% down) the photo is clipped to its circle (radius 47% of the width = 45% of
-              the height); above it the head and hair stay free, so the blazer ends on the ring instead of the photo's edges.
-              The 750×1332 photo is cropped from y≈212 (just above the hair): object-position 38.6% = 212 / (1332 − 783). */}
-          <motion.div
-            initial={{ opacity: 0, y: 60 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.3, delay: 0.45, ease }}
-            className="relative aspect-[750/783] [mask-image:radial-gradient(ellipse_47%_45%_at_50%_55%,#000_99%,transparent_100%),linear-gradient(to_bottom,#000_55%,transparent_55%)]"
+          {/* orbit ring behind the card, tilting with the scroll */}
+          <motion.svg
+            aria-hidden
+            viewBox="0 0 200 80"
+            fill="none"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.8, ease }}
+            style={{ rotate: orbitRotate }}
+            className="pointer-events-none absolute left-1/2 top-[52%] w-[140%] -translate-x-1/2 -translate-y-1/2 overflow-visible"
           >
-            <Image
-              src={HERO_PHOTO}
-              alt="Portrait of Marsha Valerie"
-              fill
-              priority
-              sizes="(min-width: 1024px) 26rem, (min-width: 640px) 22rem, 18rem"
-              className="object-cover object-[50%_38.6%]"
+            <ellipse cx="100" cy="40" rx="98" ry="30" stroke="#f9a8d4" strokeOpacity="0.7" strokeWidth="1.2" />
+          </motion.svg>
+
+          <div className="relative aspect-[3/4]">
+            {/* tilted backing card, drifting a little against the scroll */}
+            <motion.div
+              aria-hidden
+              initial={{ opacity: 0, rotate: 0 }}
+              animate={{ opacity: 1, rotate: -4 }}
+              transition={{ duration: 1.2, delay: 0.7, ease }}
+              className="absolute inset-0 -translate-x-3 translate-y-3"
+            >
+              <motion.div style={{ y: backCardY }} className="size-full rounded-sm border border-pink-300/20 bg-pink-300/15" />
+            </motion.div>
+
+            {/* the frame: a thin pink border around the photo on a glowing fill */}
+            <motion.div
+              initial={{ opacity: 0, y: 60 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.3, delay: 0.45, ease }}
+              className="absolute inset-0 overflow-hidden rounded-sm border-2 border-pink-300/80 bg-background shadow-[0_20px_60px_-20px_rgb(236_72_153/0.5)]"
+            >
+              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(90%_70%_at_50%_40%,rgb(244_114_182/0.35),rgb(192_38_211/0.14)_55%,transparent_100%)]" />
+              {/* the 750×1332 cut-out at full width, shifted up so the head sits near the top and the frame crops at the chest */}
+              <div className="absolute inset-x-0 top-[-19.5%] aspect-[750/1332]">
+                <Image
+                  src={HERO_PHOTO}
+                  alt="Portrait of Marsha Valerie"
+                  fill
+                  priority
+                  sizes="(min-width: 1280px) 23rem, (min-width: 1024px) 21rem, (min-width: 640px) 20rem, 17rem"
+                  className="object-cover"
+                />
+              </div>
+            </motion.div>
+
+            {/* strip of tape over the top-right corner */}
+            <motion.span
+              aria-hidden
+              initial={{ opacity: 0, scale: 1.4 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 1.1, ease }}
+              className="absolute -right-6 -top-3 h-8 w-28 rotate-[22deg] bg-pink-300/70 shadow-sm [clip-path:polygon(3%_0,97%_6%,100%_100%,0_94%)]"
             />
-          </motion.div>
+          </div>
+
+          {/* small heart outline */}
+          <motion.svg
+            aria-hidden
+            viewBox="0 0 24 24"
+            fill="none"
+            initial={{ opacity: 0, scale: 0 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: false }}
+            transition={{ duration: 0.6, delay: 1.3, ease }}
+            className="pointer-events-none absolute -right-12 bottom-[8%] size-7 text-pink-300 light:text-pink-400 drop-shadow-[0_0_8px_rgb(244_114_182/0.7)]"
+          >
+            <path
+              d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinejoin="round"
+            />
+          </motion.svg>
 
           <Sparkles spots={portraitSparkles} />
         </motion.figure>
       </motion.div>
 
       {/* React Bits LogoLoop — tech stack marquee; sits just below the first screen, so it only shows once you scroll */}
-      <div data-nav-fade className="relative z-10 border-y border-white/5 bg-zinc-950/60 py-6">
-        <LogoLoop logos={stackLogos} speed={60} gap={56} logoHeight={32} pauseOnHover scaleOnHover fadeOut fadeOutColor="#09090b" ariaLabel="Technologies I work with" />
+      <div data-nav-fade className="relative z-10 border-y border-tint/5 bg-background/60 py-6">
+        <LogoLoop logos={stackLogos} speed={60} gap={56} logoHeight={32} pauseOnHover scaleOnHover fadeOut fadeOutColor="var(--background)" ariaLabel="Technologies I work with" />
       </div>
     </section>
   );

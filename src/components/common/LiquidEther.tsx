@@ -476,7 +476,8 @@ export default function LiquidEther({
     vec3 chroma = clamp(c / max(peak, 0.0001), 0.0, 1.0);
     chroma = pow(chroma, vec3(1.25));
     vec3 ink = lightMode ? chroma : c;
-    vec3 outRGB = mix(bgColor.rgb, ink, lenv);
+    // light mode: straight (unpremultiplied) colour, so thin fluid tints the page instead of greying it
+    vec3 outRGB = lightMode ? ink : mix(bgColor.rgb, ink, lenv);
     float outA = mix(bgColor.a, 1.0, lenv);
     gl_FragColor = vec4(outRGB, outA);
 }

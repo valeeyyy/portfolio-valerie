@@ -22,7 +22,7 @@ export default function Typewriter({
   return (
     <span>
       <span>{text}</span>
-      <Cursor cursorColor="#f9a8d4" cursorStyle="|" />
+      <Cursor cursorColor="var(--text-petal)" cursorStyle="|" />
     </span>
   );
 }

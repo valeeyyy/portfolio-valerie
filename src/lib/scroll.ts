@@ -31,3 +31,10 @@ export function clearHistoryNavigation() {
 export function isHistoryNavigation() {
   return historyNavigation;
 }
+
+/** Freeze page scroll (e.g. under the full-screen mobile menu) and release it again. */
+export function setScrollLocked(locked: boolean) {
+  document.documentElement.style.overflow = locked ? "hidden" : "";
+  if (locked) lenis?.stop();
+  else lenis?.start();
+}

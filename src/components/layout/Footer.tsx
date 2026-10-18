@@ -29,7 +29,7 @@ const headingLines = [
 ];
 const wordStyle = [
   "text-blush",
-  "text-outline [--outline:#f9a8d4] [-webkit-text-stroke-width:1.5px]",
+  "text-outline [--outline:var(--outline-accent)] [-webkit-text-stroke-width:1.5px]",
   "text-gradient animate-gradient",
 ];
 
@@ -37,7 +37,7 @@ const linkClass = "text-blush/80 decoration-petal decoration-1 underline-offset-
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-white/10 bg-surface-2">
+    <footer className="relative border-t border-tint/10 bg-surface-2">
       <div className="mx-auto grid max-w-7xl gap-14 px-6 pb-14 pt-20 md:grid-cols-2 lg:grid-cols-[1.7fr_0.6fr_1fr] lg:gap-12 lg:pt-24">
         {/* Heading + CTA */}
         <div className="md:col-span-2 lg:col-span-1">
@@ -102,7 +102,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/5">
+      <div className="border-t border-tint/5">
         <p className="mx-auto max-w-7xl px-6 py-6 text-center text-sm text-mauve/75 md:text-left">© 2026 Marsha Valerie. All rights reserved.</p>
       </div>
     </footer>

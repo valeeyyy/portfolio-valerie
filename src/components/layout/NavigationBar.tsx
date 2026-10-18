@@ -7,7 +7,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ConnectButton, WHATSAPP_URL } from "@/components/layout/LetsTalk";
-import { clearHistoryNavigation, markHistoryNavigation, setLenis } from "@/lib/scroll";
+import ThemeToggle from "@/components/layout/ThemeToggle";
+import { clearHistoryNavigation, markHistoryNavigation, setLenis, setScrollLocked } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -33,6 +34,9 @@ const FALLBACK_ANCHOR = 0.95;
  * - top: transparent, full-width bar
  * - pill: floating charcoal pill once scrolled past PILL_THRESHOLD
  * - faded: scroll-scrubbed fade-out as the hero marquee approaches, staying hidden below it (reverses on scroll-up)
+ *
+ * Below `md` the links move into a full-screen menu on a solid surface (same as the footer), which
+ * locks page scroll while open. The theme toggle sits at the top right in every state.
  *
  * Also owns the site-wide Lenis smooth-scroll instance — it is mounted once in
  * the root layout, so it lives for the whole session.
@@ -96,6 +100,25 @@ export default function NavigationBar() {
     };
   }, [pathname, fade]);
 
+  // Lock the page under the open mobile menu; close it on Escape or once the viewport reaches the desktop layout.
+  useEffect(() => {
+    if (!menuOpen) return;
+    setScrollLocked(true);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const onDesktop = () => desktop.matches && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", onDesktop);
+    return () => {
+      setScrollLocked(false);
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onDesktop);
+    };
+  }, [menuOpen]);
+
+  // the floating pill only once scrolled, and never over the open menu
+  const pill = scrolled && !menuOpen;
+
   const isActive = (href: string) => (href === "/" ? pathname === "/" : !href.includes("#") && pathname.startsWith(href));
 
   return (
@@ -103,25 +126,25 @@ export default function NavigationBar() {
       style={{ opacity, y, pointerEvents }}
       className={cn(
         "fixed inset-x-0 top-0 z-60 flex justify-center transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-        scrolled ? "pt-4" : "pt-0"
+        pill ? "pt-3 md:pt-4" : "pt-0"
       )}
     >
       <nav
         className={cn(
           "flex w-full items-center justify-between border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:grid md:grid-cols-[1fr_auto_1fr]",
-          scrolled
-            ? "w-[90%] max-w-4xl rounded-full border-neutral-800 bg-neutral-900/90 px-6 py-2 shadow-[0_12px_40px_-12px_rgb(0_0_0/0.6)] backdrop-blur-md"
-            : "max-w-[100vw] rounded-none border-transparent bg-transparent px-8 py-4"
+          pill
+            ? "w-[calc(100%-1.5rem)] max-w-4xl rounded-full border-line bg-surface-2/95 py-1.5 pl-4 pr-2 shadow-[0_12px_40px_-12px_var(--shadow-strong)] backdrop-blur-md sm:w-[90%] sm:px-6 sm:py-2"
+            : "max-w-[100vw] rounded-none border-transparent bg-transparent px-4 py-3 sm:px-8 sm:py-4"
         )}
       >
         <Link href="/" onClick={() => setMenuOpen(false)} aria-label="Marsha Valerie — home" className="shrink-0 justify-self-start">
-          <Image src="/images/valerie-logo.webp" alt="Marsha Valerie" width={813} height={824} priority className="h-14 w-auto" />
+          <Image src="/images/valerie-logo.webp" alt="Marsha Valerie" width={813} height={824} priority className="h-12 w-auto sm:h-14" />
         </Link>
 
         <ul className="hidden items-center gap-6 md:flex lg:gap-8">
           {links.map((link) => (
             <li key={link.href}>
-              <Link href={link.href} className="group relative py-1 font-display text-lg uppercase tracking-tight text-white">
+              <Link href={link.href} className="group relative py-1 font-display text-lg uppercase tracking-tight text-blush">
                 {link.label}
                 <span
                   className={cn(
@@ -134,60 +157,85 @@ export default function NavigationBar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-3 justify-self-end">
+        <div className="flex items-center gap-2 justify-self-end sm:gap-3">
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center rounded-full bg-[linear-gradient(110deg,#d946ef,#ec4899,#be185d)] px-5 py-2.5 text-sm font-semibold text-blush underline-offset-4 shadow-[0_0_40px_-8px_rgb(217_70_239/0.7)] hover:underline sm:inline-flex"
+            className="hidden items-center rounded-full bg-[linear-gradient(110deg,#d946ef,#ec4899,#be185d)] px-5 py-2.5 text-sm font-semibold text-on-accent underline-offset-4 shadow-[0_0_40px_-8px_rgb(217_70_239/0.7)] hover:underline sm:inline-flex"
           >
             Let&apos;s Connect
           </a>
+
+          <ThemeToggle />
 
           <button
             type="button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
             onClick={() => setMenuOpen((v) => !v)}
             className="relative grid size-10 place-items-center md:hidden"
           >
             <motion.span
               animate={menuOpen ? { rotate: 45, y: 0 } : { rotate: 0, y: -4 }}
               transition={{ duration: 0.3 }}
-              className="absolute h-[1.5px] w-6 bg-white"
+              className="absolute h-[1.5px] w-6 bg-blush"
             />
             <motion.span
               animate={menuOpen ? { rotate: -45, y: 0 } : { rotate: 0, y: 4 }}
               transition={{ duration: 0.3 }}
-              className="absolute h-[1.5px] w-6 bg-white"
+              className="absolute h-[1.5px] w-6 bg-blush"
             />
           </button>
         </div>
       </nav>
 
+      {/* mobile menu: a full-screen, fully opaque sheet behind the bar (logo, toggle and close stay on top) */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="glass absolute inset-x-3 top-25 rounded-3xl p-3 md:hidden"
+            id="mobile-menu"
+            initial={{ clipPath: "inset(0 0 100% 0)" }}
+            animate={{ clipPath: "inset(0 0 0% 0)" }}
+            exit={{ clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-x-0 top-0 -z-10 flex h-svh flex-col overflow-y-auto border-b border-line bg-surface-2 px-6 pb-8 pt-24 sm:pt-28 md:hidden"
           >
-            {links.map((link, i) => (
-              <motion.div key={link.href} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * i }}>
-                <Link
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className={cn("block rounded-2xl px-4 py-3 font-display text-3xl uppercase", isActive(link.href) ? "text-gradient" : "text-blush")}
+            <nav aria-label="Mobile" className="flex flex-col">
+              {links.map((link, i) => (
+                <motion.div
+                  key={link.href}
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.15 + 0.06 * i, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  className="border-b border-line"
                 >
-                  {link.label}
-                </Link>
-              </motion.div>
-            ))}
-            <div className="p-2 pt-4">
+                  <Link
+                    href={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    aria-current={isActive(link.href) ? "page" : undefined}
+                    className={cn(
+                      "flex items-center justify-between py-5 font-display text-5xl uppercase leading-none",
+                      isActive(link.href) ? "text-petal" : "text-blush"
+                    )}
+                  >
+                    {link.label}
+                    <span aria-hidden className="text-base font-sans tracking-[0.2em] text-mauve">
+                      0{i + 1}
+                    </span>
+                  </Link>
+                </motion.div>
+              ))}
+            </nav>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.35, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-auto pt-10"
+            >
               <ConnectButton className="w-full justify-center" />
-            </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

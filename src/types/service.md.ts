@@ -7,7 +7,6 @@ export interface Service {
   eyebrow: string;
   icon: ServiceIcon;
   summary: string;
-  description: string;
   /** "What I do" checklist (services page only) */
   deliverables: string[];
   /** Tool / skill chips at the bottom of the card */
@@ -20,14 +19,12 @@ export const services: Service[] = [
     title: "Web Developer",
     eyebrow: "Development",
     icon: "code",
-    summary: "Responsive, high-performance websites and web apps built with clean, structured code.",
-    description:
-      "I turn designs into fast, accessible and maintainable web products, from landing pages and personal sites to full-stack platforms with databases, authentication and admin dashboards.",
+    summary:
+      "I translate visual designs into fast, accessible, and scalable web solutions. Focusing on clean frontend architecture and seamless interactive elements, I write structured code built for optimal performance across all devices.",
     deliverables: [
-      "Responsive websites & landing pages",
-      "Full-stack web applications",
-      "Admin dashboards & content management",
-      "Database design & API integration",
+      "Responsive Web Development",
+      "Custom Web Development",
+      "Performance & Code Optimization",
     ],
     tools: ["HTML5", "CSS3", "JavaScript", "Next.js", "React", "TypeScript", "Tailwind CSS", "PHP", "MySQL"],
   },
@@ -36,14 +33,12 @@ export const services: Service[] = [
     title: "UI/UX Designer",
     eyebrow: "Design",
     icon: "design",
-    summary: "User-centered interfaces that look beautiful and feel effortless to use.",
-    description:
-      "I design intuitive digital experiences grounded in real user needs, mapping flows, building wireframes and turning them into polished, interactive prototypes that are ready for development.",
+    summary:
+      "I craft human-first digital interfaces that turn complex interactions into effortless user journeys. Powered by user research and scalable design systems, I transform ideas into polished, developer-ready prototypes.",
     deliverables: [
-      "User research & personas",
-      "User flows & wireframes",
-      "High-fidelity UI design",
-      "Interactive prototypes & usability testing",
+      "User Research & Wireframing",
+      "High-Fidelity UI Design",
+      "Interactive Prototyping",
     ],
     tools: ["Figma", "User Research", "Prototyping", "Human-Centered Design"],
   },

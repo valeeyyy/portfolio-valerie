@@ -13,7 +13,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/"
-          className="bg-accent-gradient mt-10 inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold text-blush shadow-[0_0_40px_-8px_rgb(217_70_239/0.8)] transition-transform hover:scale-105"
+          className="bg-accent-gradient mt-10 inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold text-on-accent shadow-[0_0_40px_-8px_rgb(217_70_239/0.8)] transition-transform hover:scale-105"
         >
           <ArrowLeft className="size-4" /> Back home
         </Link>

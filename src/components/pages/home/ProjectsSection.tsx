@@ -16,11 +16,11 @@ export default function ProjectsSection() {
   const featured = projects.filter((p) => p.featured);
 
   return (
-    <section id="work" className="relative bg-black px-4 pb-12 pt-16 [--peek:5rem] [--stack-top:1.5rem] md:pb-16 md:pt-24 md:[--peek:6rem]">
+    <section id="work" className="relative bg-deep px-4 pb-12 pt-16 [--peek:5rem] [--stack-top:1.5rem] md:pb-16 md:pt-24 md:[--peek:6rem]">
       <Reveal className="mx-auto flex max-w-6xl flex-col items-center text-center">
         <h2 className="text-[16vw] leading-[0.9] tracking-[0.005em] md:text-[7.5rem]">
           <span className="text-blush">Selected</span>{" "}
-          <span className="text-outline [--outline:#f9a8d4] [-webkit-text-stroke-width:1.5px]">projects</span>
+          <span className="text-outline [--outline:var(--outline-accent)] [-webkit-text-stroke-width:1.5px]">projects</span>
         </h2>
       </Reveal>
 
@@ -36,7 +36,7 @@ export default function ProjectsSection() {
         <Magnetic>
           <Link
             href="/projects"
-            className="group relative inline-flex items-center overflow-hidden rounded-full bg-[linear-gradient(110deg,#d946ef,#ec4899,#be185d,#d946ef)] bg-[length:250%_auto] px-8 py-4 text-lg font-semibold text-blush shadow-[0_0_40px_-8px_rgb(217_70_239/0.7)] transition-[background-position,box-shadow] duration-700 hover:bg-right hover:shadow-[0_0_60px_-6px_rgb(217_70_239/0.9)]"
+            className="group relative inline-flex items-center overflow-hidden rounded-full bg-[linear-gradient(110deg,#d946ef,#ec4899,#be185d,#d946ef)] bg-[length:250%_auto] px-8 py-4 text-lg font-semibold text-on-accent shadow-[0_0_40px_-8px_rgb(217_70_239/0.7)] transition-[background-position,box-shadow] duration-700 hover:bg-right hover:shadow-[0_0_60px_-6px_rgb(217_70_239/0.9)]"
           >
             {/* same shimmer sweep as the Let's Connect button */}
             <span aria-hidden className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
@@ -56,7 +56,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       style={{ top: `calc(var(--stack-top) + ${index} * var(--peek))` }}
       // Spacing goes on top of the *next* card: a bottom margin would count against the sticky constraint
       // and shove earlier cards up out of their offsets once the deck nears its end
-      className={`sticky overflow-hidden rounded-3xl border border-white/25 bg-zinc-950 ${index > 0 ? "mt-[22vh]" : ""}`}
+      className={`sticky overflow-hidden rounded-3xl border border-tint/25 bg-background ${index > 0 ? "mt-[22vh]" : ""}`}
     >
       {/* header row — exactly --peek tall, so it's what stays visible once the next card covers this one.
           Same information style as the Projects page cards: title and details link. */}
@@ -112,7 +112,7 @@ function GridImage({
   className?: string;
 }) {
   return (
-    <div className={`group relative overflow-hidden rounded-2xl bg-zinc-900 ${className}`}>
+    <div className={`group relative overflow-hidden rounded-2xl bg-surface-2 ${className}`}>
       <Image src={src} alt={alt} fill sizes={sizes} style={{ objectPosition: position }} className="object-cover transition-transform duration-700 group-hover:scale-105" />
       {badge && <ProjectBadge label={badge} />}
     </div>

@@ -22,7 +22,7 @@ const HOVER_SCALE = 1.04;
 /** Award ribbon pinned to the top-left of a project image. Place inside a `relative` image box. */
 export function ProjectBadge({ label }: { label: string }) {
   return (
-    <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-[linear-gradient(110deg,#d946ef,#ec4899,#be185d)] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-blush shadow-[0_0_24px_-6px_rgb(217_70_239/0.8)] md:left-4 md:top-4">
+    <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-[linear-gradient(110deg,#d946ef,#ec4899,#be185d)] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-on-accent shadow-[0_0_24px_-6px_rgb(217_70_239/0.8)] md:left-4 md:top-4">
       <Trophy className="size-3.5" aria-hidden />
       {label}
     </span>
@@ -69,7 +69,7 @@ export default function Project({ project, index = 0, className }: { project: Pr
         onMouseMove={onMove}
         onMouseLeave={onLeave}
         style={{ rotateX, rotateY, scale: hoverScale, transformStyle: "preserve-3d" }}
-        className="group relative h-full overflow-hidden rounded-[1.75rem] border border-white/10 bg-[linear-gradient(160deg,#241b25_0%,#1b1a1f_45%,#18181b_100%)] p-3 shadow-[0_24px_60px_-30px_rgb(0_0_0/0.9)] transition-[border-color,box-shadow] duration-500 hover:border-pink-400/50 hover:shadow-[0_30px_70px_-28px_rgb(236_72_153/0.45)]"
+        className="group relative h-full overflow-hidden rounded-[1.75rem] border border-tint/10 bg-(image:--card-bg) p-3 shadow-[0_24px_60px_-30px_var(--shadow-strong)] transition-[border-color,box-shadow] duration-500 hover:border-pink-400/50 hover:shadow-[0_30px_70px_-28px_rgb(236_72_153/0.45)]"
       >
         {/* solid accent line along the top edge that sweeps in on hover */}
         <span aria-hidden className="bg-accent-gradient absolute inset-x-6 top-0 z-10 h-px origin-left scale-x-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
@@ -102,7 +102,7 @@ export default function Project({ project, index = 0, className }: { project: Pr
             </span>
           </div>
         </Link>
-        <motion.div aria-hidden style={{ opacity: dim }} className="pointer-events-none absolute inset-0 z-30 bg-zinc-950" />
+        <motion.div aria-hidden style={{ opacity: dim }} className="pointer-events-none absolute inset-0 z-30 bg-background" />
       </motion.article>
     </motion.div>
   );

@@ -83,7 +83,7 @@ export function AboutSection() {
             fontWeight="inherit"
             color="transparent"
             style={ABOUT_HEADING_STYLE}
-            className="text-outline [--outline:#f9a8d4] [-webkit-text-stroke-width:1.5px]"
+            className="text-outline [--outline:var(--outline-accent)] [-webkit-text-stroke-width:1.5px]"
           />
         </h2>
 
@@ -93,7 +93,7 @@ export function AboutSection() {
           text="I'm a Web Developer and UI/UX Designer dedicated to transforming creative vision into high-impact digital experiences. I align user-centered design with clean, structured code to build responsive, visually captivating web products optimized for performance and usability."
         />
 
-        <div className="mt-16 grid w-full grid-cols-3 gap-x-6 gap-y-10 border-y border-white/10 py-10">
+        <div className="mt-16 grid w-full grid-cols-3 gap-x-6 gap-y-10 border-y border-tint/10 py-10">
           {stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.08} y={24}>
               <p className="font-display text-gradient text-5xl md:text-6xl">
@@ -121,7 +121,7 @@ function AwardCard({ award, index, progress }: { award: Award; index: number; pr
   const toggle = () => setFlipped((f) => !f);
   // each card bobs on its own phase as the track slides
   const y = useTransform(progress, [0, 1], index % 2 === 0 ? [30, -30] : [-30, 30]);
-  const face = "absolute inset-0 overflow-hidden rounded-[2rem] border border-white/10 transition-colors duration-500 [backface-visibility:hidden] group-hover:border-pink-300/60";
+  const face = "absolute inset-0 overflow-hidden rounded-[2rem] border border-tint/10 transition-colors duration-500 [backface-visibility:hidden] group-hover:border-pink-300/60";
   return (
     <motion.article
       style={{ y }}
@@ -136,7 +136,7 @@ function AwardCard({ award, index, progress }: { award: Award; index: number; pr
           toggle();
         }
       }}
-      className="group relative h-[27rem] w-[88vw] shrink-0 cursor-pointer rounded-[2rem] outline-none [perspective:1200px] focus-visible:ring-2 focus-visible:ring-pink-300/60 sm:w-[36rem]"
+      className="group relative h-[min(27rem,58svh)] w-[86vw] shrink-0 cursor-pointer rounded-[2rem] outline-none [perspective:1200px] focus-visible:ring-2 focus-visible:ring-pink-300/60 sm:w-[36rem]"
     >
       <motion.div
         animate={{ rotateY: flipped ? 180 : 0 }}
@@ -145,30 +145,30 @@ function AwardCard({ award, index, progress }: { award: Award; index: number; pr
         className="relative size-full"
       >
         {/* front — details, over a faint wash of the award image */}
-        <div className={cn(face, "flex flex-col justify-between bg-zinc-900/70 p-7 backdrop-blur")}>
+        <div className={cn(face, "flex flex-col justify-between bg-surface-2/70 p-5 backdrop-blur sm:p-7")}>
           <Image src={award.image} alt="" aria-hidden fill sizes="(min-width: 640px) 36rem, 88vw" className="pointer-events-none object-cover opacity-[0.12]" />
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-zinc-950/30 to-transparent" />
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/80 via-background/30 to-transparent" />
           <div className="pointer-events-none absolute -bottom-20 -right-20 size-56 rounded-full bg-fuchsia-600/10 blur-3xl transition-colors duration-700 group-hover:bg-fuchsia-500/30" />
 
           <div className="relative flex items-center justify-between">
-            <span className="grid size-12 place-items-center rounded-2xl border border-white/10 bg-white/5 text-petal">
+            <span className="grid size-12 place-items-center rounded-2xl border border-tint/10 bg-tint/5 text-petal">
               <Trophy className="size-5" />
             </span>
-            <span className="rounded-full border border-white/10 px-3 py-1 text-xs uppercase tracking-[0.15em] text-mauve">{award.label}</span>
+            <span className="rounded-full border border-tint/10 px-3 py-1 text-xs uppercase tracking-[0.15em] text-mauve">{award.label}</span>
           </div>
           <div className="relative">
-            <p className="font-display text-6xl text-blush/10 transition-colors duration-500 group-hover:text-petal/30">{award.year}</p>
-            <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-blush">{award.title}</h3>
+            <p className="font-display text-4xl text-blush/10 sm:text-6xl transition-colors duration-500 group-hover:text-petal/30">{award.year}</p>
+            <h3 className="mt-2 text-xl font-semibold sm:mt-3 sm:text-2xl leading-tight tracking-tight text-blush">{award.title}</h3>
             <p className="mt-1 text-sm font-medium text-petal">
               {award.issuer}
               {award.date && ` · ${award.date}`}
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-mauve">{award.detail}</p>
+            <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-mauve sm:mt-3 sm:line-clamp-none">{award.detail}</p>
           </div>
         </div>
 
         {/* back — image */}
-        <div className={cn(face, "bg-zinc-900 [transform:rotateY(180deg)]")}>
+        <div className={cn(face, "bg-surface-2 [transform:rotateY(180deg)]")}>
           <Image src={award.image} alt={award.title} fill sizes="(min-width: 640px) 36rem, 88vw" className="object-cover" />
         </div>
       </motion.div>
@@ -196,11 +196,11 @@ export function AwardsSection() {
 
   return (
     <section ref={ref} id="awards" className="relative h-[170vh]">
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
-        <div className="mx-auto mb-12 flex w-full max-w-7xl items-end justify-between gap-6 px-6">
+      <div className="sticky top-0 flex h-svh flex-col justify-center overflow-hidden">
+        <div className="mx-auto mb-6 flex w-full sm:mb-12 max-w-7xl items-end justify-between gap-6 px-6">
           <div>
             <SectionLabel>Awards</SectionLabel>
-            <h2 className="mt-5 text-5xl font-bold leading-[0.95] tracking-[0.005em] text-blush md:text-7xl">
+            <h2 className="mt-4 text-4xl font-bold leading-[0.95] tracking-[0.005em] text-blush sm:mt-5 sm:text-5xl md:text-7xl">
               Milestones that
               <br className="hidden md:block" /> <span className="text-gradient">matter</span>.
             </h2>
@@ -217,7 +217,7 @@ export function AwardsSection() {
           ))}
         </motion.div>
 
-        <div className="mx-auto mt-14 h-px w-full max-w-7xl bg-white/10 px-6">
+        <div className="mx-auto mt-8 h-px w-full max-w-7xl bg-tint/10 px-6 sm:mt-14">
           <motion.div style={{ scaleX: barScale }} className={cn("bg-accent-gradient h-px origin-left")} />
         </div>
       </div>

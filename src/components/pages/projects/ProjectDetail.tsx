@@ -68,7 +68,7 @@ export function RevealImage({
           hidden: { clipPath: "inset(100% 0% 0% 0% round 2rem)" },
           shown: { clipPath: "inset(0% 0% 0% 0% round 2rem)", transition: { duration: 1.2, delay, ease } },
         }}
-        className="absolute inset-0 overflow-hidden rounded-[2rem] border border-white/10 bg-zinc-900"
+        className="absolute inset-0 overflow-hidden rounded-[2rem] border border-tint/10 bg-surface-2"
       >
         <motion.div
           variants={{ hidden: { scale: 1.25 }, shown: { scale: 1, transition: { duration: 1.6, delay, ease } } }}

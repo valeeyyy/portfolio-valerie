@@ -4,15 +4,17 @@ import { motion } from "motion/react";
 import { projects } from "@/types/projects.md";
 import LiquidEther from "@/components/common/LiquidEther";
 import Project from "@/components/common/Project";
+import { useTheme } from "@/components/layout/ThemeToggle";
 import Sparkles, { type SparkleSpot } from "@/components/ui/sparkles";
 
 const ETHER_COLORS = ["#ec4899", "#d946ef", "#be185d"];
+const ETHER_COLORS_LIGHT = ["#f9a8d4", "#f472b6", "#e879a8"];
 
 // Same word treatment as the Services hero: blush → pink outline → gradient
 const titleWords = [
   { text: "From", className: "text-blush" },
   { text: "concept", className: "text-blush" },
-  { text: "to", className: "text-outline [--outline:#f9a8d4] [-webkit-text-stroke-width:1.5px]" },
+  { text: "to", className: "text-outline [--outline:var(--outline-accent)] [-webkit-text-stroke-width:1.5px]" },
   { text: "creation", className: "text-gradient animate-gradient" },
 ];
 
@@ -31,13 +33,14 @@ const headingSparkles: SparkleSpot[] = [
 
 /** Projects page: title + intro, then a 3-up grid of project cards over a React Bits LiquidEther field. */
 export default function ProjectsSection() {
+  const light = useTheme() === "light";
   return (
     <section className="relative isolate overflow-hidden px-6 pb-24 md:pb-32">
       {/* liquid ether backdrop */}
       <div className="absolute inset-0 -z-10 opacity-70">
-        <LiquidEther colors={ETHER_COLORS} mouseForce={16} cursorSize={90} resolution={0.35} autoDemo autoSpeed={0.35} autoIntensity={1.8} />
+        <LiquidEther colors={light ? ETHER_COLORS_LIGHT : ETHER_COLORS} lightMode={light} mouseForce={16} cursorSize={90} resolution={0.35} autoDemo autoSpeed={0.35} autoIntensity={1.8} />
       </div>
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgb(9_9_11/0.35),#09090b_85%)]" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--background)_35%,transparent),var(--background)_85%)]" />
 
       <div className="mx-auto max-w-7xl">
         {/* intro fills the first screen, so the cards only arrive once you scroll */}

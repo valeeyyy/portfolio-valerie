@@ -3,6 +3,7 @@ import { Anton, Jost } from "next/font/google";
 import SplashCursor from "@/components/ui/SplashCursor";
 import NavigationBar from "@/components/layout/NavigationBar";
 import Footer from "@/components/layout/Footer";
+import { THEME_COLORS, THEME_STORAGE_KEY } from "@/lib/theme";
 import "./globals.css";
 
 // Headers, hero text, section titles
@@ -34,9 +35,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#09090b",
-  colorScheme: "dark",
+  themeColor: THEME_COLORS.dark,
 };
+
+// Runs before first paint: applies a saved light theme so the page never flashes dark first.
+const THEME_INIT_SCRIPT = `try{if(localStorage.getItem("${THEME_STORAGE_KEY}")==="light"){var r=document.documentElement;r.classList.remove("dark");r.classList.add("light");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","${THEME_COLORS.light}")}}catch(e){}`;
 
 // Fuchsia → pink splat palette for the cursor fluid
 const SPLASH_PALETTE = ["#d946ef", "#c026d3", "#ec4899", "#db2777", "#f472b6"];
@@ -44,8 +47,9 @@ const SPLASH_BACK = { r: 0.035, g: 0.035, b: 0.043 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${anton.variable} ${jost.variable} dark h-full antialiased`}>
+    <html lang="en" className={`${anton.variable} ${jost.variable} dark h-full antialiased`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         {ADOBE_FONTS_KIT_ID && (
           <>
             <link rel="preconnect" href="https://use.typekit.net" crossOrigin="anonymous" />

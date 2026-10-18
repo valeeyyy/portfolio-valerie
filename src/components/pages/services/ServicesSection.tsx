@@ -15,9 +15,6 @@ export default function ServicesSection() {
               Design meets <span className="text-gradient">code.</span>
             </h2>
           </div>
-          <p className="text-lg text-mauve md:text-right">
-            I work on both sides of the screen: designing experiences people enjoy, then building them with code that lasts.
-          </p>
         </Reveal>
         <Services variant="full" />
       </div>
