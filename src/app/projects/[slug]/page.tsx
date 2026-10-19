@@ -5,8 +5,8 @@ import type { CSSProperties } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { getNextProject, getPreviousProject, getProject, projects } from "@/types/projects.md";
 import { Reveal } from "@/components/ui/reveal";
-import { Magnetic } from "@/components/layout/LetsTalk";
-import { accentButtonClass } from "@/lib/styles";
+import { connectButtonClass, outlineTextClass } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 import Marker from "@/components/ui/Marker";
 import { DetailTitle, RevealImage, ScrollTopOnArrival } from "@/components/pages/projects/ProjectDetail";
 
@@ -56,18 +56,12 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
 
         {project.links && (
           <Reveal delay={0.4} className="mt-8 flex flex-wrap gap-3">
+            {/* exactly the "Let's Connect" button: same solid fill, ledge, size and hover lift */}
             {project.links.map((link) => (
-              <Magnetic key={link.href} strength={0.3}>
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`group px-6 py-3.5 ${accentButtonClass}`}
-                >
-                  {link.label}
-                  <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
-              </Magnetic>
+              <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className={cn(connectButtonClass, "px-6 py-3.5 text-base")}>
+                {link.label}
+                <ArrowUpRight className="size-5" />
+              </a>
             ))}
           </Reveal>
         )}
@@ -100,10 +94,11 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
         <section className="mt-20 grid gap-8 border-t border-tint/10 pt-14 md:mt-28 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:pt-20">
           <Reveal>
             <h2 className="text-5xl leading-[0.95] text-blush md:text-6xl">
-              About this <Marker delay={0.9}>project</Marker>
+              {/* hollow pink, solid pink, then solid on the marker stroke */}
+              <span className={outlineTextClass}>About</span> <span className="text-petal">this</span> <Marker delay={0.9}>project</Marker>
             </h2>
           </Reveal>
-          <Reveal delay={0.1} className="space-y-6 text-lg leading-relaxed text-blush/80 md:text-xl">
+          <Reveal delay={0.1} className="space-y-6 text-justify text-lg leading-relaxed text-blush/80 hyphens-auto md:text-xl">
             {project.about.map((paragraph, i) => (
               <p key={i}>
                 {/* odd segments of a `**` split are the bold phrases */}
