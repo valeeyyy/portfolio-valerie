@@ -21,7 +21,8 @@ export default function Home() {
           <Reveal className="mb-12">
             <SectionLabel>Services</SectionLabel>
             <h2 className="mt-4 text-5xl leading-[0.95] text-blush md:text-7xl">
-              How I can <Marker delay={0.9}>help.</Marker>
+              {/* two-tone: the lead-in in solid pink, the payoff word solid on the marker */}
+              <span className="text-petal">How I can</span> <Marker delay={0.9}>help.</Marker>
             </h2>
           </Reveal>
           <Services variant="compact" />

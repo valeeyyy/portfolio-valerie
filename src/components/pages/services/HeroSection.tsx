@@ -5,6 +5,7 @@ import { useRef } from "react";
 import LogoLoop, { type LogoItem } from "@/components/common/LogoLoop";
 import Marker from "@/components/ui/Marker";
 import Sparkles, { type SparkleSpot } from "@/components/ui/sparkles";
+import { outlineTextClass } from "@/lib/styles";
 
 // What the two roles cover, as an outlined marquee under the hero
 const offerings = ["Web Development", "UI/UX Design", "Responsive Websites", "Web Apps", "Wireframing", "Prototyping", "User Research"];
@@ -17,7 +18,12 @@ const serviceLogos: LogoItem[] = offerings.map((title) => ({
   ),
 }));
 
-const words = ["Design.", "Develop.", "Deliver."];
+// Solid pink, hollow pink, then solid on the marker stroke
+const words = [
+  { text: "Design.", className: "text-petal" },
+  { text: "Develop.", className: outlineTextClass },
+  { text: "Deliver.", className: "" },
+];
 
 // Same placement as the Projects heading, measured against the first screen: wide toward the screen
 // edges and above/below the copy, mirrored loosely left/right. Only the two outer top ones show on small
@@ -67,14 +73,14 @@ export default function ServicesHero() {
         <h1 className="text-[13vw] leading-[0.95] text-blush md:text-[8rem]">
           {words.map((w, i) => (
             <motion.span
-              key={w}
+              key={w.text}
               initial={{ opacity: 0, y: 60, rotateX: -80 }}
               animate={{ opacity: 1, y: 0, rotateX: 0 }}
               transition={{ duration: 0.9, delay: 0.15 * i, ease: [0.22, 1, 0.36, 1] }}
               style={{ transformPerspective: 600 }}
-              className="mr-[0.2em] inline-block last:mr-0"
+              className={`mr-[0.2em] inline-block last:mr-0 ${w.className}`}
             >
-              {i === words.length - 1 ? <Marker delay={1.3}>{w}</Marker> : w}
+              {i === words.length - 1 ? <Marker delay={1.3}>{w.text}</Marker> : w.text}
             </motion.span>
           ))}
         </h1>

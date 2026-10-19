@@ -6,13 +6,15 @@ import Project from "@/components/common/Project";
 import Marker from "@/components/ui/Marker";
 import Sparkles, { type SparkleSpot } from "@/components/ui/sparkles";
 import TornEdge from "@/components/ui/TornEdge";
+import { outlineTextClass } from "@/lib/styles";
 
-// "creation" gets the marker stroke once the title has assembled
+// Mixed treatments, all the same size: solid "From", hollow pink "concept", solid pink "to", and
+// "creation" solid on the marker stroke
 const titleWords = [
-  { text: "From", marked: false },
-  { text: "concept", marked: false },
-  { text: "to", marked: false },
-  { text: "creation", marked: true },
+  { text: "From", marked: false, className: "" },
+  { text: "concept", marked: false, className: outlineTextClass },
+  { text: "to", marked: false, className: "text-petal" },
+  { text: "creation", marked: true, className: "" },
 ];
 
 // Scattered wide around the heading, toward the screen edges and above/below the copy;
@@ -44,9 +46,10 @@ export default function ProjectsSection() {
                 animate={{ opacity: 1, y: 0, rotateX: 0 }}
                 transition={{ duration: 0.9, delay: 0.15 * i, ease: [0.22, 1, 0.36, 1] }}
                 style={{ transformPerspective: 600 }}
-                className="mr-[0.2em] inline-block last:mr-0"
+                className={`mr-[0.2em] inline-block last:mr-0 ${w.className}`}
               >
-                {w.marked ? <Marker delay={1.3}>{w.text}</Marker> : w.text}
+                {/* short delay: the word has nearly landed by the time it reads as fully on screen */}
+                {w.marked ? <Marker delay={0.35}>{w.text}</Marker> : w.text}
               </motion.span>
             ))}
           </h1>

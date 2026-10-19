@@ -4,6 +4,7 @@ import Services from "@/components/common/Services";
 import Marker from "@/components/ui/Marker";
 import TornEdge from "@/components/ui/TornEdge";
 import { Reveal, SectionLabel } from "@/components/ui/reveal";
+import { outlineTextClass } from "@/lib/styles";
 
 export default function ServicesSection() {
   return (
@@ -14,7 +15,8 @@ export default function ServicesSection() {
           <div>
             <SectionLabel>What I do</SectionLabel>
             <h2 className="mt-4 text-5xl leading-[0.95] text-blush md:text-7xl">
-              Design meets <Marker delay={0.9}>code.</Marker>
+              {/* hollow pink, solid pink, then solid on the marker stroke — all the same size */}
+              <span className={outlineTextClass}>Design</span> <span className="text-petal">meets</span> <Marker delay={0.9}>code.</Marker>
             </h2>
           </div>
         </Reveal>

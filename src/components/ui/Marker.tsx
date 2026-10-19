@@ -72,8 +72,8 @@ export default function Marker({ children, className, delay = 0.5 }: { children:
 
   return (
     <span ref={ref} className={cn("relative isolate inline-block whitespace-nowrap", className)}>
-      {/* from a little below the baseline to just under the cap line, starting a touch before the word */}
-      <motion.span aria-hidden style={{ scaleX }} className={cn(brushLayerClass, "absolute bottom-[-0.08em] left-[-0.13em] h-[0.75em] w-[calc(100%+0.15em)]")} />
+      {/* like the hero's "Valerie": from just under the baseline to about a fifth of the way down the capitals */}
+      <motion.span aria-hidden style={{ scaleX }} className={cn(brushLayerClass, "absolute bottom-[-0.02em] left-[-0.05em] h-[0.7em] w-[calc(100%+0.07em)]")} />
       {children}
     </span>
   );

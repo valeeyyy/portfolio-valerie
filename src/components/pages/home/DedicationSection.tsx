@@ -120,13 +120,23 @@ export function AboutSection() {
 /* ------------------------------------------------------------------ */
 
 /**
- * Where each polaroid rests on the board, its tilt and pin colour. Both are centred: phones and tablets
- * stack them in the middle of the top and bottom halves; desktops set them side by side, centred on
- * the board with a 2.5rem gap (each card is 18.5rem wide there).
+ * Where each polaroid rests on the board, its tilt and pin colour. They gather toward the middle with
+ * clear cork around them and a comfortable gap between them, so the tilted cards never bump: phones and
+ * tablets stack them above and below the centre (~60px apart, ~55px from the frame — the board heights
+ * are sized to the measured card heights); desktops set them side by side 3rem apart, the second a touch
+ * lower so they read as pinned by hand (each card is 18.5rem wide there).
  */
 const placements = [
-  { className: "left-1/2 top-1/4 -translate-x-1/2 -translate-y-1/2 lg:left-[calc(50%-19.75rem)] lg:top-1/2 lg:translate-x-0", tilt: -4, pin: "#e5484d" },
-  { className: "left-1/2 top-3/4 -translate-x-1/2 -translate-y-1/2 lg:left-[calc(50%+1.25rem)] lg:top-1/2 lg:translate-x-0", tilt: 3.5, pin: "#3e63dd" },
+  {
+    className: "left-1/2 top-[25.3%] -translate-x-1/2 -translate-y-1/2 sm:top-[26%] lg:left-[calc(50%-20rem)] lg:top-[48%] lg:translate-x-0",
+    tilt: -4,
+    pin: "#e5484d",
+  },
+  {
+    className: "left-1/2 top-[73.7%] -translate-x-1/2 -translate-y-1/2 sm:top-[74%] lg:left-[calc(50%+1.5rem)] lg:top-[53%] lg:translate-x-0",
+    tilt: 3.5,
+    pin: "#3e63dd",
+  },
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -168,7 +178,7 @@ function Polaroid({
       style={{ zIndex: z }}
       role="group"
       aria-label={`${award.title}, ${award.label} — drag to move`}
-      className={`absolute w-[min(14.5rem,74%)] cursor-grab touch-none select-none active:cursor-grabbing sm:w-[17.5rem] lg:w-[18.5rem] ${className}`}
+      className={`absolute w-[min(13.5rem,70%)] cursor-grab touch-none select-none active:cursor-grabbing sm:w-[17.5rem] lg:w-[18.5rem] ${className}`}
     >
       <PolaroidWiggle tilt={tilt}>
         <figure
@@ -182,7 +192,7 @@ function Polaroid({
           </span>
 
           <div className="relative aspect-[4/5] overflow-hidden bg-[#ddd5cc]">
-            <Image src={award.image} alt={award.title} fill draggable={false} sizes="(min-width: 1024px) 18.5rem, (min-width: 640px) 17.5rem, 14.5rem" className="pointer-events-none object-cover" />
+            <Image src={award.image} alt={award.title} fill draggable={false} sizes="(min-width: 1024px) 18.5rem, (min-width: 640px) 17.5rem, 13.5rem" className="pointer-events-none object-cover" />
           </div>
 
           <figcaption className="px-1 pt-3">
@@ -265,7 +275,7 @@ export function AwardsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.15 }}
             transition={{ duration: 0.8, ease }}
-            className="cork relative h-[64rem] overflow-hidden rounded-[1.75rem] border-[10px] border-cork-frame shadow-[inset_0_2px_10px_rgb(0_0_0/0.35),0_30px_60px_-30px_var(--shadow-strong)] sm:h-[66rem] lg:h-[44rem] md:border-[14px]"
+            className="cork relative h-[73rem] overflow-hidden rounded-[1.75rem] border-[10px] border-cork-frame shadow-[inset_0_2px_10px_rgb(0_0_0/0.35),0_30px_60px_-30px_var(--shadow-strong)] sm:h-[78rem] lg:h-[44rem] md:border-[14px]"
           >
             <div ref={board} aria-hidden className="pointer-events-none absolute inset-3 md:inset-5" />
             {awards.map((a, i) => (

@@ -26,9 +26,10 @@
   --accent-deep: #c8458a; /* the navbar CTA: deeper pink under white text */
   --accent-deep-ledge: #8a2a5c;
   --text-rose: #fbe4ee; /* light pink display text: the About copy */
-  /* the oval highlighter behind marked display words — the hero's "Valerie" (`ui/BrushMarker.tsx`) and every
-     `Marker` heading: a soft blob with a near-flat top and a bottom that sags on the left, stretched to its box */
-  --brush-pink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath fill='rgb(236,72,153)' fill-opacity='0.5' d='M1 8C4 4 10 3 16 3C30 3 40 3.5 53 3.5C66 3.5 78 3 90 3C104 3 116 .5 127 .5C140 .5 152 1 164 1.7C176 2.5 184 3.5 189 6C196 8 200 10 200 14L199.5 28C199.5 31 197.5 33 194 33C180 33.2 166 33.2 152 33.2C135 33.2 118 33.5 102 34.8C85 36.5 70 40 55.5 40C42 40 30 39.5 21 39C12 38.5 5 37.5 3 35.5C.5 32 0 26 0 21C0 15 0 11 1 8Z'/%3E%3C/svg%3E");
+  /* the highlighter blob behind marked display words — the hero's "Valerie" (`ui/BrushMarker.tsx`) and every
+     `Marker` heading: a soft wave along the top that swells highest just right of centre, a near-flat
+     bottom and rounded corners, stretched to its box */
+  --brush-pink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath fill='rgb(236,72,153)' fill-opacity='0.5' d='M2 9.5C3 6 8 5 14 4.8C20 4.5 24 4.2 28 4.2C36 4.2 42 6.5 48.6 6.5C56 6.5 62 6.2 70 6.2C78 6.2 84 4.5 90.6 4.2C98 3.5 104 2 111.5 1.5C118 1 126 .3 132.5 .3C140 .3 147 .8 153.5 1.5C161 2.5 168 3.8 174.4 4.9C181 6 187 6.5 191 7.2C196 8 199.5 9 199.6 11L200 29.5C200 33 198.5 36 195.4 37.2C185 38.5 175 39 164 39C146 39.3 128 39.7 111.5 39.7C90 39.8 70 40 48.6 40C35 40 20 40 8.8 40C5 40 2.5 38.5 1.5 35.7C.5 31 0 25 0 20.3C0 16 .8 12 2 9.5Z'/%3E%3C/svg%3E");
   /* solid highlighter colours for the About copy, used in turn: plum, mustard, slate blue */
   --hl-1: #7d3a5f;
   --hl-2: #7a6733;
@@ -62,7 +63,7 @@
   --slab: #e0d6c5;
   --accent-ledge: #c2417f;
   --text-rose: #2a2522;
-  --brush-pink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath fill='rgb(244,114,182)' fill-opacity='0.45' d='M1 8C4 4 10 3 16 3C30 3 40 3.5 53 3.5C66 3.5 78 3 90 3C104 3 116 .5 127 .5C140 .5 152 1 164 1.7C176 2.5 184 3.5 189 6C196 8 200 10 200 14L199.5 28C199.5 31 197.5 33 194 33C180 33.2 166 33.2 152 33.2C135 33.2 118 33.5 102 34.8C85 36.5 70 40 55.5 40C42 40 30 39.5 21 39C12 38.5 5 37.5 3 35.5C.5 32 0 26 0 21C0 15 0 11 1 8Z'/%3E%3C/svg%3E");
+  --brush-pink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath fill='rgb(244,114,182)' fill-opacity='0.45' d='M2 9.5C3 6 8 5 14 4.8C20 4.5 24 4.2 28 4.2C36 4.2 42 6.5 48.6 6.5C56 6.5 62 6.2 70 6.2C78 6.2 84 4.5 90.6 4.2C98 3.5 104 2 111.5 1.5C118 1 126 .3 132.5 .3C140 .3 147 .8 153.5 1.5C161 2.5 168 3.8 174.4 4.9C181 6 187 6.5 191 7.2C196 8 199.5 9 199.6 11L200 29.5C200 33 198.5 36 195.4 37.2C185 38.5 175 39 164 39C146 39.3 128 39.7 111.5 39.7C90 39.8 70 40 48.6 40C35 40 20 40 8.8 40C5 40 2.5 38.5 1.5 35.7C.5 31 0 25 0 20.3C0 16 .8 12 2 9.5Z'/%3E%3C/svg%3E");
   --hl-1: #f6bcd6;
   --hl-2: #ecd98f;
   --hl-3: #bccaf0;

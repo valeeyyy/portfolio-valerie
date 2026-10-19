@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import { ConnectButton, WHATSAPP_URL } from "@/components/layout/LetsTalk";
 import { TornEdge } from "@/components/ui/paper";
+import { outlineTextClass } from "@/lib/styles";
 
 const sitemap = [
   { href: "/", label: "Home" },
@@ -24,15 +25,14 @@ const contacts = [
 ];
 
 // Mixed treatments so the sign-off reads like a poster: solid words, hollow pink outlines, one solid pink
-const OUTLINE = "text-outline [--outline:var(--outline-accent)] [-webkit-text-stroke-width:1.5px] md:[-webkit-text-stroke-width:2px]";
 const headingLines = [
   [
     { text: "Have", className: "" },
     { text: "an", className: "" },
-    { text: "idea?", className: OUTLINE },
+    { text: "idea?", className: outlineTextClass },
   ],
   [
-    { text: "Let’s", className: OUTLINE },
+    { text: "Let’s", className: outlineTextClass },
     { text: "build", className: "" },
     { text: "it.", className: "text-petal" },
   ],

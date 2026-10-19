@@ -76,10 +76,10 @@ export default function ProjectsSection() {
       <div ref={runway} style={{ height: `calc(100svh + ${layout.distance}px)` }} className="relative">
         <div ref={viewport} className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden py-10 md:py-14">
           <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between">
-            {/* the last commit's treatment: solid "Selected", hollow pink "projects" (now on the oval stroke) */}
+            {/* solid pink "Selected", then "projects" hollow in off-white on the oval stroke */}
             <h2 className="text-[16vw] leading-[0.9] tracking-[0.005em] md:text-[5.5rem] lg:text-[6.5rem] xl:text-[7rem]">
-              <span className="text-blush">Selected</span>{" "}
-              <Marker delay={0.3} className="text-outline [--outline:var(--outline-accent)] [-webkit-text-stroke-width:1.5px]">
+              <span className="text-petal">Selected</span>{" "}
+              <Marker delay={0.3} className="text-outline [--outline:var(--text-blush)] [-webkit-text-stroke-width:1.5px] md:[-webkit-text-stroke-width:2px]">
                 projects
               </Marker>
             </h2>

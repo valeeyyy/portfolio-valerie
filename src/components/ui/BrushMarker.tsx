@@ -7,8 +7,10 @@ import { cn } from "@/lib/utils";
 
 /**
  * Oval highlighter (`--brush-pink`) behind the hero's "Valerie" — the swipe from the creative-portfolio
- * project. The stroke fills the span's text box, 72% of its height and sitting at 78% down, and grows
- * from the left. It is its own layer (scaled, not repainted), so it stays smooth over the huge outlined
+ * project. It covers most of the word: from about a fifth of the way down the capitals to just under
+ * the baseline (Anton's caps sit at ~30–78% of the text box), starting a hair left of the first letter
+ * and ending flush with the last (the right inset also absorbs the hero's `pr-[0.04em]`), growing from
+ * the left. It is its own layer (scaled, not repainted), so it stays smooth over the huge outlined
  * text.
  *
  * Draws itself each time it scrolls into view (after `delay`) and rubs out when it leaves. Pass `play`
@@ -24,7 +26,7 @@ export function Marker({ children, delay = 0.8, play, className }: { children: R
   return (
     // inline (not inline-block), so the stroke's box is the text's own content box
     <span ref={ref} className={cn("relative isolate mx-[-0.08em] px-[0.08em]", className)}>
-      <motion.span aria-hidden style={{ scaleX }} className={cn(brushLayerClass, "absolute inset-x-0 top-[21.84%] h-[72%]")} />
+      <motion.span aria-hidden style={{ scaleX }} className={cn(brushLayerClass, "absolute left-[0.035em] right-[0.11em] top-[35.5%] h-[45%]")} />
       {children}
     </span>
   );
