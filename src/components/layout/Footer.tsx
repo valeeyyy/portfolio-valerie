@@ -16,7 +16,6 @@ const sitemap = [
 const contacts = [
   { label: "Phone", value: "+62 813-5773-5533", href: WHATSAPP_URL },
   { label: "Email", value: "marsha.valerie.wibowo@gmail.com", href: "mailto:marsha.valerie.wibowo@gmail.com" },
-  { label: "Instagram", value: "@marshavalerie_", href: "https://www.instagram.com/marshavalerie_/" },
   {
     label: "LinkedIn",
     value: "Marsha Valerie Wibowo",
