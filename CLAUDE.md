@@ -51,7 +51,8 @@ There is no test suite.
 **Vendored React Bits components:** `common/LiquidEther.tsx`, `common/LogoLoop.tsx`, `ui/SplashCursor.tsx`, `ui/BlurText.tsx` and `ui/FoldText.tsx` come from the React Bits shadcn registry (`@react-bits` in `components.json`). They are kept close to upstream, with relaxed lint rules scoped to just these files in `eslint.config.mjs`. Gotchas:
 - Their effects re-initialise when array/object props change identity, so pass **module-level constants** for `colors`, `PALETTE` and `BACK_COLOR`.
 - Local patches to preserve when updating from upstream:
-  - `SplashCursor`: a `PALETTE` prop, proper listener/RAF cleanup, an idle sleep (the sim stops ~3s after the last pointer input and wakes on the next) and a backing store capped at 1x DPR.
+  - `SplashCursor`: a `PALETTE` prop, proper listener/RAF cleanup, an idle sleep (the sim stops ~3s after the last pointer input and wakes on the next; the first-input handlers call `wake()` rather than running a frame inside the event), passive input listeners and a backing store capped at 1x DPR.
+  - `LogoLoop`: its RAF loop only runs while the track is on screen (an `IntersectionObserver` in `useAnimationLoop`).
   - `LiquidEther`: output rendered at 1x DPR with antialiasing off; in `lightMode` the output shader emits straight (unpremultiplied) colour so the fluid doesn't grey a light page. (Currently unused.)
   - `BlurText`: replays on every viewport entry.
   - `FoldText` (`ui/FoldText.tsx`, GSAP): `trigger="scroll"` replays on every entry and resets on exit; in `char` mode a word's letters never wrap apart. It only folds back once the text has fully left the top of the screen (`end: 'bottom top'`), so a heading never vanishes while still visible. Its ScrollTrigger loses track of `position: sticky` text; for sticky text use `trigger="mount"` and re-key it on each `useInView` change.

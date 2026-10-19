@@ -1251,18 +1251,18 @@ export default function SplashCursor({
       const posY = scaleByPixelRatio(e.clientY);
       updatePointerDownData(pointer, -1, posX, posY);
       clickSplat(pointer);
-    }, { signal });
+    }, { signal, passive: true });
 
     function handleFirstMouseMove(e: MouseEvent) {
       const pointer = pointers[0];
       const posX = scaleByPixelRatio(e.clientX);
       const posY = scaleByPixelRatio(e.clientY);
       const color = generateColor();
-      updateFrame();
+      wake();
       updatePointerMoveData(pointer, posX, posY, color);
       document.body.removeEventListener('mousemove', handleFirstMouseMove);
     }
-    document.body.addEventListener('mousemove', handleFirstMouseMove, { signal });
+    document.body.addEventListener('mousemove', handleFirstMouseMove, { signal, passive: true });
 
     window.addEventListener('mousemove', e => {
       const pointer = pointers[0];
@@ -1270,7 +1270,7 @@ export default function SplashCursor({
       const posY = scaleByPixelRatio(e.clientY);
       const color = pointer.color;
       updatePointerMoveData(pointer, posX, posY, color);
-    }, { signal });
+    }, { signal, passive: true });
 
     function handleFirstTouchStart(e: TouchEvent) {
       const touches = e.targetTouches;
@@ -1278,12 +1278,12 @@ export default function SplashCursor({
       for (let i = 0; i < touches.length; i++) {
         const posX = scaleByPixelRatio(touches[i].clientX);
         const posY = scaleByPixelRatio(touches[i].clientY);
-        updateFrame();
+        wake();
         updatePointerDownData(pointer, touches[i].identifier, posX, posY);
       }
       document.body.removeEventListener('touchstart', handleFirstTouchStart);
     }
-    document.body.addEventListener('touchstart', handleFirstTouchStart, { signal });
+    document.body.addEventListener('touchstart', handleFirstTouchStart, { signal, passive: true });
 
     window.addEventListener(
       'touchstart',
@@ -1295,7 +1295,7 @@ export default function SplashCursor({
           const posY = scaleByPixelRatio(touches[i].clientY);
           updatePointerDownData(pointer, touches[i].identifier, posX, posY);
         }
-      }, { signal });
+      }, { signal, passive: true });
 
     window.addEventListener(
       'touchmove',
@@ -1307,7 +1307,7 @@ export default function SplashCursor({
           const posY = scaleByPixelRatio(touches[i].clientY);
           updatePointerMoveData(pointer, posX, posY, pointer.color);
         }
-      }, { signal });
+      }, { signal, passive: true });
 
     for (const type of ['mousedown', 'mousemove', 'touchstart', 'touchmove'] as const) {
       window.addEventListener(type, wake, { signal, passive: true });
@@ -1319,7 +1319,7 @@ export default function SplashCursor({
       for (let i = 0; i < touches.length; i++) {
         updatePointerUpData(pointer);
       }
-    }, { signal });
+    }, { signal, passive: true });
 
     return () => {
       disposed = true;

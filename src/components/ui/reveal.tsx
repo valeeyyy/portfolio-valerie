@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { memo, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useMarkerDraw } from "@/components/ui/Marker";
 import { cn } from "@/lib/utils";
 
@@ -74,29 +74,17 @@ export function ScrollRevealText({
   // a long range (from entering low on the screen to its end passing the upper third), so the words
   // light up gradually, a few at a time, as you scroll
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.95", "end 0.3"] });
-  const words = text.split(" ");
-  const cleaned = words.map(cleanWord);
   const lineEnds = useLineEnds(ref);
-
-  // the phrase each highlighted word belongs to, and its place in it
-  const marks = new Map<number, { phrase: number; index: number; length: number; end: number }>();
-  let phraseCount = 0;
-  for (const phrase of highlight) {
-    const target = phrase.split(" ").map(cleanWord);
-    for (let i = 0; i + target.length <= cleaned.length; i++) {
-      if (!target.every((t, j) => cleaned[i + j] === t)) continue;
-      const end = (i + target.length) / words.length;
-      target.forEach((_, j) => marks.set(i + j, { phrase: phraseCount, index: j, length: target.length, end }));
-      phraseCount++;
-    }
-  }
+  // `highlight` is usually an inline array, so key the memo on its contents
+  const highlightKey = highlight.join("\n");
+  const { words, marks } = useMemo(() => findMarks(text, highlightKey ? highlightKey.split("\n") : []), [text, highlightKey]);
 
   return (
     <p ref={ref} className={cn("flex flex-wrap", className)}>
       {words.map((word, i) => {
         const mark = marks.get(i);
         return (
-          <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
+          <Word key={i} progress={scrollYProgress} from={i / words.length} to={(i + 1) / words.length}>
             {mark && (
               <HighlightPiece
                 progress={scrollYProgress}
@@ -112,6 +100,24 @@ export function ScrollRevealText({
       })}
     </p>
   );
+}
+
+/** The paragraph's words, and for each highlighted word the phrase it belongs to and its place in it. */
+function findMarks(text: string, highlight: string[]) {
+  const words = text.split(" ");
+  const cleaned = words.map(cleanWord);
+  const marks = new Map<number, { phrase: number; index: number; length: number; end: number }>();
+  let phraseCount = 0;
+  for (const phrase of highlight) {
+    const target = phrase.split(" ").map(cleanWord);
+    for (let i = 0; i + target.length <= cleaned.length; i++) {
+      if (!target.every((t, j) => cleaned[i + j] === t)) continue;
+      const end = (i + target.length) / words.length;
+      target.forEach((_, j) => marks.set(i + j, { phrase: phraseCount, index: j, length: target.length, end }));
+      phraseCount++;
+    }
+  }
+  return { words, marks };
 }
 
 /** Indices of the words that end a line in the wrapped paragraph, re-measured whenever it resizes. */
@@ -133,9 +139,9 @@ function useLineEnds(ref: RefObject<HTMLParagraphElement | null>) {
   return ends;
 }
 
-function Word({ children, progress, range }: { children: ReactNode; progress: MotionValue<number>; range: [number, number] }) {
-  const opacity = useTransform(progress, range, [0.12, 1]);
-  const y = useTransform(progress, range, [8, 0]);
+function Word({ children, progress, from, to }: { children: ReactNode; progress: MotionValue<number>; from: number; to: number }) {
+  const opacity = useTransform(progress, [from, to], [0.12, 1]);
+  const y = useTransform(progress, [from, to], [8, 0]);
   return (
     <span className="relative isolate mr-[0.25em] mt-[0.1em]">
       <motion.span style={{ opacity, y }} className="relative inline-block">
@@ -149,7 +155,7 @@ function Word({ children, progress, range }: { children: ReactNode; progress: Mo
  * One word's share of a phrase's highlighter. Inner pieces reach across the following space so the
  * phrase reads as one stroke; only the ends (`first` / `last`, of the phrase or of a line) are rounded.
  */
-function HighlightPiece({
+const HighlightPiece = memo(function HighlightPiece({
   progress,
   index,
   end,
@@ -167,7 +173,10 @@ function HighlightPiece({
   // the phrase is fully lit once progress passes its last word (0.999: a phrase ending the paragraph never quite reaches 1)
   const at = Math.min(end, 0.999);
   const [lit, setLit] = useState(() => progress.get() >= at);
-  useMotionValueEvent(progress, "change", (v) => setLit(v >= at));
+  // only touch React state when the phrase actually lights up or goes dark, not on every scroll frame
+  useMotionValueEvent(progress, "change", (v) => {
+    if (v >= at !== lit) setLit(v >= at);
+  });
 
   const clipPath = useMarkerDraw(lit, { delay: 0.1 + index * WORD_DRAW, duration: WORD_DRAW, ease: "linear" });
 
@@ -188,4 +197,4 @@ function HighlightPiece({
       )}
     />
   );
-}
+});

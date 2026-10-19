@@ -2,7 +2,7 @@
 
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "@/types/projects.md";
 import { BrowserFrame, ProjectBadge } from "@/components/common/Project";
@@ -54,20 +54,28 @@ export default function ProjectsSection() {
   // the runway is one screen plus the track's travel, so one px scrolled moves the track one px
   const { scrollYProgress } = useScroll({ target: runway, offset: ["start start", "end end"] });
   const x = useTransform(scrollYProgress, (p) => -p * layout.distance);
+  // only touch React state when an end is reached or left, not on every scroll frame
   useMotionValueEvent(scrollYProgress, "change", (p) => {
-    setAtStart(p < 0.01);
-    setAtEnd(p > 0.99);
+    if (p < 0.01 !== atStart) setAtStart(p < 0.01);
+    if (p > 0.99 !== atEnd) setAtEnd(p > 0.99);
   });
 
   // progress bar: the thumb is the visible share of the track
   const thumb = layout.width && layout.distance ? (layout.width / (layout.width + layout.distance)) * 100 : 100;
-  const thumbLeft = useTransform(scrollYProgress, (p) => `${p * (100 - thumb)}%`);
+  // slid with a transform rather than `left`, so it never triggers layout: the same offset (p × the
+  // free share of the bar), expressed as a percentage of the thumb's own width
+  const thumbX = useTransform(scrollYProgress, (p) => `${(p * (100 - thumb) * 100) / thumb}%`);
 
   /** Scroll the page (and so the track) by one card. */
-  const step = (dir: 1 | -1) => {
-    const [a, b] = layout.cards;
-    if (a) scrollByY(dir * (b ? b.left - a.left : a.width));
-  };
+  const step = useCallback(
+    (dir: 1 | -1) => {
+      const [a, b] = layout.cards;
+      if (a) scrollByY(dir * (b ? b.left - a.left : a.width));
+    },
+    [layout.cards]
+  );
+  const prev = useCallback(() => step(-1), [step]);
+  const next = useCallback(() => step(1), [step]);
 
   return (
     <section id="work" className="relative bg-deep pb-16 pt-20 md:pb-24 md:pt-28">
@@ -96,13 +104,13 @@ export default function ProjectsSection() {
               ))}
             </motion.div>
 
-            <ArrowButton side="left" disabled={atStart} onClick={() => step(-1)} />
-            <ArrowButton side="right" disabled={atEnd} onClick={() => step(1)} />
+            <ArrowButton side="left" disabled={atStart} onClick={prev} />
+            <ArrowButton side="right" disabled={atEnd} onClick={next} />
           </div>
 
           {/* how far along the track you are */}
           <div aria-hidden className="relative mx-auto mt-6 h-0.5 w-[min(28rem,60vw)] overflow-hidden rounded-full bg-tint/10 md:mt-8">
-            <motion.span style={{ left: thumbLeft, width: `${thumb}%` }} className="absolute inset-y-0 rounded-full bg-blush/60" />
+            <motion.span style={{ x: thumbX, width: `${thumb}%` }} className="absolute inset-y-0 left-0 rounded-full bg-blush/60" />
           </div>
         </div>
       </div>
@@ -110,7 +118,7 @@ export default function ProjectsSection() {
   );
 }
 
-function ArrowButton({ side, disabled, onClick }: { side: "left" | "right"; disabled: boolean; onClick: () => void }) {
+const ArrowButton = memo(function ArrowButton({ side, disabled, onClick }: { side: "left" | "right"; disabled: boolean; onClick: () => void }) {
   const Icon = side === "left" ? ArrowLeft : ArrowRight;
   return (
     <button
@@ -126,7 +134,7 @@ function ArrowButton({ side, disabled, onClick }: { side: "left" | "right"; disa
       <Icon className="size-5" />
     </button>
   );
-}
+});
 
 /** A card's turn and depth from where its centre currently sits across the screen (-1 left edge … 1 right edge). */
 function useDrumTransform(x: MotionValue<number>, layout: Layout, index: number) {
@@ -144,7 +152,7 @@ function useDrumTransform(x: MotionValue<number>, layout: Layout, index: number)
   return { rotateY, scale };
 }
 
-function ProjectCard({ project, x, layout, index }: { project: Project; x: MotionValue<number>; layout: Layout; index: number }) {
+const ProjectCard = memo(function ProjectCard({ project, x, layout, index }: { project: Project; x: MotionValue<number>; layout: Layout; index: number }) {
   const caseStudy = `/projects/${project.slug}`;
   const { rotateY, scale } = useDrumTransform(x, layout, index);
 
@@ -181,4 +189,4 @@ function ProjectCard({ project, x, layout, index }: { project: Project; x: Motio
       </div>
     </motion.article>
   );
-}
+});

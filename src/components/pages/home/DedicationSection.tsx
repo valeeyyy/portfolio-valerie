@@ -27,10 +27,17 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   const decimals = Number.isInteger(value) ? 0 : 1;
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { amount: 0.6 });
+  const number = useRef<HTMLSpanElement>(null);
   const count = useMotionValue(0);
-  const [display, setDisplay] = useState(0);
 
-  useEffect(() => count.on("change", (v) => setDisplay(v)), [count]);
+  // written straight to the DOM, so counting doesn't re-render React on every frame
+  useEffect(
+    () =>
+      count.on("change", (v) => {
+        if (number.current) number.current.textContent = v.toFixed(decimals);
+      }),
+    [count, decimals]
+  );
   useEffect(() => {
     const controls = animate(count, inView ? value : 0, { duration: inView ? 1.6 : 0.3, ease: [0.22, 1, 0.36, 1] });
     return () => controls.stop();
@@ -38,7 +45,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
   return (
     <span ref={ref} className="tabular-nums">
-      {display.toFixed(decimals)}
+      <span ref={number}>{(0).toFixed(decimals)}</span>
       {suffix}
     </span>
   );

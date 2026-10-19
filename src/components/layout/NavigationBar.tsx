@@ -75,29 +75,30 @@ export default function NavigationBar() {
   }, []);
   useEffect(() => clearHistoryNavigation(), [pathname]);
 
-  // Top ↔ pill. setState bails out when the boolean doesn't change, so this only re-renders on a flip.
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > PILL_THRESHOLD);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Scroll-scrubbed fade toward the marker (re-queried per route), or toward the fallback anchor.
+  // Top ↔ pill, plus the scroll-scrubbed fade toward the marker (re-queried per route) or the fallback
+  // anchor. Scroll events can outnumber frames, so the layout read runs at most once per frame;
+  // setState bails out when the value doesn't change, so this only re-renders on a flip.
   useEffect(() => {
     const target = document.querySelector<HTMLElement>("[data-nav-fade]");
+    let raf = 0;
     const update = () => {
+      raf = 0;
+      setScrolled(window.scrollY > PILL_THRESHOLD);
       const top = target ? target.getBoundingClientRect().top : window.innerHeight * FALLBACK_ANCHOR - window.scrollY;
       const progress = Math.min(1, Math.max(0, (FADE_START - top) / (FADE_START - FADE_END)));
       fade.set(progress);
       if (progress >= 1) setMenuOpen(false);
     };
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
     update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
   }, [pathname, fade]);
 
