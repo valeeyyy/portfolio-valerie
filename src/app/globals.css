@@ -205,6 +205,46 @@ body {
   color: var(--text-blush);
 }
 
+/* Custom cursor: a cloud of stars (public/images/cursor/), whose stars smile with their eyes shut over
+   anything clickable or draggable. Native CSS cursors are drawn by the OS, so they never lag or cost a
+   frame; the SplashCursor fluid still trails behind. Hotspot = the image's centre (22 14 of 44×27);
+   the @2x files keep it crisp on retina screens. Mouse/trackpad only: touch screens show no cursor. */
+:root {
+  --cursor: url("/images/cursor/cloud.png") 22 14, auto;
+  --cursor-hover: url("/images/cursor/cloud-happy.png") 22 14, pointer;
+}
+@supports (cursor: -webkit-image-set(url("/images/cursor/cloud.png") 1x) 0 0, auto) {
+  :root {
+    --cursor: -webkit-image-set(url("/images/cursor/cloud.png") 1x, url("/images/cursor/cloud@2x.png") 2x) 22 14, auto;
+    --cursor-hover: -webkit-image-set(url("/images/cursor/cloud-happy.png") 1x, url("/images/cursor/cloud-happy@2x.png") 2x) 22 14, pointer;
+  }
+}
+@supports (cursor: image-set(url("/images/cursor/cloud.png") 1x) 0 0, auto) {
+  :root {
+    --cursor: image-set(url("/images/cursor/cloud.png") 1x, url("/images/cursor/cloud@2x.png") 2x) 22 14, auto;
+    --cursor-hover: image-set(url("/images/cursor/cloud-happy.png") 1x, url("/images/cursor/cloud-happy@2x.png") 2x) 22 14, pointer;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  html,
+  button:disabled {
+    cursor: var(--cursor);
+  }
+
+  /* unlayered, so it also beats Tailwind's cursor-* utilities (the draggable polaroids' cursor-grab) */
+  a[href],
+  button:not(:disabled),
+  [role="button"],
+  label[for],
+  summary,
+  select,
+  .cursor-pointer,
+  .cursor-grab,
+  .cursor-grabbing {
+    cursor: var(--cursor-hover);
+  }
+}
+
 /* Thin themed scrollbar */
 * {
   scrollbar-width: thin;
