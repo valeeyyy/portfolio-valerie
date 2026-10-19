@@ -19,7 +19,7 @@ export function DetailTitle({ title, className }: { title: string; className?: s
   return (
     <h1 aria-label={title} className={className}>
       {words.map((word, wi) => (
-        <span key={wi} aria-hidden className="mr-[0.22em] inline-flex overflow-hidden pb-[0.06em] last:mr-0">
+        <span key={wi} aria-hidden className="mr-[0.22em] inline-flex overflow-hidden pb-[0.1em] last:mr-0">
           {Array.from(word).map((char, ci) => {
             const i = n++;
             return (
@@ -65,10 +65,10 @@ export function RevealImage({
     <motion.div initial="hidden" whileInView="shown" viewport={{ once: false, amount: 0.25 }} className={cn("relative", className)}>
       <motion.div
         variants={{
-          hidden: { clipPath: "inset(100% 0% 0% 0% round 2rem)" },
-          shown: { clipPath: "inset(0% 0% 0% 0% round 2rem)", transition: { duration: 1.2, delay, ease } },
+          hidden: { clipPath: "inset(100% 0% 0% 0% round 1.25rem)" },
+          shown: { clipPath: "inset(0% 0% 0% 0% round 1.25rem)", transition: { duration: 1.2, delay, ease } },
         }}
-        className="absolute inset-0 overflow-hidden rounded-[2rem] border border-tint/10 bg-surface-2"
+        className="absolute inset-0 overflow-hidden rounded-[1.25rem] border border-line bg-surface-2 shadow-[0_24px_50px_-28px_var(--shadow-strong)]"
       >
         <motion.div
           variants={{ hidden: { scale: 1.25 }, shown: { scale: 1, transition: { duration: 1.6, delay, ease } } }}

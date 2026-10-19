@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import Link from "next/link";
 import { ConnectButton, WHATSAPP_URL } from "@/components/layout/LetsTalk";
+import { TornEdge } from "@/components/ui/paper";
 
 const sitemap = [
   { href: "/", label: "Home" },
@@ -22,41 +23,46 @@ const contacts = [
   },
 ];
 
-// Same word treatment as "Design. Develop. Deliver." on the Services hero: blush → outline → gradient
+// Mixed treatments so the sign-off reads like a poster: solid words, hollow pink outlines, one solid pink
+const OUTLINE = "text-outline [--outline:var(--outline-accent)] [-webkit-text-stroke-width:1.5px] md:[-webkit-text-stroke-width:2px]";
 const headingLines = [
-  ["Have", "an", "idea?"],
-  ["Let’s", "build", "it."],
-];
-const wordStyle = [
-  "text-blush",
-  "text-outline [--outline:var(--outline-accent)] [-webkit-text-stroke-width:1.5px]",
-  "text-gradient animate-gradient",
+  [
+    { text: "Have", className: "" },
+    { text: "an", className: "" },
+    { text: "idea?", className: OUTLINE },
+  ],
+  [
+    { text: "Let’s", className: OUTLINE },
+    { text: "build", className: "" },
+    { text: "it.", className: "text-petal" },
+  ],
 ];
 
 const linkClass = "text-blush/80 decoration-petal decoration-1 underline-offset-[6px] transition-colors hover:text-blush hover:underline";
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-tint/10 bg-surface-2">
+    <footer className="relative bg-surface">
+      <TornEdge tone="surface" variant={1} />
       <div className="mx-auto grid max-w-7xl gap-14 px-6 pb-14 pt-20 md:grid-cols-2 lg:grid-cols-[1.7fr_0.6fr_1fr] lg:gap-12 lg:pt-24">
         {/* Heading + CTA */}
         <div className="md:col-span-2 lg:col-span-1">
-          <h2 className="text-[13vw] leading-[1.05] tracking-[0.005em] md:text-7xl xl:text-[5.5rem]">
+          <h2 className="text-[12vw] leading-[1.02] text-blush md:text-7xl xl:text-[5.5rem]">
             {headingLines.map((line, li) => (
               <span key={li} className="block">
-                {line.map((word, wi) => {
+                {line.map(({ text, className }, wi) => {
                   const i = li * line.length + wi;
                   return (
                     <motion.span
-                      key={word}
+                      key={text}
                       initial={{ opacity: 0, y: 60, rotateX: -80 }}
                       whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
                       viewport={{ once: false, amount: 0.6 }}
                       transition={{ duration: 0.9, delay: 0.15 * i, ease: [0.22, 1, 0.36, 1] }}
                       style={{ transformPerspective: 600 }}
-                      className={`mr-[0.18em] inline-block ${wordStyle[wi]}`}
+                      className={`mr-[0.2em] inline-block ${className}`}
                     >
-                      {word}
+                      {text}
                     </motion.span>
                   );
                 })}
@@ -70,7 +76,7 @@ export default function Footer() {
 
         {/* Discover */}
         <nav aria-label="Footer">
-          <p className="mb-5 font-display text-2xl uppercase tracking-tight text-blush">Discover</p>
+          <p className="mb-5 font-display text-2xl text-blush">Discover</p>
           <ul className="space-y-3">
             {sitemap.map((l) => (
               <li key={l.href}>
@@ -84,11 +90,11 @@ export default function Footer() {
 
         {/* Get in touch */}
         <div>
-          <p className="mb-5 font-display text-2xl uppercase tracking-tight text-blush">Get in touch</p>
+          <p className="mb-5 font-display text-2xl text-blush">Get in touch</p>
           <ul className="space-y-4">
             {contacts.map((c) => (
               <li key={c.label}>
-                <p className="text-[0.7rem] uppercase tracking-[0.2em] text-petal">{c.label}</p>
+                <p className="text-xs font-medium uppercase tracking-[0.15em] text-petal">{c.label}</p>
                 <a
                   href={c.href}
                   {...(c.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}

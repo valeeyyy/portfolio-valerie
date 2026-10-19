@@ -1,120 +1,184 @@
 "use client";
 
-import Image from "next/image";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "@/types/projects.md";
-import { Magnetic } from "@/components/layout/LetsTalk";
-import { ProjectBadge } from "@/components/common/Project";
-import { Reveal } from "@/components/ui/reveal";
+import { BrowserFrame, ProjectBadge } from "@/components/common/Project";
+import Marker from "@/components/ui/Marker";
+import { TornEdge } from "@/components/ui/paper";
+import { scrollByY } from "@/lib/scroll";
+import { ghostButtonClass } from "@/lib/styles";
+import { cn } from "@/lib/utils";
+
+// Track inset that lines the first card up with the page content column's left edge (max-w-6xl + px-6)
+const INSET = "max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem))";
+// Cards whose centre sits within this share of the half-width from the middle stay flat; beyond it they turn
+const FLAT_ZONE = 0.55;
+// How far a card at the very edge of the screen is turned (deg), with its outer edge swung toward you
+const EDGE_TURN = 34;
+
+type Layout = { width: number; distance: number; cards: { left: number; width: number }[] };
 
 /**
- * Case-study deck: every card sticks a header's height lower than the one before it, so the
- * next card slides over the previous one and leaves only its header row (number, title, link) peeking out.
- * `--peek` is that header height and drives both the header row and the sticky offsets.
+ * "Selected projects": the featured case studies as browser-window cards on a horizontal track that
+ * is driven by vertical scrolling. The section pins (sticky) for as long as the track takes to travel,
+ * so scrolling down slides the cards sideways and scrolling up slides them back. Cards curve away like
+ * the inside of a drum: flat in the middle, turning toward you as they near either edge. A thin bar
+ * shows how far along the track you are; the arrow buttons scroll the page by one card.
  */
 export default function ProjectsSection() {
   const featured = projects.filter((p) => p.featured);
+  const runway = useRef<HTMLDivElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const [layout, setLayout] = useState<Layout>({ width: 0, distance: 0, cards: [] });
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+
+  // measure the track (and each card's place on it) whenever the viewport or the cards resize
+  useEffect(() => {
+    const v = viewport.current;
+    const t = track.current;
+    if (!v || !t) return;
+    const observer = new ResizeObserver(() => {
+      const cards = Array.from(t.children, (c) => ({ left: (c as HTMLElement).offsetLeft, width: (c as HTMLElement).offsetWidth }));
+      setLayout({ width: v.clientWidth, distance: Math.max(0, t.scrollWidth - v.clientWidth), cards });
+    });
+    observer.observe(v);
+    observer.observe(t);
+    return () => observer.disconnect();
+  }, []);
+
+  // the runway is one screen plus the track's travel, so one px scrolled moves the track one px
+  const { scrollYProgress } = useScroll({ target: runway, offset: ["start start", "end end"] });
+  const x = useTransform(scrollYProgress, (p) => -p * layout.distance);
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    setAtStart(p < 0.01);
+    setAtEnd(p > 0.99);
+  });
+
+  // progress bar: the thumb is the visible share of the track
+  const thumb = layout.width && layout.distance ? (layout.width / (layout.width + layout.distance)) * 100 : 100;
+  const thumbLeft = useTransform(scrollYProgress, (p) => `${p * (100 - thumb)}%`);
+
+  /** Scroll the page (and so the track) by one card. */
+  const step = (dir: 1 | -1) => {
+    const [a, b] = layout.cards;
+    if (a) scrollByY(dir * (b ? b.left - a.left : a.width));
+  };
 
   return (
-    <section id="work" className="relative bg-deep px-4 pb-12 pt-16 [--peek:5rem] [--stack-top:1.5rem] md:pb-16 md:pt-24 md:[--peek:6rem]">
-      <Reveal className="mx-auto flex max-w-6xl flex-col items-center text-center">
-        <h2 className="text-[16vw] leading-[0.9] tracking-[0.005em] md:text-[7.5rem]">
-          <span className="text-blush">Selected</span>{" "}
-          <span className="text-outline [--outline:var(--outline-accent)] [-webkit-text-stroke-width:1.5px]">projects</span>
-        </h2>
-      </Reveal>
+    <section id="work" className="relative bg-deep pb-16 pt-20 md:pb-24 md:pt-28">
+      <TornEdge tone="deep" variant={1} />
 
-      <div className="mx-auto mt-14 max-w-6xl md:mt-20">
-        {featured.map((project, i) => (
-          <ProjectCard key={project.slug} project={project} index={i} />
-        ))}
-        {/* lets the full stack hold for a beat before it scrolls away together */}
-        <div aria-hidden className="h-[15vh]" />
-      </div>
+      <div ref={runway} style={{ height: `calc(100svh + ${layout.distance}px)` }} className="relative">
+        <div ref={viewport} className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden py-10 md:py-14">
+          <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 md:flex-row md:items-end md:justify-between">
+            {/* the last commit's treatment: solid "Selected", hollow pink "projects" (now on the oval stroke) */}
+            <h2 className="text-[16vw] leading-[0.9] tracking-[0.005em] md:text-[5.5rem] lg:text-[6.5rem] xl:text-[7rem]">
+              <span className="text-blush">Selected</span>{" "}
+              <Marker delay={0.3} className="text-outline [--outline:var(--outline-accent)] [-webkit-text-stroke-width:1.5px]">
+                projects
+              </Marker>
+            </h2>
+            <Link href="/projects" className={`self-start px-6 py-3.5 md:self-auto ${ghostButtonClass}`}>
+              View all projects
+              <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Link>
+          </div>
 
-      <div className="mt-16 flex justify-center">
-        <Magnetic>
-          <Link
-            href="/projects"
-            className="group relative inline-flex items-center overflow-hidden rounded-full bg-[linear-gradient(110deg,#d946ef,#ec4899,#be185d,#d946ef)] bg-[length:250%_auto] px-8 py-4 text-lg font-semibold text-on-accent shadow-[0_0_40px_-8px_rgb(217_70_239/0.7)] transition-[background-position,box-shadow] duration-700 hover:bg-right hover:shadow-[0_0_60px_-6px_rgb(217_70_239/0.9)]"
-          >
-            {/* same shimmer sweep as the Let's Connect button */}
-            <span aria-hidden className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
-            <span className="relative">View all projects</span>
-          </Link>
-        </Magnetic>
+          <div className="relative mt-8 md:mt-12">
+            <motion.div ref={track} style={{ x, paddingInline: INSET }} className="flex w-max gap-5 py-4 md:gap-8">
+              {featured.map((project, i) => (
+                <ProjectCard key={project.slug} project={project} x={x} layout={layout} index={i} />
+              ))}
+            </motion.div>
+
+            <ArrowButton side="left" disabled={atStart} onClick={() => step(-1)} />
+            <ArrowButton side="right" disabled={atEnd} onClick={() => step(1)} />
+          </div>
+
+          {/* how far along the track you are */}
+          <div aria-hidden className="relative mx-auto mt-6 h-0.5 w-[min(28rem,60vw)] overflow-hidden rounded-full bg-tint/10 md:mt-8">
+            <motion.span style={{ left: thumbLeft, width: `${thumb}%` }} className="absolute inset-y-0 rounded-full bg-blush/60" />
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const caseStudy = `/projects/${project.slug}`;
-
+function ArrowButton({ side, disabled, onClick }: { side: "left" | "right"; disabled: boolean; onClick: () => void }) {
+  const Icon = side === "left" ? ArrowLeft : ArrowRight;
   return (
-    <article
-      style={{ top: `calc(var(--stack-top) + ${index} * var(--peek))` }}
-      // Spacing goes on top of the *next* card: a bottom margin would count against the sticky constraint
-      // and shove earlier cards up out of their offsets once the deck nears its end
-      className={`sticky overflow-hidden rounded-3xl border border-tint/25 bg-background ${index > 0 ? "mt-[22vh]" : ""}`}
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={side === "left" ? "Previous project" : "Next project"}
+      className={cn(
+        "absolute top-[38%] z-10 hidden size-12 -translate-y-1/2 place-items-center rounded-full border border-line bg-surface-2 text-blush shadow-[0_10px_24px_-10px_var(--shadow-strong)] transition-[opacity,background-color,color] duration-300 hover:bg-accent hover:text-on-accent disabled:pointer-events-none disabled:opacity-0 md:grid",
+        side === "left" ? "left-4 lg:left-8" : "right-4 lg:right-8"
+      )}
     >
-      {/* header row — exactly --peek tall, so it's what stays visible once the next card covers this one.
-          Same information style as the Projects page cards: title and details link. */}
-      <header className="flex h-[var(--peek)] items-center justify-between gap-4 px-5 md:px-8">
-        <div className="flex min-w-0 items-center gap-4 md:gap-6">
-          <span className="font-display text-gradient text-3xl leading-none md:text-[3.25rem]">{String(index + 1).padStart(2, "0")}</span>
-          <div className="min-w-0">
-            <h3 className="truncate text-3xl leading-none tracking-[0.005em] text-blush md:text-[3.25rem]">{project.title}</h3>
-          </div>
-        </div>
-        <Link
-          href={caseStudy}
-          className="group/link inline-flex shrink-0 items-center gap-3 text-sm font-medium text-blush/90 transition-colors hover:text-petal"
-        >
-          <span className="hidden underline-offset-4 group-hover/link:underline sm:inline">View Project Details</span>
-          <span className="underline-offset-4 group-hover/link:underline sm:hidden">Details</span>
-          <span aria-hidden className="relative flex h-3 w-8 items-center transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:w-14">
-            <span className="h-px w-full bg-current" />
-            <span className="absolute right-0 size-2 rotate-45 border-r border-t border-current" />
-          </span>
-        </Link>
-      </header>
-      <p className="line-clamp-2 px-5 pb-4 text-[15px] leading-relaxed text-blush/75 md:px-8">{project.tagline}</p>
-
-      {/* one full-width landscape shot */}
-      <Link href={caseStudy} aria-label={`${project.title} — case study`} className="block px-3 pb-3 md:px-4 md:pb-4">
-        <GridImage
-          src={project.cover}
-          alt={project.title}
-          sizes="(min-width: 1152px) 72rem, 100vw"
-          badge={project.badge}
-          position={project.coverPosition}
-          className="h-[clamp(14rem,58vh,34rem)]"
-        />
-      </Link>
-    </article>
+      <Icon className="size-5" />
+    </button>
   );
 }
 
-function GridImage({
-  src,
-  alt,
-  sizes,
-  badge,
-  position,
-  className = "",
-}: {
-  src: string;
-  alt: string;
-  sizes: string;
-  badge?: string;
-  position?: string;
-  className?: string;
-}) {
+/** A card's turn and depth from where its centre currently sits across the screen (-1 left edge … 1 right edge). */
+function useDrumTransform(x: MotionValue<number>, layout: Layout, index: number) {
+  const reduce = useReducedMotion();
+  const card = layout.cards[index];
+  const position = useTransform(x, (offset) => {
+    if (!card || !layout.width) return 0;
+    const half = layout.width / 2;
+    return (card.left + card.width / 2 + offset - half) / half;
+  });
+  // flat inside the middle zone, then turning harder toward the edges (outer edge swung toward you)
+  const bend = (p: number) => Math.sign(p) * Math.min(1.4, Math.max(0, Math.abs(p) - FLAT_ZONE) / (1 - FLAT_ZONE));
+  const rotateY = useTransform(position, (p) => (reduce ? 0 : -bend(p) * EDGE_TURN));
+  const scale = useTransform(position, (p) => (reduce ? 1 : 1 - Math.abs(bend(p)) * 0.08));
+  return { rotateY, scale };
+}
+
+function ProjectCard({ project, x, layout, index }: { project: Project; x: MotionValue<number>; layout: Layout; index: number }) {
+  const caseStudy = `/projects/${project.slug}`;
+  const { rotateY, scale } = useDrumTransform(x, layout, index);
+
   return (
-    <div className={`group relative overflow-hidden rounded-2xl bg-surface-2 ${className}`}>
-      <Image src={src} alt={alt} fill sizes={sizes} style={{ objectPosition: position }} className="object-cover transition-transform duration-700 group-hover:scale-105" />
-      {badge && <ProjectBadge label={badge} />}
-    </div>
+    <motion.article
+      style={{ rotateY, scale, transformPerspective: 1400 }}
+      className={cn(
+        "group w-[82vw] shrink-0 sm:w-[70vw]",
+        // md+: two cards fill the content column (its width minus one gap, halved); on short screens they
+        // shrink so the pinned header, cards and progress bar all fit in one screen
+        "md:w-[min(calc((min(100vw,72rem)-3rem-2rem)/2),calc(160svh-43rem))]"
+      )}
+    >
+      <div className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5">
+        <Link href={caseStudy} aria-label={`${project.title} — case study`} className="block">
+          <BrowserFrame project={project} sizes="(min-width: 768px) 34rem, (min-width: 640px) 70vw, 82vw" />
+        </Link>
+
+        <div className="mt-5 flex items-start justify-between gap-4 px-1">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
+            <h3 className="text-2xl leading-tight text-blush transition-colors duration-300 group-hover:text-petal md:text-3xl">{project.title}</h3>
+            {project.badge && <ProjectBadge label={project.badge} />}
+          </div>
+          <Link
+            href={caseStudy}
+            className="inline-flex shrink-0 items-center gap-1 pt-1.5 text-sm font-medium text-mauve underline-offset-4 transition-colors hover:text-petal hover:underline"
+          >
+            <span className="hidden sm:inline">View Project Details</span>
+            <span className="sm:hidden">Details</span>
+            <ArrowUpRight className="size-4" />
+          </Link>
+        </div>
+        <p className="mt-2 line-clamp-2 px-1 text-[15px] leading-relaxed text-mauve">{project.tagline}</p>
+      </div>
+    </motion.article>
   );
 }

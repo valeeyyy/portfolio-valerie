@@ -42,13 +42,12 @@ const floatLoop: MotionProps = {
   transition: { duration: 3.2, delay: 0.9, ease: "easeInOut", repeat: Infinity },
 };
 
-/** Glowing pink sparkles that pop in on scroll and then float. Place inside a `relative` parent. */
+/** Pink sparkles that pop in on scroll and then float. Place inside a `relative` parent. */
 export default function Sparkles({ spots }: { spots: SparkleSpot[] }) {
   return spots.map((sp, i) => (
     <motion.span key={i} {...sparkleTrigger} aria-hidden className={cn("pointer-events-none absolute", sp.className)}>
       <motion.span variants={sparklePop} custom={sp.delay} className="block text-pink-300 light:text-pink-400">
-        {/* the glow sits on the floating layer itself, so the endless float is a GPU move, not a per-frame filter repaint */}
-        <motion.span {...floatLoop} className="block drop-shadow-[0_0_10px_rgb(244_114_182/0.85)] will-change-transform">
+        <motion.span {...floatLoop} className="block will-change-transform">
           <Sparkle className={sp.size} />
         </motion.span>
       </motion.span>

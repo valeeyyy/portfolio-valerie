@@ -2,20 +2,17 @@
 
 import { motion } from "motion/react";
 import { projects } from "@/types/projects.md";
-import LiquidEther from "@/components/common/LiquidEther";
 import Project from "@/components/common/Project";
-import { useTheme } from "@/components/layout/ThemeToggle";
+import Marker from "@/components/ui/Marker";
 import Sparkles, { type SparkleSpot } from "@/components/ui/sparkles";
+import TornEdge from "@/components/ui/TornEdge";
 
-const ETHER_COLORS = ["#ec4899", "#d946ef", "#be185d"];
-const ETHER_COLORS_LIGHT = ["#f9a8d4", "#f472b6", "#e879a8"];
-
-// Same word treatment as the Services hero: blush → pink outline → gradient
+// "creation" gets the marker stroke once the title has assembled
 const titleWords = [
-  { text: "From", className: "text-blush" },
-  { text: "concept", className: "text-blush" },
-  { text: "to", className: "text-outline [--outline:var(--outline-accent)] [-webkit-text-stroke-width:1.5px]" },
-  { text: "creation", className: "text-gradient animate-gradient" },
+  { text: "From", marked: false },
+  { text: "concept", marked: false },
+  { text: "to", marked: false },
+  { text: "creation", marked: true },
 ];
 
 // Scattered wide around the heading, toward the screen edges and above/below the copy;
@@ -31,22 +28,15 @@ const headingSparkles: SparkleSpot[] = [
   { className: "right-[15%] top-[86%] hidden opacity-80 lg:block", size: "size-6", delay: 0.06 },
 ];
 
-/** Projects page: title + intro, then a 3-up grid of project cards over a React Bits LiquidEther field. */
+/** Projects page: title + intro filling the first screen, then the project cards on a torn deep band. */
 export default function ProjectsSection() {
-  const light = useTheme() === "light";
   return (
-    <section className="relative isolate overflow-hidden px-6 pb-24 md:pb-32">
-      {/* liquid ether backdrop */}
-      <div className="absolute inset-0 -z-10 opacity-70">
-        <LiquidEther colors={light ? ETHER_COLORS_LIGHT : ETHER_COLORS} lightMode={light} mouseForce={16} cursorSize={90} resolution={0.35} autoDemo autoSpeed={0.35} autoIntensity={1.8} />
-      </div>
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--background)_35%,transparent),var(--background)_85%)]" />
-
-      <div className="mx-auto max-w-7xl">
+    <>
+      <section className="relative px-6">
         {/* intro fills the first screen, so the cards only arrive once you scroll */}
-        <header className="relative -mx-6 flex min-h-[100svh] flex-col items-center justify-center px-6 pt-24 text-center">
+        <header className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col items-center justify-center pb-16 pt-24 text-center">
           <Sparkles spots={headingSparkles} />
-          <h1 className="relative max-w-5xl text-[14vw] leading-[0.9] tracking-[0.005em] md:text-[7.5rem]">
+          <h1 className="relative max-w-5xl text-[14vw] leading-[0.95] text-blush md:text-[7rem]">
             {titleWords.map((w, i) => (
               <motion.span
                 key={w.text}
@@ -54,9 +44,9 @@ export default function ProjectsSection() {
                 animate={{ opacity: 1, y: 0, rotateX: 0 }}
                 transition={{ duration: 0.9, delay: 0.15 * i, ease: [0.22, 1, 0.36, 1] }}
                 style={{ transformPerspective: 600 }}
-                className={`mr-[0.18em] inline-block ${w.className}`}
+                className="mr-[0.2em] inline-block last:mr-0"
               >
-                {w.text}
+                {w.marked ? <Marker delay={1.3}>{w.text}</Marker> : w.text}
               </motion.span>
             ))}
           </h1>
@@ -69,14 +59,17 @@ export default function ProjectsSection() {
             Explore a selection of projects where ideas take shape through thoughtful design, technology, and a touch of creative experimentation.
           </motion.p>
         </header>
+      </section>
 
+      <section className="relative bg-deep px-6 pb-24 pt-20 md:pb-32 md:pt-24">
+        <TornEdge className="text-deep" />
         {/* the navbar fades out as this grid nears the top, same timing as the home page */}
-        <div data-nav-fade className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+        <div data-nav-fade className="mx-auto grid max-w-7xl gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
           {projects.slice(0, 6).map((p, i) => (
             <Project key={p.slug} project={p} index={i} className="h-full" />
           ))}
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

@@ -7,6 +7,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ConnectButton, WHATSAPP_URL } from "@/components/layout/LetsTalk";
+import { connectButtonClass } from "@/lib/styles";
 import ThemeToggle from "@/components/layout/ThemeToggle";
 import { clearHistoryNavigation, markHistoryNavigation, setLenis, setScrollLocked } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
@@ -133,22 +134,38 @@ export default function NavigationBar() {
         className={cn(
           "flex w-full items-center justify-between border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:grid md:grid-cols-[1fr_auto_1fr]",
           pill
-            ? "w-[calc(100%-1.5rem)] max-w-4xl rounded-full border-line bg-surface-2/95 py-1.5 pl-4 pr-2 shadow-[0_12px_40px_-12px_var(--shadow-strong)] backdrop-blur-md sm:w-[90%] sm:px-6 sm:py-2"
+            ? "w-[calc(100%-1.5rem)] max-w-4xl rounded-full border-line bg-surface-2/95 py-1.5 pl-4 pr-2 shadow-[0_16px_40px_-14px_var(--shadow-strong)] backdrop-blur-md sm:w-[90%] sm:py-2 sm:pl-6 sm:pr-3"
             : "max-w-[100vw] rounded-none border-transparent bg-transparent px-4 py-3 sm:px-8 sm:py-4"
         )}
       >
         <Link href="/" onClick={() => setMenuOpen(false)} aria-label="Marsha Valerie — home" className="shrink-0 justify-self-start">
-          <Image src="/images/valerie-logo.webp" alt="Marsha Valerie" width={813} height={824} priority className="h-12 w-auto sm:h-14" />
+          <Image
+            src="/images/valerie-logo.webp"
+            alt="Marsha Valerie"
+            width={813}
+            height={824}
+            priority
+            className={cn("w-auto transition-[height] duration-500", pill ? "h-12 sm:h-14" : "h-14 sm:h-16 md:h-[4.5rem]")}
+          />
         </Link>
 
-        <ul className="hidden items-center gap-6 md:flex lg:gap-8">
+        <ul className="hidden items-center gap-7 md:flex">
           {links.map((link) => (
             <li key={link.href}>
-              <Link href={link.href} className="group relative py-1 font-display text-lg uppercase tracking-tight text-blush">
+              <Link
+                href={link.href}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className={cn(
+                  "group relative inline-flex py-1.5 font-display text-xl uppercase leading-none text-blush transition-opacity",
+                  !isActive(link.href) && "opacity-85 hover:opacity-100"
+                )}
+              >
                 {link.label}
+                {/* underline: always on for the current page, grows in on hover for the others */}
                 <span
+                  aria-hidden
                   className={cn(
-                    "absolute -bottom-0.5 left-0 h-px w-full origin-left bg-current transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    "absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-blush transition-transform duration-300",
                     isActive(link.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   )}
                 />
@@ -162,7 +179,7 @@ export default function NavigationBar() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center rounded-full bg-[linear-gradient(110deg,#d946ef,#ec4899,#be185d)] px-5 py-2.5 text-sm font-semibold text-on-accent underline-offset-4 shadow-[0_0_40px_-8px_rgb(217_70_239/0.7)] hover:underline sm:inline-flex"
+            className={cn(connectButtonClass, "hidden px-4 py-2 text-sm sm:inline-flex")}
           >
             Let&apos;s Connect
           </a>
@@ -216,7 +233,7 @@ export default function NavigationBar() {
                     onClick={() => setMenuOpen(false)}
                     aria-current={isActive(link.href) ? "page" : undefined}
                     className={cn(
-                      "flex items-center justify-between py-5 font-display text-5xl uppercase leading-none",
+                      "flex items-center justify-between py-5 font-display text-5xl leading-none",
                       isActive(link.href) ? "text-petal" : "text-blush"
                     )}
                   >

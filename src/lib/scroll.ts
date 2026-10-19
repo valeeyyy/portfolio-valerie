@@ -17,6 +17,12 @@ export function scrollToTopNow() {
   else window.scrollTo(0, 0);
 }
 
+/** Smoothly scroll the page by `dy` px (through Lenis when it's running, so the two never fight). */
+export function scrollByY(dy: number) {
+  if (lenis) lenis.scrollTo(lenis.scroll + dy);
+  else window.scrollBy({ top: dy, behavior: "smooth" });
+}
+
 /** Called on `popstate`: the arrival in progress is a back/forward navigation. */
 export function markHistoryNavigation() {
   historyNavigation = true;

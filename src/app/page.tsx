@@ -1,11 +1,13 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import HeroSection from "@/components/pages/home/HeroSection";
 import { AboutSection, AwardsSection } from "@/components/pages/home/DedicationSection";
 import ProjectsSection from "@/components/pages/home/ProjectsSection";
 import Services from "@/components/common/Services";
+import Marker from "@/components/ui/Marker";
+import { TornEdge } from "@/components/ui/paper";
 import { Reveal, SectionLabel } from "@/components/ui/reveal";
 
+// Sections alternate between two paper sheets, each torn over the one before:
+// About (surface) → Selected projects (deep) → Services (surface) → Awards (deep) → footer (surface)
 export default function Home() {
   return (
     <>
@@ -13,22 +15,14 @@ export default function Home() {
       <AboutSection />
       <ProjectsSection />
 
-      <section className="relative px-6 pb-12 pt-16 md:pb-16 md:pt-20">
+      <section className="relative bg-surface px-6 pb-24 pt-20 md:pb-32 md:pt-28">
+        <TornEdge tone="surface" variant={2} />
         <div className="mx-auto max-w-6xl">
-          <Reveal className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <SectionLabel>Services</SectionLabel>
-              <h2 className="mt-6 text-5xl font-bold leading-[0.95] tracking-[0.005em] text-blush md:text-7xl">
-                How I can <span className="text-gradient">help.</span>
-              </h2>
-            </div>
-            <Link
-              href="/services"
-              className="group inline-flex items-center gap-2 self-start text-lg font-medium text-blush/80 transition-colors hover:text-blush md:self-auto"
-            >
-              All services
-              <ArrowUpRight className="size-5 transition-transform group-hover:rotate-45" />
-            </Link>
+          <Reveal className="mb-12">
+            <SectionLabel>Services</SectionLabel>
+            <h2 className="mt-4 text-5xl leading-[0.95] text-blush md:text-7xl">
+              How I can <Marker delay={0.9}>help.</Marker>
+            </h2>
           </Reveal>
           <Services variant="compact" />
         </div>

@@ -21,7 +21,7 @@ export interface Project {
   coverPosition?: string;
   /** Shown in the home page's stacked project showcase. */
   featured?: boolean;
-  /** External links shown as gradient buttons under the title on the detail page (e.g. prototype, source code). */
+  /** External links shown as pink buttons under the title on the detail page (e.g. prototype, source code). */
   links?: ProjectLink[];
   /** Detail-page images, shown uncropped at their natural aspect ratio (in rows of two, then full width). */
   images: ProjectImage[];

@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import LogoLoop, { type LogoItem } from "@/components/common/LogoLoop";
+import Marker from "@/components/ui/Marker";
 import Sparkles, { type SparkleSpot } from "@/components/ui/sparkles";
 
 // What the two roles cover, as an outlined marquee under the hero
@@ -10,7 +11,7 @@ const offerings = ["Web Development", "UI/UX Design", "Responsive Websites", "We
 const serviceLogos: LogoItem[] = offerings.map((title) => ({
   title,
   node: (
-    <span className="font-display text-outline text-5xl uppercase transition-colors duration-300 hover:text-petal md:text-7xl">
+    <span className="font-display text-outline text-5xl [-webkit-text-stroke-width:1.5px] transition-colors duration-300 hover:text-petal md:text-7xl">
       {title}
     </span>
   ),
@@ -51,11 +52,10 @@ export default function ServicesHero() {
         {[0, 1, 2].map((i) => (
           <div
             key={i}
-            className="absolute rounded-full border border-fuchsia-500/15"
+            className="absolute rounded-full border border-tint/10"
             style={{ inset: `${i * 14}%`, borderStyle: i === 1 ? "dashed" : "solid", transform: `rotate(${i * 120}deg)` }}
           />
         ))}
-        <div className="absolute inset-[38%] rounded-full bg-fuchsia-600/25 blur-[80px]" />
       </motion.div>
 
       {/* sparkles across the first screen like the Projects heading, drifting out with the copy */}
@@ -64,7 +64,7 @@ export default function ServicesHero() {
       </motion.div>
 
       <motion.div style={{ y: contentY, opacity: contentOpacity }} className="relative z-10 mx-auto flex max-w-5xl flex-1 flex-col items-center justify-center px-6 text-center">
-        <h1 className="text-[13vw] font-black leading-[0.9] tracking-[0.005em] md:text-[8.5rem]">
+        <h1 className="text-[13vw] leading-[0.95] text-blush md:text-[8rem]">
           {words.map((w, i) => (
             <motion.span
               key={w}
@@ -72,9 +72,9 @@ export default function ServicesHero() {
               animate={{ opacity: 1, y: 0, rotateX: 0 }}
               transition={{ duration: 0.9, delay: 0.15 * i, ease: [0.22, 1, 0.36, 1] }}
               style={{ transformPerspective: 600 }}
-              className={`mr-[0.18em] inline-block ${i === 1 ? "text-outline [--outline:var(--outline-accent)] [-webkit-text-stroke-width:1.5px]" : i === 2 ? "text-gradient animate-gradient" : "text-blush"}`}
+              className="mr-[0.2em] inline-block last:mr-0"
             >
-              {w}
+              {i === words.length - 1 ? <Marker delay={1.3}>{w}</Marker> : w}
             </motion.span>
           ))}
         </h1>

@@ -6,6 +6,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { getNextProject, getPreviousProject, getProject, projects } from "@/types/projects.md";
 import { Reveal } from "@/components/ui/reveal";
 import { Magnetic } from "@/components/layout/LetsTalk";
+import { accentButtonClass } from "@/lib/styles";
+import Marker from "@/components/ui/Marker";
 import { DetailTitle, RevealImage, ScrollTopOnArrival } from "@/components/pages/projects/ProjectDetail";
 
 export const dynamicParams = false;
@@ -38,8 +40,6 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
 
   return (
     <article className="relative overflow-hidden px-6 pb-24 pt-36 md:pb-32 md:pt-40">
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] max-w-[150vw] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(192_38_211/0.3),transparent)] blur-2xl" />
-
       <ScrollTopOnArrival />
       <div className="relative mx-auto max-w-6xl">
         {/* Back link + title */}
@@ -52,7 +52,7 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
             Back to Projects
           </Link>
         </Reveal>
-        <DetailTitle title={project.title} className="mt-10 text-[15vw] leading-[0.88] tracking-[0.005em] text-blush md:text-[8rem]" />
+        <DetailTitle title={project.title} className="mt-10 text-[15vw] leading-[0.95] text-blush md:text-[7.5rem]" />
 
         {project.links && (
           <Reveal delay={0.4} className="mt-8 flex flex-wrap gap-3">
@@ -62,11 +62,10 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[linear-gradient(110deg,#d946ef,#ec4899,#be185d,#d946ef)] bg-[length:250%_auto] px-6 py-3.5 font-semibold text-on-accent shadow-[0_0_40px_-8px_rgb(217_70_239/0.7)] transition-[background-position,box-shadow] duration-700 hover:bg-right hover:shadow-[0_0_60px_-6px_rgb(217_70_239/0.9)]"
+                  className={`group px-6 py-3.5 ${accentButtonClass}`}
                 >
-                  <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
-                  <span className="relative">{link.label}</span>
-                  <ArrowUpRight className="relative size-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  {link.label}
+                  <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
               </Magnetic>
             ))}
@@ -100,11 +99,11 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
         {/* About this project */}
         <section className="mt-20 grid gap-8 border-t border-tint/10 pt-14 md:mt-28 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:pt-20">
           <Reveal>
-            <h2 className="text-5xl leading-[0.95] tracking-[0.005em] text-blush md:text-6xl">
-              About this <span className="text-gradient">project</span>
+            <h2 className="text-5xl leading-[0.95] text-blush md:text-6xl">
+              About this <Marker delay={0.9}>project</Marker>
             </h2>
           </Reveal>
-          <Reveal delay={0.1} className="space-y-6 text-justify text-lg leading-relaxed text-blush/80 md:text-xl">
+          <Reveal delay={0.1} className="space-y-6 text-lg leading-relaxed text-blush/80 md:text-xl">
             {project.about.map((paragraph, i) => (
               <p key={i}>
                 {/* odd segments of a `**` split are the bold phrases */}
@@ -128,21 +127,21 @@ export default async function ProjectDetailPage({ params }: PageProps<"/projects
             href={`/projects/${previous.slug}`}
             className="group flex flex-col items-start"
           >
-            <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-petal">
+            <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.15em] text-petal">
               <ArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-1" />
               Previous project
             </span>
-            <span className="mt-3 font-display text-3xl uppercase text-blush underline-offset-[6px] transition-colors group-hover:text-petal group-hover:underline md:text-4xl">{previous.title}</span>
+            <span className="mt-2 font-display text-3xl text-blush underline-offset-[6px] transition-colors group-hover:text-petal group-hover:underline md:text-4xl">{previous.title}</span>
           </Link>
           <Link
             href={`/projects/${next.slug}`}
             className="group flex flex-col items-end text-right"
           >
-            <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-petal">
+            <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.15em] text-petal">
               Next project
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
             </span>
-            <span className="mt-3 font-display text-3xl uppercase text-blush underline-offset-[6px] transition-colors group-hover:text-petal group-hover:underline md:text-4xl">{next.title}</span>
+            <span className="mt-2 font-display text-3xl text-blush underline-offset-[6px] transition-colors group-hover:text-petal group-hover:underline md:text-4xl">{next.title}</span>
           </Link>
         </nav>
       </div>

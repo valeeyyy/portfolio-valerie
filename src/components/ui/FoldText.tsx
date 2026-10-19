@@ -175,7 +175,9 @@ const FoldText = ({
       hoverHandler = () => play(false);
       root.addEventListener('mouseenter', hoverHandler);
     } else if (trigger === 'scroll') {
-      // Local patch: replays on every viewport entry (either direction) and folds back up on exit
+      // Local patch: replays on every viewport entry (either direction) and folds back up on exit.
+      // It only folds once the text has fully left the screen at the top ('bottom top'), so it never
+      // vanishes while still visible as you scroll on to the next section.
       const reset = () => {
         killTimeline();
         gsap.set(pieces, fromVars);
@@ -184,7 +186,7 @@ const FoldText = ({
       scrollTrigger = ScrollTrigger.create({
         trigger: root,
         start: 'top 82%',
-        end: 'bottom 18%',
+        end: 'bottom top',
         onEnter: () => play(false),
         onEnterBack: () => play(false),
         onLeave: reset,
