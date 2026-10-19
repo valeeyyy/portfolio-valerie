@@ -183,7 +183,7 @@ export default function HeroSection() {
             style={{ rotate: orbitRotate }}
             className="pointer-events-none absolute left-1/2 top-[52%] w-[140%] -translate-x-1/2 -translate-y-1/2 overflow-visible"
           >
-            <ellipse cx="100" cy="40" rx="98" ry="30" stroke="#f9a8d4" strokeOpacity="0.7" strokeWidth="1.2" />
+            <ellipse cx="100" cy="40" rx="98" ry="30" stroke="var(--decor)" strokeOpacity="0.7" strokeWidth="1.2" />
           </motion.svg>
 
           <div className="relative aspect-[3/4]">
@@ -195,7 +195,7 @@ export default function HeroSection() {
               transition={{ duration: 1.2, delay: 0.7, ease }}
               className="absolute inset-0 -translate-x-3 translate-y-3"
             >
-              <motion.div style={{ y: backCardY }} className="size-full rounded-sm border border-pink-300/20 bg-pink-300/15" />
+              <motion.div style={{ y: backCardY }} className="size-full rounded-sm border border-decor/20 bg-backing" />
             </motion.div>
 
             {/* polaroid + tape: still at rest, wiggles on hover */}
@@ -228,7 +228,7 @@ export default function HeroSection() {
                 initial={{ opacity: 0, scale: 1.4 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.6, delay: 1.1, ease }}
-                className="absolute -right-6 -top-3 h-8 w-28 rotate-[22deg] bg-pink-300/70 shadow-sm [clip-path:polygon(3%_0,97%_6%,100%_100%,0_94%)]"
+                className="absolute -right-6 -top-3 h-8 w-28 rotate-[22deg] bg-tape shadow-sm [clip-path:polygon(3%_0,97%_6%,100%_100%,0_94%)]"
               />
             </PolaroidWiggle>
           </div>
@@ -242,7 +242,7 @@ export default function HeroSection() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: false }}
             transition={{ duration: 0.6, delay: 1.3, ease }}
-            className="pointer-events-none absolute -right-12 bottom-[8%] size-7 text-pink-300 light:text-pink-400"
+            className="pointer-events-none absolute -right-12 bottom-[8%] size-7 text-decor"
           >
             <path
               d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"

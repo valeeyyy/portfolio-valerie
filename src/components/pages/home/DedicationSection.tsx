@@ -165,14 +165,15 @@ function Polaroid({
     <motion.div
       drag
       dragConstraints={board}
-      dragElastic={0.12}
-      dragTransition={{ bounceStiffness: 260, bounceDamping: 20 }}
+      // moves only while held: no glide after release, no rubber-banding past the edge, no bounce back,
+      // so a card stays exactly where it is dropped
+      dragMomentum={false}
+      dragElastic={0}
       onPointerDown={onLift}
       onDragStart={() => setDragging(true)}
       onDragEnd={() => setDragging(false)}
       initial={{ opacity: 0, scale: 0.85 }}
       whileInView={{ opacity: 1, scale: 1 }}
-      whileDrag={{ scale: 1.06 }}
       viewport={{ once: false, amount: 0.3 }}
       transition={{ duration: 0.7, delay: index * 0.15, ease }}
       style={{ zIndex: z }}
@@ -261,10 +262,10 @@ export function AwardsSection() {
         </Reveal>
 
         <div className="relative mt-12 md:mt-16">
-          {/* hint above the board, with a hand-drawn arrow curling down into it */}
-          <Hint className="absolute -top-9 left-2 z-20 text-base font-medium text-petal md:-top-10 md:left-8 md:text-lg">
+          {/* hint above the board's right side, with a hand-drawn arrow curling down into it (mirrored to point left-down) */}
+          <Hint className="absolute -top-9 right-2 z-20 text-right text-base font-medium text-petal md:-top-10 md:right-8 md:text-lg">
             ✨ pick me up &amp; move me around!
-            <svg aria-hidden viewBox="0 0 60 40" fill="none" className="absolute -bottom-7 left-[60%] h-8 w-12 text-petal">
+            <svg aria-hidden viewBox="0 0 60 40" fill="none" className="absolute -bottom-7 right-[60%] h-8 w-12 -scale-x-100 text-petal">
               <path d="M4 4 C 22 6, 40 14, 46 32" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               <path d="M38 27 L46 33 L50 23" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -275,7 +276,7 @@ export function AwardsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.15 }}
             transition={{ duration: 0.8, ease }}
-            className="cork relative h-[73rem] overflow-hidden rounded-[1.75rem] border-[10px] border-cork-frame shadow-[inset_0_2px_10px_rgb(0_0_0/0.35),0_30px_60px_-30px_var(--shadow-strong)] sm:h-[78rem] lg:h-[44rem] md:border-[14px]"
+            className="cork relative h-[73rem] overflow-hidden rounded-[1.75rem] border-[10px] border-cork-frame shadow-[inset_0_0_0_3px_var(--cork-lip),inset_0_4px_12px_rgb(0_0_0/0.25),0_30px_60px_-30px_var(--shadow-strong)] light:shadow-[inset_0_0_0_3px_var(--cork-lip),0_30px_60px_-30px_var(--shadow-strong)] sm:h-[78rem] lg:h-[44rem] md:border-[14px]"
           >
             <div ref={board} aria-hidden className="pointer-events-none absolute inset-3 md:inset-5" />
             {awards.map((a, i) => (

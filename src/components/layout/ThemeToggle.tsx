@@ -73,7 +73,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
       aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
       title={theme === "dark" ? "Light mode" : "Dark mode"}
       className={cn(
-        "relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-full border border-line bg-tint/5 text-blush transition-colors hover:border-pink-400/60 hover:text-petal",
+        "relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-full border border-line bg-tint/5 text-blush transition-colors hover:border-accent/60 hover:text-petal light:border-2 light:border-accent",
         className
       )}
     >

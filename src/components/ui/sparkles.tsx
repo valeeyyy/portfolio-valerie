@@ -46,7 +46,7 @@ const floatLoop: MotionProps = {
 export default function Sparkles({ spots }: { spots: SparkleSpot[] }) {
   return spots.map((sp, i) => (
     <motion.span key={i} {...sparkleTrigger} aria-hidden className={cn("pointer-events-none absolute", sp.className)}>
-      <motion.span variants={sparklePop} custom={sp.delay} className="block text-pink-300 light:text-pink-400">
+      <motion.span variants={sparklePop} custom={sp.delay} className="block text-decor">
         <motion.span {...floatLoop} className="block will-change-transform">
           <Sparkle className={sp.size} />
         </motion.span>

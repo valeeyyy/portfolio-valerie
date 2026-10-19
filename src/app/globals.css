@@ -51,38 +51,63 @@
   --paper-ink: #2a2522;
   --cork: #2a221c; /* dark cork, a shade up from the warm --deep band it sits on */
   --cork-frame: #3a2d23;
+  --cork-lip: #4a3a2e; /* the lighter rim just inside the frame */
+  /* pale fibre flecks over the dark cork */
+  --cork-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.85 0 0 0 0 0.72 0 0 0 0 0.6 0 0 0 0.9 -0.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  /* hero decorations: sparkles, orbit ring, heart; the tape strip; the card behind the portrait */
+  --decor: #f9a8d4;
+  --tape: rgb(249 168 212 / 0.7);
+  --backing: rgb(249 168 212 / 0.15);
   color-scheme: dark;
 }
 
 :root.light {
-  --background: #f3eee5; /* cream paper */
-  --foreground: #2a2522;
-  --surface: #ebe2d3;
-  --surface-2: #ebe4d7;
-  --deep: #e6d7c0;
-  --slab: #e0d6c5;
-  --accent-ledge: #c2417f;
-  --text-rose: #2a2522;
-  --brush-pink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath fill='rgb(244,114,182)' fill-opacity='0.45' d='M2 9.5C3 6 8 5 14 4.8C20 4.5 24 4.2 28 4.2C36 4.2 42 6.5 48.6 6.5C56 6.5 62 6.2 70 6.2C78 6.2 84 4.5 90.6 4.2C98 3.5 104 2 111.5 1.5C118 1 126 .3 132.5 .3C140 .3 147 .8 153.5 1.5C161 2.5 168 3.8 174.4 4.9C181 6 187 6.5 191 7.2C196 8 199.5 9 199.6 11L200 29.5C200 33 198.5 36 195.4 37.2C185 38.5 175 39 164 39C146 39.3 128 39.7 111.5 39.7C90 39.8 70 40 48.6 40C35 40 20 40 8.8 40C5 40 2.5 38.5 1.5 35.7C.5 31 0 25 0 20.3C0 16 .8 12 2 9.5Z'/%3E%3C/svg%3E");
-  --hl-1: #f6bcd6;
-  --hl-2: #ecd98f;
-  --hl-3: #bccaf0;
-  --tear-line: #b9ab95;
-  --edge-shadow: rgb(92 60 40 / 0.22);
-  --cork: #dccbb1;
-  --cork-frame: #b99d7a;
-  --border: rgb(60 44 34 / 0.14);
-  --muted: #74675e;
-  /* Text palette — all ≥ 5:1 on the background */
-  --text-blush: #3a2720;
-  --text-petal: #b03a6a;
-  --text-mauve: #64574f;
-  --tint: #3c2c22;
-  --outline-accent: #b4536f;
-  --card-bg: #fbf8f2;
-  --shadow-strong: rgb(80 56 40 / 0.3);
-  --glass-bg: rgb(251 248 242 / 0.85);
-  --scrollbar: #c9bba8;
+  /* Light theme: the reference's cream backgrounds (sampled from its video and cork-board photo) with warm
+     deep-brown text and soft pink brand accents. Cream page, a near-white paper sheet and a warm cream band
+     alternate; highlighters are soft pink, yellow and light blue. */
+  --background: #fdf6ea; /* main cream */
+  --foreground: #3b2a22;
+  --surface: #fffdf6; /* near-white paper sheet (About, Services, footer) */
+  --surface-2: #fffaf1; /* nav pill, mobile menu, browser chrome */
+  --deep: #fff1da; /* warm cream band (Selected projects, Awards) */
+  --slab: #fff1da;
+  --border: rgb(59 42 34 / 0.12);
+  --muted: #7a6151;
+  --pink: #f4a3bd; /* soft pink accent: dots, badges, pins, hover fills */
+  --pink-soft: #f8c3d3;
+  --on-accent: #3b2a22; /* deep brown on soft pink */
+  --accent-ledge: #d77f9c;
+  --accent-deep: #3b2a22; /* "Let's Connect": deep brown with white text */
+  --accent-deep-ledge: #1f150f;
+  /* Text palette */
+  --text-blush: #3b2a22; /* headings & primary copy: warm deep brown (~12:1 on the cream) */
+  --text-rose: #3b2a22;
+  --text-petal: #c0587b; /* soft rose for eyebrows & accents, deep enough to read on cream */
+  --text-mauve: #6e5547; /* warm brown secondary copy */
+  --tint: #3b2a22;
+  --outline-accent: #d26f91; /* hollow display words: soft pink */
+  --brush-pink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath fill='rgb(248,196,213)' d='M2 9.5C3 6 8 5 14 4.8C20 4.5 24 4.2 28 4.2C36 4.2 42 6.5 48.6 6.5C56 6.5 62 6.2 70 6.2C78 6.2 84 4.5 90.6 4.2C98 3.5 104 2 111.5 1.5C118 1 126 .3 132.5 .3C140 .3 147 .8 153.5 1.5C161 2.5 168 3.8 174.4 4.9C181 6 187 6.5 191 7.2C196 8 199.5 9 199.6 11L200 29.5C200 33 198.5 36 195.4 37.2C185 38.5 175 39 164 39C146 39.3 128 39.7 111.5 39.7C90 39.8 70 40 48.6 40C35 40 20 40 8.8 40C5 40 2.5 38.5 1.5 35.7C.5 31 0 25 0 20.3C0 16 .8 12 2 9.5Z'/%3E%3C/svg%3E"); /* soft pink highlighter */
+  --hl-1: #f8c4d5; /* soft pink */
+  --hl-2: #ffe888; /* yellow */
+  --hl-3: #d0e8ff; /* light blue */
+  --card-bg: #ffffff;
+  --shadow-strong: rgb(90 60 40 / 0.25);
+  --glass-bg: rgb(255 250 241 / 0.85);
+  --scrollbar: #d9c4a3;
+  --tear-line: #d9c4a3;
+  --edge-shadow: rgb(120 80 40 / 0.18);
+  /* paper props */
+  --paper: #ffffff;
+  --paper-ink: #3b2a22;
+  /* cork board: a clean, natural blend — warm light brown in the middle easing into dark brown toward the
+     frame — with no noise or speckle layers (a light-theme exception to the no-gradients rule, by request) */
+  --cork: #b8875a;
+  --cork-frame: #6f4a2f;
+  --cork-lip: #8d6340;
+  --cork-texture: radial-gradient(ellipse 75% 70% at 50% 45%, #c9a17a 0%, #b8875a 55%, #8f6440 100%);
+  --decor: #e98aa8;
+  --tape: rgb(248 196 213 / 0.8);
+  --backing: rgb(248 196 213 / 0.45);
   color-scheme: light;
 }
 
@@ -107,6 +132,9 @@
   --color-paper: var(--paper);
   --color-paper-ink: var(--paper-ink);
   --color-cork-frame: var(--cork-frame);
+  --color-decor: var(--decor);
+  --color-tape: var(--tape);
+  --color-backing: var(--backing);
 
   /* Body/UI: Futura 100 (Adobe Fonts kit) → system Futura → Jost (Google, Futura-inspired) */
   --font-sans: "futura-100", "Futura PT", "Futura", var(--font-jost), ui-sans-serif, system-ui, sans-serif;
@@ -203,7 +231,7 @@ body {
 /* Cork board surface: solid cork with a static layer of pale fibre flecks (no gradients) */
 @utility cork {
   background-color: var(--cork);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.85 0 0 0 0 0.72 0 0 0 0 0.6 0 0 0 0.9 -0.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  background-image: var(--cork-texture);
 }
 
 /* Theme switch: ThemeToggle snapshots the page and grows the new theme out of the button in an
