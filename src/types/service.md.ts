@@ -16,7 +16,7 @@ export interface Service {
 export const services: Service[] = [
   {
     slug: "web-developer",
-    title: "Web Developer",
+    title: "Web Development",
     eyebrow: "Development",
     icon: "code",
     summary:
@@ -30,7 +30,7 @@ export const services: Service[] = [
   },
   {
     slug: "ui-ux-designer",
-    title: "UI/UX Designer",
+    title: "UI/UX Design",
     eyebrow: "Design",
     icon: "design",
     summary:
